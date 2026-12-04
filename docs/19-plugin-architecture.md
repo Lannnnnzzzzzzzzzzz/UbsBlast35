@@ -647,7 +647,7 @@ major (`1`).
 decision across a restart; the decision is persisted separately as `enabledByOperator`. On
 `onApplicationBootstrap` — after the rest of the app is wired — the loader re-enables every non-built-in
 plugin carrying that flag, so an upgrade, host reboot or container restart no longer silently switches
-off every extension ([#856](https://github.com/Lannnnnzzzzzzzzzzz/UbsBlast35/issues/856)). Restoring is best-effort
+off every extension (upstream issue #856). Restoring is best-effort
 and sequential: a plugin that fails is logged (`plugin_restore_failed`) and left in `ERROR`; that failure never
 holds up startup. Built-ins are skipped — `EngineFactory` enables the engine named by `engine.type`.
 

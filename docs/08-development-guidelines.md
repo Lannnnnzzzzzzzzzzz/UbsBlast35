@@ -618,7 +618,7 @@ The shipped `better-sqlite3` Linux x64/arm64 glibc prebuild requires glibc 2.34+
 ```bash
 # 1. Clone repository
 git clone https://github.com/Lannnnnzzzzzzzzzzz/UbsBlast35.git
-cd UbsBlast
+cd UbsBlast35
 
 # 2. Install the locked dependencies (also installs dashboard dependencies)
 npm ci

@@ -82,7 +82,7 @@
 ```bash
 # Clone repository
 git clone https://github.com/Lannnnnzzzzzzzzzzz/UbsBlast35.git
-cd UbsBlast
+cd UbsBlast35
 
 # Install the locked dependencies (also installs dashboard dependencies)
 npm ci
@@ -107,7 +107,7 @@ Access:
 ```bash
 # Clone repository
 git clone https://github.com/Lannnnnzzzzzzzzzzz/UbsBlast35.git
-cd UbsBlast
+cd UbsBlast35
 
 # Start services
 docker compose up -d
