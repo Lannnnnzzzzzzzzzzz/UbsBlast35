@@ -6,7 +6,7 @@
     }
   },
   "common": {
-    "appName": "OpenWA",
+    "appName": "UbsBlast",
     "updateAvailable": "v{{version}} available",
     "loading": "Loading...",
     "cancel": "Cancel",
@@ -70,7 +70,8 @@
     "messageTester": "Message Tester",
     "infrastructure": "Infrastructure",
     "plugins": "Plugins",
-    "logs": "Logs"
+    "logs": "Logs",
+    "massal": "Bulk Send"
   },
   "chats": {
     "edited": "Edited",
@@ -392,7 +393,7 @@
     "sessionNotKept": "The key was accepted, but this browser did not keep the session cookie. The dashboard and the API must be on the same site, or served from the same origin.",
     "help": "Need help?",
     "viewDocs": "View Documentation",
-    "footer": "Made with ❤️ by Yudhi Armyndharis and the OpenWA Community",
+    "footer": "UbsBlast — built on OpenWA by Yudhi Armyndharis and the OpenWA Community",
     "version": "v{{version}} · {{date}}"
   },
   "dashboard": {
@@ -610,7 +611,7 @@
       "tos_block": "Blocked by WhatsApp",
       "proxy_block": "Connection blocked",
       "passkey_required": "Passkey required",
-      "passkey_required_note": "WhatsApp asked for a passkey to finish linking this device. OpenWA cannot answer that request, so trying again with a new code will not complete the link.",
+      "passkey_required_note": "WhatsApp asked for a passkey to finish linking this device. UbsBlast cannot answer that request, so trying again with a new code will not complete the link.",
       "until": "until {{date}}"
     }
   },
@@ -1072,7 +1073,7 @@
     "zeroMessages": "Zero Messages Sent",
     "noSession": {
       "title": "No active WhatsApp session connected.",
-      "desc": "To check phone numbers, OpenWA requires at least one authenticated session.",
+      "desc": "To check phone numbers, UbsBlast requires at least one authenticated session.",
       "goToSessions": "Go to Sessions"
     },
     "tabs": {
@@ -1197,7 +1198,7 @@
       "postgres": "PostgreSQL",
       "postgresDesc": "Production-ready database",
       "useBuiltIn": "Use Built-in PostgreSQL Container",
-      "builtInDesc": "OpenWA will manage a PostgreSQL container for you",
+      "builtInDesc": "UbsBlast will manage a PostgreSQL container for you",
       "dbName": "Database Name",
       "schema": "Schema",
       "schemaDesc": "PostgreSQL schema (ignored for SQLite). Default 'public'. The schema must already exist.",
@@ -1232,7 +1233,7 @@
       "enable": "Enable Redis",
       "enableDesc": "Used for caching, BullMQ queues, rate-limit counters, and multi-node WebSocket fan-out",
       "useBuiltIn": "Use Built-in Redis Container",
-      "builtInDesc": "OpenWA will manage a Redis container for you",
+      "builtInDesc": "UbsBlast will manage a Redis container for you",
       "queueTitle": "Enable BullMQ Queue System",
       "queueDesc": "Use message queues for reliable message and webhook delivery",
       "statsTitle": "Queue Statistics",
@@ -1255,7 +1256,7 @@
       "s3": "Amazon S3",
       "s3Desc": "Cloud storage (S3 compatible)",
       "useBuiltIn": "Use Built-in MinIO Container",
-      "builtInDesc": "OpenWA will manage a MinIO (S3-compatible) container for you",
+      "builtInDesc": "UbsBlast will manage a MinIO (S3-compatible) container for you",
       "storagePath": "Storage Path",
       "bucket": "Bucket Name",
       "region": "Region",
@@ -1292,7 +1293,7 @@
       "importFailed": "Couldn't import data",
       "importOk": "Data imported",
       "importConfirm": "Importing will REPLACE all current data with the backup ({{rows}} rows). This cannot be undone. Continue?",
-      "invalidFile": "That file isn't a valid OpenWA data backup.",
+      "invalidFile": "That file isn't a valid UbsBlast data backup.",
       "importTooLarge": "Backup is too large for the request limit. Increase BODY_SIZE_LIMIT on the server and try again.",
       "importStopped": "The server stopped during the import and rolled it back, so your data is unchanged. Import the same file again once the server is back."
     },
@@ -1348,7 +1349,7 @@
     "uninstallConfirm": "Uninstall \"{{name}}\"? This deletes its files.",
     "empty": {
       "title": "No plugins installed",
-      "description": "Install a plugin to extend what OpenWA can do."
+      "description": "Install a plugin to extend what UbsBlast can do."
     },
     "config": {
       "title": "Configure {{name}}",
@@ -1371,7 +1372,7 @@
       "trustWarning": "Plugins run with the gateway's full process privileges — the sandbox contains crashes, not malicious code. Install only plugins you trust.",
       "choose": "Choose a .zip file…",
       "tooLarge": "The file exceeds the 5 MB limit.",
-      "catalogHint": "Install directly from the OpenWA plugin catalog. The .zip is fetched server-side through the SSRF guard, then validated and sandboxed.",
+      "catalogHint": "Install directly from the UbsBlast plugin catalog. The .zip is fetched server-side through the SSRF guard, then validated and sandboxed.",
       "catalogTeaser": "Looking for plugins?",
       "catalogTeaserSuffix": "browses the official marketplace.",
       "tabCatalog": "Catalog",
@@ -1498,5 +1499,52 @@
       "current": "This session"
     },
     "loading": "Searching…"
+  },
+  "massal": {
+    "title": "Bulk Message",
+    "subtitle": "Send messages to multiple contacts at once",
+    "importContacts": "Import Contacts",
+    "fileImport": "File",
+    "manualInput": "Manual",
+    "dropZone": "Drop CSV or TXT file here, or click to browse",
+    "dropZoneHint": "Supports CSV (with phone/name columns) and TXT (one number per line)",
+    "manualPlaceholder": "+628123456789\n+628987654321\n+6281234567890",
+    "manualHint": "One phone number per line, or separated by commas",
+    "addContacts": "Add Contacts",
+    "selected": "selected",
+    "clearAll": "Clear All",
+    "phone": "Phone",
+    "name": "Name",
+    "noContacts": "Import contacts to get started",
+    "composeMessage": "Compose Message",
+    "session": "WhatsApp Session",
+    "loadingSessions": "Loading sessions…",
+    "noReadySessions": "No ready sessions available",
+    "messageType": "Message Type",
+    "typeText": "Text",
+    "typeImage": "Image",
+    "typeVideo": "Video",
+    "typeAudio": "Audio",
+    "typeDocument": "Document",
+    "mediaUrl": "Media URL",
+    "mediaUrlInvalid": "Media URL must start with http:// or https://",
+    "messageContent": "Message",
+    "caption": "Caption",
+    "messagePlaceholder": "Type your message here…",
+    "variableHint": "Use {{name}} or {{phone}} for personalization",
+    "delay": "Delay (seconds)",
+    "randomize": "Randomize (+0-2s)",
+    "delayHint": "Delay between each message to avoid rate limiting",
+    "sendMassal": "Send to {{count}} contacts",
+    "sending": "Sending…",
+    "cancelMassal": "Cancel Send",
+    "batchProgress": "Batch Progress",
+    "sent": "Sent",
+    "failed": "Failed",
+    "pending": "Pending",
+    "results": "Results",
+    "recipient": "Recipient",
+    "status": "Status",
+    "detail": "Detail"
   }
 }

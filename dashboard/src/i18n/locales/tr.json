@@ -6,7 +6,7 @@
     }
   },
   "common": {
-    "appName": "OpenWA",
+    "appName": "UbsBlast",
     "updateAvailable": "v{{version}} mevcut",
     "loading": "Yükleniyor...",
     "cancel": "İptal",
@@ -70,7 +70,8 @@
     "messageTester": "Mesaj Test Aracı",
     "infrastructure": "Altyapı",
     "plugins": "Eklentiler",
-    "logs": "Kayıtlar (Logs)"
+    "logs": "Kayıtlar (Logs)",
+    "massal": "Bulk Send"
   },
   "chats": {
     "edited": "Düzenlendi",
@@ -392,7 +393,7 @@
     "sessionNotKept": "Anahtar kabul edildi, ancak bu tarayıcı oturum çerezini saklamadı. Kontrol paneli ile API aynı sitede olmalı ya da aynı kaynaktan (origin) sunulmalıdır.",
     "help": "Yardıma mı ihtiyacınız var?",
     "viewDocs": "Dokümantasyonu Görüntüle",
-    "footer": "Yudhi Armyndharis ve OpenWA Topluluğu tarafından ❤️ ile yapılmıştır",
+    "footer": "Yudhi Armyndharis ve UbsBlast Topluluğu tarafından ❤️ ile yapılmıştır",
     "version": "v{{version}} · {{date}}"
   },
   "dashboard": {
@@ -610,7 +611,7 @@
       "tos_block": "WhatsApp tarafından engellendi",
       "proxy_block": "Bağlantı engellendi",
       "passkey_required": "Geçiş anahtarı gerekli",
-      "passkey_required_note": "WhatsApp, bu cihazın bağlanmasını tamamlamak için bir geçiş anahtarı istedi. OpenWA bu isteğe yanıt veremez, bu yüzden yeni bir kodla yeniden denemek bağlantıyı tamamlamaz.",
+      "passkey_required_note": "WhatsApp, bu cihazın bağlanmasını tamamlamak için bir geçiş anahtarı istedi. UbsBlast bu isteğe yanıt veremez, bu yüzden yeni bir kodla yeniden denemek bağlantıyı tamamlamaz.",
       "until": "{{date}} tarihine kadar"
     }
   },
@@ -1072,7 +1073,7 @@
     "zeroMessages": "Mesaj Gönderilmez",
     "noSession": {
       "title": "Bağlı WhatsApp oturumu yok.",
-      "desc": "Telefon numaralarını kontrol etmek için OpenWA, kimliği doğrulanmış en az bir oturum gerektirir.",
+      "desc": "Telefon numaralarını kontrol etmek için UbsBlast, kimliği doğrulanmış en az bir oturum gerektirir.",
       "goToSessions": "Oturumlara Git"
     },
     "tabs": {
@@ -1197,7 +1198,7 @@
       "postgres": "PostgreSQL",
       "postgresDesc": "Prodüksiyona hazır veritabanı",
       "useBuiltIn": "Dahili PostgreSQL Konteynerini Kullan",
-      "builtInDesc": "OpenWA sizin için bir PostgreSQL konteynerini yönetecektir",
+      "builtInDesc": "UbsBlast sizin için bir PostgreSQL konteynerini yönetecektir",
       "dbName": "Veritabanı Adı",
       "schema": "Şema (Schema)",
       "schemaDesc": "PostgreSQL şeması (SQLite için yok sayılır). Varsayılan 'public'. Şema zaten mevcut olmalıdır.",
@@ -1232,7 +1233,7 @@
       "enable": "Redis'i Etkinleştir",
       "enableDesc": "Önbelleğe alma, BullMQ kuyrukları, hız sınırı sayaçları ve çok düğümlü WebSocket dağıtımı için kullanılır",
       "useBuiltIn": "Dahili Redis Konteynerini Kullan",
-      "builtInDesc": "OpenWA sizin için bir Redis konteynerini yönetecektir",
+      "builtInDesc": "UbsBlast sizin için bir Redis konteynerini yönetecektir",
       "queueTitle": "BullMQ Kuyruk Sistemini Etkinleştir",
       "queueDesc": "Güvenilir mesaj ve webhook iletimi için mesaj kuyruklarını kullanın",
       "statsTitle": "Kuyruk İstatistikleri",
@@ -1255,7 +1256,7 @@
       "s3": "Amazon S3",
       "s3Desc": "Bulut depolama (S3 uyumlu)",
       "useBuiltIn": "Dahili MinIO Konteynerini Kullan",
-      "builtInDesc": "OpenWA sizin için bir MinIO (S3 uyumlu) konteynerini yönetecektir",
+      "builtInDesc": "UbsBlast sizin için bir MinIO (S3 uyumlu) konteynerini yönetecektir",
       "storagePath": "Depolama Yolu",
       "bucket": "Kova (Bucket) Adı",
       "region": "Bölge (Region)",
@@ -1292,7 +1293,7 @@
       "importFailed": "Veriler içe aktarılamadı",
       "importOk": "Veriler içe aktarıldı",
       "importConfirm": "İçe aktarma işlemi mevcut tüm verileri yedekle ({{rows}} satır) DEĞİŞTİRECEKTİR. Bu işlem geri alınamaz. Devam edilsin mi?",
-      "invalidFile": "Bu dosya geçerli bir OpenWA veri yedeği değil.",
+      "invalidFile": "Bu dosya geçerli bir UbsBlast veri yedeği değil.",
       "importTooLarge": "Yedekleme, istek sınırı için çok büyük. Sunucudaki BODY_SIZE_LIMIT değerini artırın ve tekrar deneyin.",
       "importStopped": "Sunucu içe aktarma sırasında durdu ve işlemi geri aldı, verileriniz değişmedi. Sunucu yeniden çalıştığında aynı dosyayı tekrar içe aktarın."
     },
@@ -1348,7 +1349,7 @@
     "uninstallConfirm": "\"{{name}}\" kaldırılsın mı? Bu işlem dosyalarını silecektir.",
     "empty": {
       "title": "Yüklü eklenti yok",
-      "description": "OpenWA'nın yapabileceklerini genişletmek için bir eklenti yükleyin."
+      "description": "UbsBlast'nın yapabileceklerini genişletmek için bir eklenti yükleyin."
     },
     "config": {
       "title": "{{name}} Yapılandır",
@@ -1371,7 +1372,7 @@
       "trustWarning": "Eklentiler, ağ geçidinin tüm süreç yetkileriyle çalışır — yalıtılmış alan (sandbox) çökmeleri kontrol altına alır, kötü amaçlı kodu değil. Yalnızca güvendiğiniz eklentileri yükleyin.",
       "choose": "Bir .zip dosyası seçin…",
       "tooLarge": "Dosya 5 MB sınırını aşıyor.",
-      "catalogHint": "Doğrudan OpenWA eklenti kataloğundan yükleyin. .zip dosyası SSRF koruması üzerinden sunucu tarafında çekilir, ardından doğrulanır ve korumalı alana alınır.",
+      "catalogHint": "Doğrudan UbsBlast eklenti kataloğundan yükleyin. .zip dosyası SSRF koruması üzerinden sunucu tarafında çekilir, ardından doğrulanır ve korumalı alana alınır.",
       "catalogTeaser": "Eklenti mi arıyorsunuz?",
       "catalogTeaserSuffix": "resmi pazar yerine göz atın.",
       "tabCatalog": "Katalog",
@@ -1498,5 +1499,52 @@
       "current": "Bu oturum"
     },
     "loading": "Aranıyor…"
+  },
+  "massal": {
+    "title": "Bulk Message",
+    "subtitle": "Send messages to multiple contacts at once",
+    "importContacts": "Import Contacts",
+    "fileImport": "File",
+    "manualInput": "Manual",
+    "dropZone": "Drop CSV or TXT file here, or click to browse",
+    "dropZoneHint": "Supports CSV (with phone/name columns) and TXT (one number per line)",
+    "manualPlaceholder": "+628123456789\n+628987654321\n+6281234567890",
+    "manualHint": "One phone number per line, or separated by commas",
+    "addContacts": "Add Contacts",
+    "selected": "selected",
+    "clearAll": "Clear All",
+    "phone": "Phone",
+    "name": "Name",
+    "noContacts": "Import contacts to get started",
+    "composeMessage": "Compose Message",
+    "session": "WhatsApp Session",
+    "loadingSessions": "Loading sessions…",
+    "noReadySessions": "No ready sessions available",
+    "messageType": "Message Type",
+    "typeText": "Text",
+    "typeImage": "Image",
+    "typeVideo": "Video",
+    "typeAudio": "Audio",
+    "typeDocument": "Document",
+    "mediaUrl": "Media URL",
+    "mediaUrlInvalid": "Media URL must start with http:// or https://",
+    "messageContent": "Message",
+    "caption": "Caption",
+    "messagePlaceholder": "Type your message here…",
+    "variableHint": "Use {{name}} or {{phone}} for personalization",
+    "delay": "Delay (seconds)",
+    "randomize": "Randomize (+0-2s)",
+    "delayHint": "Delay between each message to avoid rate limiting",
+    "sendMassal": "Send to {{count}} contacts",
+    "sending": "Sending…",
+    "cancelMassal": "Cancel Send",
+    "batchProgress": "Batch Progress",
+    "sent": "Sent",
+    "failed": "Failed",
+    "pending": "Pending",
+    "results": "Results",
+    "recipient": "Recipient",
+    "status": "Status",
+    "detail": "Detail"
   }
 }

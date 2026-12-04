@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="docs/logo/openwa_logo.webp" alt="OpenWA Logo" width="200"/>
+  <img src="dashboard/public/ubs_logo.png" alt="UbsBlast Logo" width="200"/>
 </p>
 
-<h1 align="center">OpenWA</h1>
+<h1 align="center">UbsBlast</h1>
+
+> UbsBlast adalah fork dari [OpenWA](https://github.com/rmyndharis/OpenWA) dengan halaman **Massal** untuk pengiriman pesan massal. Dokumentasi di bawah ini mengikuti upstream OpenWA.
 <p align="center">
   <strong>Open Source WhatsApp API Gateway</strong>
 </p>

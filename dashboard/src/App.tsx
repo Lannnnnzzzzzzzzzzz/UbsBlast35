@@ -34,6 +34,7 @@ const Templates = lazy(() => import('./pages/Templates').then(m => ({ default: m
 const Logs = lazy(() => import('./pages/Logs').then(m => ({ default: m.Logs })));
 const ApiKeys = lazy(() => import('./pages/ApiKeys').then(m => ({ default: m.ApiKeys })));
 const MessageTester = lazy(() => import('./pages/MessageTester').then(m => ({ default: m.MessageTester })));
+const Massal = lazy(() => import('./pages/Massal').then(m => ({ default: m.Massal })));
 const NumberChecker = lazy(() => import('./pages/NumberChecker').then(m => ({ default: m.NumberChecker })));
 const Infrastructure = lazy(() => import('./pages/Infrastructure').then(m => ({ default: m.Infrastructure })));
 const Plugins = lazy(() => import('./pages/Plugins'));
@@ -240,6 +241,7 @@ function AppContent() {
     { path: '/templates' },
     { path: '/api-keys', adminOnly: true, unscopedOnly: true },
     { path: '/message-tester' },
+    { path: '/massal' },
     { path: '/infrastructure', adminOnly: true, unscopedOnly: true },
     { path: '/plugins', adminOnly: true, unscopedOnly: true },
     { path: '/logs', adminOnly: true },
@@ -274,6 +276,7 @@ function AppContent() {
                 )}
                 {role === 'admin' && canAccessPage('/logs') && <Route path="logs" element={<Logs />} />}
                 {canAccessPage('/message-tester') && <Route path="message-tester" element={<MessageTester />} />}
+                {canAccessPage('/massal') && <Route path="massal" element={<Massal />} />}
                 {role === 'admin' && !scoped && canAccessPage('/infrastructure') && (
                   <Route path="infrastructure" element={<Infrastructure />} />
                 )}

@@ -6,7 +6,7 @@
     }
   },
   "common": {
-    "appName": "OpenWA",
+    "appName": "UbsBlast",
     "updateAvailable": "الإصدار v{{version}} متاح",
     "loading": "جارٍ التحميل...",
     "cancel": "إلغاء",
@@ -78,7 +78,8 @@
     "messageTester": "اختبار الرسائل",
     "infrastructure": "البنية التحتية",
     "plugins": "الإضافات",
-    "logs": "السجلات"
+    "logs": "السجلات",
+    "massal": "Bulk Send"
   },
   "chats": {
     "edited": "تم التعديل",
@@ -413,7 +414,7 @@
     "sessionNotKept": "تم قبول المفتاح، لكن هذا المتصفح لم يحتفظ بملف تعريف الارتباط (cookie) الخاص بالجلسة. يجب أن تكون لوحة التحكم وواجهة API على الموقع نفسه، أو أن تُقدَّما من الأصل (origin) نفسه.",
     "help": "هل تحتاج مساعدة؟",
     "viewDocs": "عرض التوثيق",
-    "footer": "صُنع بـ ❤️ بواسطة Yudhi Armyndharis ومجتمع OpenWA",
+    "footer": "صُنع بـ ❤️ بواسطة Yudhi Armyndharis ومجتمع UbsBlast",
     "version": "v{{version}} · {{date}}"
   },
   "dashboard": {
@@ -631,7 +632,7 @@
       "tos_block": "محظور من واتساب",
       "proxy_block": "الاتصال محظور",
       "passkey_required": "مفتاح المرور مطلوب",
-      "passkey_required_note": "طلب واتساب مفتاح مرور لإكمال ربط هذا الجهاز. لا يستطيع OpenWA الرد على هذا الطلب، لذا لن يكتمل الربط بالمحاولة مرة أخرى برمز جديد.",
+      "passkey_required_note": "طلب واتساب مفتاح مرور لإكمال ربط هذا الجهاز. لا يستطيع UbsBlast الرد على هذا الطلب، لذا لن يكتمل الربط بالمحاولة مرة أخرى برمز جديد.",
       "until": "حتى {{date}}"
     }
   },
@@ -1097,7 +1098,7 @@
     "zeroMessages": "بدون إرسال أي رسائل",
     "noSession": {
       "title": "لا توجد جلسة WhatsApp نشطة ومتصلة.",
-      "desc": "لفحص أرقام الهاتف، يتطلب OpenWA جلسة واحدة مصادَق عليها على الأقل.",
+      "desc": "لفحص أرقام الهاتف، يتطلب UbsBlast جلسة واحدة مصادَق عليها على الأقل.",
       "goToSessions": "الانتقال إلى الجلسات"
     },
     "tabs": {
@@ -1234,7 +1235,7 @@
       "postgres": "PostgreSQL",
       "postgresDesc": "قاعدة بيانات جاهزة للإنتاج",
       "useBuiltIn": "استخدام حاوية PostgreSQL المدمجة",
-      "builtInDesc": "سيدير OpenWA حاوية PostgreSQL نيابةً عنك",
+      "builtInDesc": "سيدير UbsBlast حاوية PostgreSQL نيابةً عنك",
       "dbName": "اسم قاعدة البيانات",
       "schema": "المخطط",
       "schemaDesc": "مخطط PostgreSQL (يُتجاهل لـ SQLite). الافتراضي 'public'. يجب أن يكون المخطط موجوداً مسبقاً.",
@@ -1269,7 +1270,7 @@
       "enable": "تفعيل Redis",
       "enableDesc": "يُستخدم للتخزين المؤقت وقوائم BullMQ وعدّادات تحديد المعدّل وتوزيع WebSocket عبر عدة عُقد",
       "useBuiltIn": "استخدام حاوية Redis المدمجة",
-      "builtInDesc": "سيدير OpenWA حاوية Redis نيابةً عنك",
+      "builtInDesc": "سيدير UbsBlast حاوية Redis نيابةً عنك",
       "queueTitle": "تفعيل نظام قوائم BullMQ",
       "queueDesc": "استخدام قوائم الرسائل لتوصيل موثوق للرسائل والويب هوك",
       "statsTitle": "إحصائيات القوائم",
@@ -1291,7 +1292,7 @@
       "s3": "Amazon S3",
       "s3Desc": "تخزين سحابي (متوافق مع S3)",
       "useBuiltIn": "استخدام حاوية MinIO المدمجة",
-      "builtInDesc": "سيدير OpenWA حاوية MinIO (متوافقة مع S3) نيابةً عنك",
+      "builtInDesc": "سيدير UbsBlast حاوية MinIO (متوافقة مع S3) نيابةً عنك",
       "storagePath": "مسار التخزين",
       "bucket": "اسم الحاوية",
       "region": "المنطقة",
@@ -1350,7 +1351,7 @@
       "importFailed": "تعذّر استيراد البيانات",
       "importOk": "تمّ استيراد البيانات",
       "importConfirm": "سيؤدّي الاستيراد إلى استبدال جميع البيانات الحالية بالنسخة الاحتياطية ({{rows}} صفًّا). لا يمكن التراجع عن هذا الإجراء. هل تريد المتابعة؟",
-      "invalidFile": "هذا الملفّ ليس نسخة احتياطية صالحة لبيانات OpenWA.",
+      "invalidFile": "هذا الملفّ ليس نسخة احتياطية صالحة لبيانات UbsBlast.",
       "importTooLarge": "النسخة الاحتياطية أكبر من حدّ الطلب. زِد قيمة BODY_SIZE_LIMIT على الخادم ثم أعد المحاولة.",
       "importStopped": "توقّف الخادم أثناء الاستيراد وتراجع عنه، لذا لم تتغيّر بياناتك. أعد استيراد الملف نفسه بعد عودة الخادم."
     },
@@ -1385,7 +1386,7 @@
     "uninstallConfirm": "إزالة \"{{name}}\"؟ سيؤدي ذلك إلى حذف ملفاتها.",
     "empty": {
       "title": "لم يتم العثور على إضافات",
-      "description": "ثبّت إضافات لتوسيع وظائف OpenWA"
+      "description": "ثبّت إضافات لتوسيع وظائف UbsBlast"
     },
     "config": {
       "title": "إعداد {{name}}",
@@ -1408,7 +1409,7 @@
       "trustWarning": "تعمل الإضافات بكامل صلاحيات عملية البوابة — البيئة المعزولة تحتوي الأعطال فقط، لا الشيفرة الخبيثة. ثبّت فقط الإضافات التي تثق بها.",
       "choose": "اختر ملف .zip…",
       "tooLarge": "يتجاوز الملف الحد الأقصى البالغ 5 MB.",
-      "catalogHint": "ثبّت مباشرة من كتالوج إضافات OpenWA. يتم جلب ملف .zip من جانب الخادم عبر حماية SSRF، ثم يُتحقق منه ويُشغَّل في وضع الحماية.",
+      "catalogHint": "ثبّت مباشرة من كتالوج إضافات UbsBlast. يتم جلب ملف .zip من جانب الخادم عبر حماية SSRF، ثم يُتحقق منه ويُشغَّل في وضع الحماية.",
       "catalogTeaser": "تبحث عن إضافات؟",
       "catalogTeaserSuffix": "يتصفح المتجر الرسمي.",
       "tabCatalog": "الكتالوج",
@@ -1535,5 +1536,52 @@
       "current": "هذه الجلسة"
     },
     "loading": "جارٍ البحث…"
+  },
+  "massal": {
+    "title": "Bulk Message",
+    "subtitle": "Send messages to multiple contacts at once",
+    "importContacts": "Import Contacts",
+    "fileImport": "File",
+    "manualInput": "Manual",
+    "dropZone": "Drop CSV or TXT file here, or click to browse",
+    "dropZoneHint": "Supports CSV (with phone/name columns) and TXT (one number per line)",
+    "manualPlaceholder": "+628123456789\n+628987654321\n+6281234567890",
+    "manualHint": "One phone number per line, or separated by commas",
+    "addContacts": "Add Contacts",
+    "selected": "selected",
+    "clearAll": "Clear All",
+    "phone": "Phone",
+    "name": "Name",
+    "noContacts": "Import contacts to get started",
+    "composeMessage": "Compose Message",
+    "session": "WhatsApp Session",
+    "loadingSessions": "Loading sessions…",
+    "noReadySessions": "No ready sessions available",
+    "messageType": "Message Type",
+    "typeText": "Text",
+    "typeImage": "Image",
+    "typeVideo": "Video",
+    "typeAudio": "Audio",
+    "typeDocument": "Document",
+    "mediaUrl": "Media URL",
+    "mediaUrlInvalid": "Media URL must start with http:// or https://",
+    "messageContent": "Message",
+    "caption": "Caption",
+    "messagePlaceholder": "Type your message here…",
+    "variableHint": "Use {{name}} or {{phone}} for personalization",
+    "delay": "Delay (seconds)",
+    "randomize": "Randomize (+0-2s)",
+    "delayHint": "Delay between each message to avoid rate limiting",
+    "sendMassal": "Send to {{count}} contacts",
+    "sending": "Sending…",
+    "cancelMassal": "Cancel Send",
+    "batchProgress": "Batch Progress",
+    "sent": "Sent",
+    "failed": "Failed",
+    "pending": "Pending",
+    "results": "Results",
+    "recipient": "Recipient",
+    "status": "Status",
+    "detail": "Detail"
   }
 }

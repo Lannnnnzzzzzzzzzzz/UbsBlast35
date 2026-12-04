@@ -15,6 +15,7 @@ export const DASHBOARD_PAGE_CAPABILITIES = {
   '/templates': ['templates:read', 'sessions:read'],
   '/api-keys': ['apikeys:manage'],
   '/message-tester': ['messages:send', 'sessions:read'],
+  '/massal': ['messages:send', 'sessions:read'],
   '/infrastructure': ['infra:read'],
   '/plugins': ['plugins:read'],
   '/logs': ['audit:read'],

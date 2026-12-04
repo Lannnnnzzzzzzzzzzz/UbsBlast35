@@ -6,7 +6,7 @@
     }
   },
   "common": {
-    "appName": "OpenWA",
+    "appName": "UbsBlast",
     "updateAvailable": "v{{version}} disponibile",
     "loading": "Caricamento...",
     "cancel": "Annulla",
@@ -72,7 +72,8 @@
     "messageTester": "Messaggio di prova",
     "infrastructure": "Infrastruttura",
     "plugins": "Plugin",
-    "logs": "Log"
+    "logs": "Log",
+    "massal": "Bulk Send"
   },
   "chats": {
     "edited": "Modificato",
@@ -397,7 +398,7 @@
     "sessionNotKept": "La chiave è stata accettata, ma questo browser non ha conservato il cookie di sessione. La dashboard e l'API devono trovarsi sullo stesso sito o essere servite dalla stessa origine.",
     "help": "Serve aiuto?",
     "viewDocs": "Visualizza la documentazione",
-    "footer": "Fatto con il ❤️ da Yudhi Armyndharis e dalla Community di OpenWA",
+    "footer": "Fatto con il ❤️ da Yudhi Armyndharis e dalla Community di UbsBlast",
     "version": "v{{version}} · {{date}}"
   },
   "dashboard": {
@@ -615,7 +616,7 @@
       "tos_block": "Bloccato da WhatsApp",
       "proxy_block": "Connessione bloccata",
       "passkey_required": "Passkey richiesta",
-      "passkey_required_note": "WhatsApp ha richiesto una passkey per completare il collegamento di questo dispositivo. OpenWA non può rispondere a questa richiesta, quindi riprovare con un nuovo codice non completerà il collegamento.",
+      "passkey_required_note": "WhatsApp ha richiesto una passkey per completare il collegamento di questo dispositivo. UbsBlast non può rispondere a questa richiesta, quindi riprovare con un nuovo codice non completerà il collegamento.",
       "until": "fino al {{date}}"
     }
   },
@@ -1078,7 +1079,7 @@
     "zeroMessages": "Zero messaggi inviati",
     "noSession": {
       "title": "Nessuna sessione WhatsApp connessa.",
-      "desc": "Per verificare i numeri di telefono, OpenWA richiede almeno una sessione autenticata.",
+      "desc": "Per verificare i numeri di telefono, UbsBlast richiede almeno una sessione autenticata.",
       "goToSessions": "Vai alle sessioni"
     },
     "tabs": {
@@ -1206,7 +1207,7 @@
       "postgres": "PostgreSQL",
       "postgresDesc": "Database pronto per la produzione",
       "useBuiltIn": "Usa Container PostgreSQL Integrato",
-      "builtInDesc": "OpenWA gestirà un container PostgreSQL per te",
+      "builtInDesc": "UbsBlast gestirà un container PostgreSQL per te",
       "dbName": "Nome Database",
       "schema": "Schema",
       "schemaDesc": "Schema PostgreSQL (ignorato per SQLite). Predefinito 'public'. Lo schema deve esistere già.",
@@ -1241,7 +1242,7 @@
       "enable": "Abilita Redis",
       "enableDesc": "Usato per la cache, le code BullMQ, i contatori di rate limiting e la distribuzione WebSocket multi-nodo",
       "useBuiltIn": "Usa Container Redis Integrato",
-      "builtInDesc": "OpenWA gestirà un container Redis per te",
+      "builtInDesc": "UbsBlast gestirà un container Redis per te",
       "queueTitle": "Abilita Sistema di Code BullMQ",
       "queueDesc": "Usa le code di messaggi per una consegna affidabile di messaggi e webhook",
       "statsTitle": "Statistiche delle Code",
@@ -1263,7 +1264,7 @@
       "s3": "Amazon S3",
       "s3Desc": "Archiviazione Cloud (compatibile con S3)",
       "useBuiltIn": "Usa Container MinIO Integrato",
-      "builtInDesc": "OpenWA gestirà un container MinIO (compatibile con S3) per te",
+      "builtInDesc": "UbsBlast gestirà un container MinIO (compatibile con S3) per te",
       "storagePath": "Percorso Archiviazione",
       "bucket": "Nome Bucket",
       "region": "Regione",
@@ -1322,7 +1323,7 @@
       "importFailed": "Impossibile importare i dati",
       "importOk": "Dati importati",
       "importConfirm": "L'importazione SOSTITUIRÀ tutti i dati attuali con il backup ({{rows}} righe). Questa operazione non può essere annullata. Continuare?",
-      "invalidFile": "Questo file non è un backup dati valido di OpenWA.",
+      "invalidFile": "Questo file non è un backup dati valido di UbsBlast.",
       "importTooLarge": "Il backup supera il limite della richiesta. Aumenta BODY_SIZE_LIMIT sul server e riprova.",
       "importStopped": "Il server si è arrestato durante l'importazione e l'ha annullata, quindi i tuoi dati non sono cambiati. Importa di nuovo lo stesso file quando il server sarà tornato disponibile."
     },
@@ -1357,7 +1358,7 @@
     "uninstallConfirm": "Disinstallare \"{{name}}\"? Questa operazione ne elimina i file.",
     "empty": {
       "title": "Nessun Plugin Trovato",
-      "description": "Installa i plugin per estendere le funzionalità di OpenWA"
+      "description": "Installa i plugin per estendere le funzionalità di UbsBlast"
     },
     "config": {
       "title": "Configura {{name}}",
@@ -1380,7 +1381,7 @@
       "trustWarning": "I plugin vengono eseguiti con i pieni privilegi del processo del gateway — la sandbox contiene gli arresti anomali, non il codice dannoso. Installa solo plugin di cui ti fidi.",
       "choose": "Scegli un file .zip…",
       "tooLarge": "Il file supera il limite di 5 MB.",
-      "catalogHint": "Installa direttamente dal catalogo dei plugin di OpenWA. Lo .zip viene recuperato lato server tramite la protezione SSRF, quindi validato ed eseguito in sandbox.",
+      "catalogHint": "Installa direttamente dal catalogo dei plugin di UbsBlast. Lo .zip viene recuperato lato server tramite la protezione SSRF, quindi validato ed eseguito in sandbox.",
       "catalogTeaser": "Cerchi plugin?",
       "catalogTeaserSuffix": "sfoglia il marketplace ufficiale.",
       "tabCatalog": "Catalogo",
@@ -1507,5 +1508,52 @@
       "current": "Questa sessione"
     },
     "loading": "Ricerca…"
+  },
+  "massal": {
+    "title": "Bulk Message",
+    "subtitle": "Send messages to multiple contacts at once",
+    "importContacts": "Import Contacts",
+    "fileImport": "File",
+    "manualInput": "Manual",
+    "dropZone": "Drop CSV or TXT file here, or click to browse",
+    "dropZoneHint": "Supports CSV (with phone/name columns) and TXT (one number per line)",
+    "manualPlaceholder": "+628123456789\n+628987654321\n+6281234567890",
+    "manualHint": "One phone number per line, or separated by commas",
+    "addContacts": "Add Contacts",
+    "selected": "selected",
+    "clearAll": "Clear All",
+    "phone": "Phone",
+    "name": "Name",
+    "noContacts": "Import contacts to get started",
+    "composeMessage": "Compose Message",
+    "session": "WhatsApp Session",
+    "loadingSessions": "Loading sessions…",
+    "noReadySessions": "No ready sessions available",
+    "messageType": "Message Type",
+    "typeText": "Text",
+    "typeImage": "Image",
+    "typeVideo": "Video",
+    "typeAudio": "Audio",
+    "typeDocument": "Document",
+    "mediaUrl": "Media URL",
+    "mediaUrlInvalid": "Media URL must start with http:// or https://",
+    "messageContent": "Message",
+    "caption": "Caption",
+    "messagePlaceholder": "Type your message here…",
+    "variableHint": "Use {{name}} or {{phone}} for personalization",
+    "delay": "Delay (seconds)",
+    "randomize": "Randomize (+0-2s)",
+    "delayHint": "Delay between each message to avoid rate limiting",
+    "sendMassal": "Send to {{count}} contacts",
+    "sending": "Sending…",
+    "cancelMassal": "Cancel Send",
+    "batchProgress": "Batch Progress",
+    "sent": "Sent",
+    "failed": "Failed",
+    "pending": "Pending",
+    "results": "Results",
+    "recipient": "Recipient",
+    "status": "Status",
+    "detail": "Detail"
   }
 }

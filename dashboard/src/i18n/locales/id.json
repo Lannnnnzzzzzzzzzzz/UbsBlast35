@@ -6,7 +6,7 @@
     }
   },
   "common": {
-    "appName": "OpenWA",
+    "appName": "UbsBlast",
     "updateAvailable": "v{{version}} tersedia",
     "loading": "Memuat...",
     "cancel": "Batal",
@@ -70,7 +70,8 @@
     "messageTester": "Penguji Pesan",
     "infrastructure": "Infrastruktur",
     "plugins": "Plugin",
-    "logs": "Log"
+    "logs": "Log",
+    "massal": "Massal"
   },
   "chats": {
     "edited": "Diedit",
@@ -392,7 +393,7 @@
     "sessionNotKept": "Kunci diterima, tetapi browser ini tidak menyimpan cookie sesi. Dasbor dan API harus berada di situs yang sama, atau disajikan dari origin yang sama.",
     "help": "Butuh bantuan?",
     "viewDocs": "Lihat Dokumentasi",
-    "footer": "Dibuat dengan ❤️ oleh Yudhi Armyndharis dan Komunitas OpenWA",
+    "footer": "UbsBlast — dikembangkan dari OpenWA oleh Yudhi Armyndharis dan komunitas OpenWA",
     "version": "v{{version}} · {{date}}"
   },
   "dashboard": {
@@ -610,7 +611,7 @@
       "tos_block": "Diblokir oleh WhatsApp",
       "proxy_block": "Koneksi diblokir",
       "passkey_required": "Passkey diperlukan",
-      "passkey_required_note": "WhatsApp meminta passkey untuk menyelesaikan penautan perangkat ini. OpenWA tidak dapat menjawab permintaan itu, sehingga mencoba lagi dengan kode baru tidak akan menyelesaikan penautan.",
+      "passkey_required_note": "WhatsApp meminta passkey untuk menyelesaikan penautan perangkat ini. UbsBlast tidak dapat menjawab permintaan itu, sehingga mencoba lagi dengan kode baru tidak akan menyelesaikan penautan.",
       "until": "sampai {{date}}"
     }
   },
@@ -1072,7 +1073,7 @@
     "zeroMessages": "Nol Pesan Terkirim",
     "noSession": {
       "title": "Tidak ada sesi WhatsApp aktif yang terhubung.",
-      "desc": "Untuk memeriksa nomor telepon, OpenWA memerlukan setidaknya satu sesi yang sudah terautentikasi.",
+      "desc": "Untuk memeriksa nomor telepon, UbsBlast memerlukan setidaknya satu sesi yang sudah terautentikasi.",
       "goToSessions": "Buka Sesi"
     },
     "tabs": {
@@ -1197,7 +1198,7 @@
       "postgres": "PostgreSQL",
       "postgresDesc": "Database siap produksi",
       "useBuiltIn": "Gunakan Container PostgreSQL Bawaan",
-      "builtInDesc": "OpenWA akan mengelola container PostgreSQL untuk Anda",
+      "builtInDesc": "UbsBlast akan mengelola container PostgreSQL untuk Anda",
       "dbName": "Nama Database",
       "schema": "Skema",
       "schemaDesc": "Skema PostgreSQL (diabaikan untuk SQLite). Default 'public'. Skema harus sudah ada.",
@@ -1232,7 +1233,7 @@
       "enable": "Aktifkan Redis",
       "enableDesc": "Digunakan untuk caching, antrian BullMQ, penghitung rate limit, dan distribusi WebSocket multi-node",
       "useBuiltIn": "Gunakan Container Redis Bawaan",
-      "builtInDesc": "OpenWA akan mengelola container Redis untuk Anda",
+      "builtInDesc": "UbsBlast akan mengelola container Redis untuk Anda",
       "queueTitle": "Aktifkan Sistem Antrian BullMQ",
       "queueDesc": "Gunakan antrian pesan untuk pengiriman pesan dan webhook yang andal",
       "statsTitle": "Statistik Antrian",
@@ -1255,7 +1256,7 @@
       "s3": "Amazon S3",
       "s3Desc": "Penyimpanan cloud (kompatibel S3)",
       "useBuiltIn": "Gunakan Container MinIO Bawaan",
-      "builtInDesc": "OpenWA akan mengelola container MinIO (kompatibel S3) untuk Anda",
+      "builtInDesc": "UbsBlast akan mengelola container MinIO (kompatibel S3) untuk Anda",
       "storagePath": "Path Penyimpanan",
       "bucket": "Nama Bucket",
       "region": "Region",
@@ -1292,7 +1293,7 @@
       "importFailed": "Gagal mengimpor data",
       "importOk": "Data diimpor",
       "importConfirm": "Mengimpor akan MENGGANTI semua data saat ini dengan cadangan ({{rows}} baris). Ini tidak dapat dibatalkan. Lanjutkan?",
-      "invalidFile": "Berkas tersebut bukan cadangan data OpenWA yang valid.",
+      "invalidFile": "Berkas tersebut bukan cadangan data UbsBlast yang valid.",
       "importTooLarge": "Cadangan terlalu besar untuk batas permintaan. Tingkatkan BODY_SIZE_LIMIT di server dan coba lagi.",
       "importStopped": "Server berhenti saat impor berjalan dan membatalkannya, jadi data Anda tidak berubah. Impor berkas yang sama lagi setelah server kembali aktif."
     },
@@ -1348,7 +1349,7 @@
     "uninstallConfirm": "Copot \"{{name}}\"? Ini akan menghapus berkasnya.",
     "empty": {
       "title": "Tidak ada plugin terpasang",
-      "description": "Instal plugin untuk memperluas kemampuan OpenWA."
+      "description": "Instal plugin untuk memperluas kemampuan UbsBlast."
     },
     "config": {
       "title": "Konfigurasi {{name}}",
@@ -1371,7 +1372,7 @@
       "trustWarning": "Plugin berjalan dengan hak penuh proses gateway — sandbox menampung crash, bukan kode berbahaya. Instal hanya plugin yang Anda percayai.",
       "choose": "Pilih berkas .zip…",
       "tooLarge": "Berkas melebihi batas 5 MB.",
-      "catalogHint": "Instal langsung dari katalog plugin OpenWA. Berkas .zip diambil sisi server melalui pengaman SSRF, lalu divalidasi dan di-sandbox.",
+      "catalogHint": "Instal langsung dari katalog plugin UbsBlast. Berkas .zip diambil sisi server melalui pengaman SSRF, lalu divalidasi dan di-sandbox.",
       "catalogTeaser": "Mencari plugin?",
       "catalogTeaserSuffix": "menjelajahi marketplace resmi.",
       "tabCatalog": "Katalog",
@@ -1498,5 +1499,52 @@
       "current": "Sesi ini"
     },
     "loading": "Mencari…"
+  },
+  "massal": {
+    "title": "Pesan Massal",
+    "subtitle": "Kirim pesan ke banyak kontak sekaligus",
+    "importContacts": "Impor Kontak",
+    "fileImport": "File",
+    "manualInput": "Manual",
+    "dropZone": "Seret file CSV atau TXT ke sini, atau klik untuk memilih",
+    "dropZoneHint": "Mendukung CSV (kolom phone/nama) dan TXT (satu nomor per baris)",
+    "manualPlaceholder": "+628123456789\n+628987654321\n+6281234567890",
+    "manualHint": "Satu nomor per baris, atau dipisah koma",
+    "addContacts": "Tambah Kontak",
+    "selected": "terpilih",
+    "clearAll": "Hapus Semua",
+    "phone": "Nomor",
+    "name": "Nama",
+    "noContacts": "Impor kontak untuk memulai",
+    "composeMessage": "Tulis Pesan",
+    "session": "Sesi WhatsApp",
+    "loadingSessions": "Memuat sesi…",
+    "noReadySessions": "Tidak ada sesi yang siap",
+    "messageType": "Tipe Pesan",
+    "typeText": "Teks",
+    "typeImage": "Gambar",
+    "typeVideo": "Video",
+    "typeAudio": "Audio",
+    "typeDocument": "Dokumen",
+    "mediaUrl": "URL Media",
+    "mediaUrlInvalid": "URL media harus diawali http:// atau https://",
+    "messageContent": "Pesan",
+    "caption": "Caption",
+    "messagePlaceholder": "Ketik pesanmu di sini…",
+    "variableHint": "Gunakan {{name}} atau {{phone}} untuk personalisasi",
+    "delay": "Jeda (detik)",
+    "randomize": "Acak (+0-2 dtk)",
+    "delayHint": "Jeda antar pesan untuk menghindari rate limit",
+    "sendMassal": "Kirim ke {{count}} kontak",
+    "sending": "Mengirim…",
+    "cancelMassal": "Batalkan Kiriman",
+    "batchProgress": "Progres Batch",
+    "sent": "Terkirim",
+    "failed": "Gagal",
+    "pending": "Menunggu",
+    "results": "Hasil",
+    "recipient": "Penerima",
+    "status": "Status",
+    "detail": "Detail"
   }
 }
