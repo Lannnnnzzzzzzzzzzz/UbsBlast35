@@ -557,7 +557,7 @@ describe('IntegrationInstanceController (e2e)', () => {
     // The database stops answering writes the moment the row goes out.
     let away = false;
     const refused = () =>
-      Object.assign(new DatabaseError('database "openwa" is not currently accepting connections', 118, 'error'), {
+      Object.assign(new DatabaseError('database "ubsblast" is not currently accepting connections', 118, 'error'), {
         severity: 'FATAL',
         code: '55000',
       });
@@ -621,7 +621,7 @@ describe('IntegrationInstanceController (e2e)', () => {
       }),
     );
     const refused = () =>
-      Object.assign(new DatabaseError('database "openwa" is not currently accepting connections', 118, 'error'), {
+      Object.assign(new DatabaseError('database "ubsblast" is not currently accepting connections', 118, 'error'), {
         severity: 'FATAL',
         code: '55000',
       });

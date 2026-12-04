@@ -50,7 +50,7 @@ export const CONFIG_UI_CSP = [
 ].join('; ');
 
 const XLINK_NS = 'http://www.w3.org/1999/xlink';
-const NONCE_PLACEHOLDER = '__OPENWA_CSP_NONCE__';
+const NONCE_PLACEHOLDER = '__UBSBLAST_CSP_NONCE__';
 
 /**
  * Inject CONFIG_UI_CSP into a parsed config-UI document, as the FIRST element of <head>: a CSP
@@ -85,13 +85,13 @@ function isExternalScript(script: Element): boolean {
  * CSP nonce onto inline `<script>` elements only (skipping external HTML `src` and SVG `href` /
  * `xlink:href` scripts) and prepend CONFIG_UI_CSP into `<head>`.
  *
- * When `nonce` is omitted, reads `<meta name="openwa-csp-nonce">` from the current document.
+ * When `nonce` is omitted, reads `<meta name="ubsblast-csp-nonce">` from the current document.
  */
 export function hardenConfigUiHtml(source: string, nonce?: string): string {
   const resolvedNonce = (
     nonce ??
     (typeof document !== 'undefined'
-      ? (document.querySelector<HTMLMetaElement>('meta[name="openwa-csp-nonce"]')?.content ?? '')
+      ? (document.querySelector<HTMLMetaElement>('meta[name="ubsblast-csp-nonce"]')?.content ?? '')
       : '')
   ).trim();
   const doc = new DOMParser().parseFromString(source, 'text/html');

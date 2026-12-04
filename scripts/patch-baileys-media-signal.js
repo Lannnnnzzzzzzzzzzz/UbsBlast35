@@ -7,7 +7,7 @@
  * on a stalled origin or proxy) could not cancel the underlying HTTP request, leaving the socket
  * open until the server closed it or Node's idle timeout elapsed.
  *
- * Forwarding `signal: options.signal` lets OpenWA's `AbortController` cancel the in-flight HTTP
+ * Forwarding `signal: options.signal` lets UbsBlast's `AbortController` cancel the in-flight HTTP
  * request immediately on timeout, size-cap breach, or early stream teardown.
  *
  * Exact and self-disabling, like the sibling patchers: an unknown upstream shape fails the build
@@ -22,7 +22,7 @@ const { writeFileAtomic } = require('./atomic-write');
 const DEFAULT_BAILEYS = path.join(__dirname, '..', 'node_modules', '@whiskeysockets', 'baileys');
 const MEDIA_PATH = path.join('lib', 'Utils', 'messages-media.js');
 
-const MARKER = 'OpenWA: forward AbortSignal to getHttpStream fetch';
+const MARKER = 'UbsBlast: forward AbortSignal to getHttpStream fetch';
 
 const FETCH_FIND = `    const response = await fetch(url.toString(), {
         dispatcher: options.dispatcher,

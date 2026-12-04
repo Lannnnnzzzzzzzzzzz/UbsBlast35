@@ -139,7 +139,7 @@ describe('isDatabaseError', () => {
     ['a failed statement from another copy of typeorm', { name: 'QueryFailedError', message: 'x', driverError: {} }],
     [
       'PostgreSQL refusing a connection, unwrapped',
-      Object.assign(new DatabaseError('database "openwa" is not currently accepting connections', 118, 'error'), {
+      Object.assign(new DatabaseError('database "ubsblast" is not currently accepting connections', 118, 'error'), {
         code: '55000',
       }),
     ],
@@ -185,7 +185,7 @@ describe('markConnectFailures', () => {
 describe('isTransientDbError on a database host that cannot be reached', () => {
   /** What a socket raises for the code, as Node reports it. */
   const socketError = (code: string): Error =>
-    Object.assign(new Error(`connect ${code} openwa-db:5432`), { code, syscall: 'connect' });
+    Object.assign(new Error(`connect ${code} ubsblast-db:5432`), { code, syscall: 'connect' });
 
   const fromDataConnection = async (code: string): Promise<Error> => {
     const driver = { obtainMasterConnection: () => Promise.reject(socketError(code)) };

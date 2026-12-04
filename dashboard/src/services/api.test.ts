@@ -24,7 +24,7 @@ before(async () => {
 beforeEach(() => {
   navigations.length = 0;
   sessionStorage.clear();
-  sessionStorage.setItem('openwa_api_key_id', 'key-actor-1');
+  sessionStorage.setItem('ubsblast_api_key_id', 'key-actor-1');
 });
 
 function answer(status: number, message: string): void {
@@ -56,9 +56,9 @@ for (const [status, message] of [
     answer(status, message);
     const call = sessionApi.list();
     assert.equal(await settled(call), false, 'the call settled, so its caller would render the failure');
-    assert.equal(sessionStorage.getItem('openwa_api_key_id'), null);
+    assert.equal(sessionStorage.getItem('ubsblast_api_key_id'), null);
     assert.deepEqual(navigations, ['/']);
-    const syncRaw = localStorage.getItem('openwa_auth_sync');
+    const syncRaw = localStorage.getItem('ubsblast_auth_sync');
     assert.ok(syncRaw, 'expected cross-tab logout broadcast');
     const syncEvent = JSON.parse(syncRaw) as { type?: string };
     assert.equal(syncEvent.type, 'logout');
@@ -72,12 +72,12 @@ test('a role 403 keeps the session actor and rejects with the status', async () 
     assert.equal(err.message, 'Insufficient permissions. Required: operator');
     return true;
   });
-  assert.equal(sessionStorage.getItem('openwa_api_key_id'), 'key-actor-1');
+  assert.equal(sessionStorage.getItem('ubsblast_api_key_id'), 'key-actor-1');
   assert.deepEqual(navigations, []);
 });
 
 test('all request shapes send cookie credentials and X-Requested-With without an X-API-Key header', async () => {
-  sessionStorage.setItem('openwa_api_key', 'should-never-be-sent');
+  sessionStorage.setItem('ubsblast_api_key', 'should-never-be-sent');
   const seen: Array<{ credentials?: RequestCredentials; csrf: string | null; apiKeyHeader: string | null }> = [];
   globalThis.fetch = ((_input: RequestInfo | URL, init?: RequestInit) => {
     const headers = new Headers(init?.headers);
@@ -94,9 +94,9 @@ test('all request shapes send cookie credentials and X-Requested-With without an
   await sessionApi.getMessageMediaBlob('s1', '100@c.us', 'WA1');
 
   assert.deepEqual(seen, [
-    { credentials: 'include', csrf: 'OpenWA-Dashboard', apiKeyHeader: null },
-    { credentials: 'include', csrf: 'OpenWA-Dashboard', apiKeyHeader: null },
-    { credentials: 'include', csrf: 'OpenWA-Dashboard', apiKeyHeader: null },
+    { credentials: 'include', csrf: 'UbsBlast-Dashboard', apiKeyHeader: null },
+    { credentials: 'include', csrf: 'UbsBlast-Dashboard', apiKeyHeader: null },
+    { credentials: 'include', csrf: 'UbsBlast-Dashboard', apiKeyHeader: null },
   ]);
 });
 
@@ -165,12 +165,12 @@ for (const [status, message] of keyFailures) {
         const pending = deferAnswers(status, message);
         const result = call();
         await new Promise(resolve => setImmediate(resolve));
-        assert.deepEqual(pending.sent, [{ credentials: 'include', csrf: 'OpenWA-Dashboard', apiKeyHeader: null }]);
-        sessionStorage.removeItem('openwa_api_key_id');
-        sessionStorage.setItem('openwa_api_key_id', 'key-actor-2');
+        assert.deepEqual(pending.sent, [{ credentials: 'include', csrf: 'UbsBlast-Dashboard', apiKeyHeader: null }]);
+        sessionStorage.removeItem('ubsblast_api_key_id');
+        sessionStorage.setItem('ubsblast_api_key_id', 'key-actor-2');
         pending.release();
         await rejectsWithStatus(result, status);
-        assert.equal(sessionStorage.getItem('openwa_api_key_id'), 'key-actor-2');
+        assert.equal(sessionStorage.getItem('ubsblast_api_key_id'), 'key-actor-2');
         assert.deepEqual(navigations, []);
       },
     );
@@ -181,7 +181,7 @@ for (const [status, message] of keyFailures) {
       await new Promise(resolve => setImmediate(resolve));
       pending.release();
       assert.equal(await settled(result), false, 'the call settled, so its caller would render the failure');
-      assert.equal(sessionStorage.getItem('openwa_api_key_id'), null);
+      assert.equal(sessionStorage.getItem('ubsblast_api_key_id'), null);
       assert.deepEqual(navigations, ['/']);
     });
 
@@ -189,11 +189,11 @@ for (const [status, message] of keyFailures) {
       const pending = deferAnswers(status, message);
       const result = call();
       await new Promise(resolve => setImmediate(resolve));
-      assert.deepEqual(pending.sent, [{ credentials: 'include', csrf: 'OpenWA-Dashboard', apiKeyHeader: null }]);
-      sessionStorage.removeItem('openwa_api_key_id');
+      assert.deepEqual(pending.sent, [{ credentials: 'include', csrf: 'UbsBlast-Dashboard', apiKeyHeader: null }]);
+      sessionStorage.removeItem('ubsblast_api_key_id');
       pending.release();
       assert.equal(await settled(result), false, 'the call settled, so its caller would render the failure');
-      assert.equal(sessionStorage.getItem('openwa_api_key_id'), null);
+      assert.equal(sessionStorage.getItem('ubsblast_api_key_id'), null);
       assert.deepEqual(navigations, []);
     });
   }
@@ -207,30 +207,30 @@ for (const [status, message] of keyFailures) {
     for (const result of results) {
       assert.equal(await settled(result), false, 'the call settled, so its caller would render the failure');
     }
-    assert.equal(sessionStorage.getItem('openwa_api_key_id'), null);
+    assert.equal(sessionStorage.getItem('ubsblast_api_key_id'), null);
     assert.deepEqual(navigations, ['/']);
   });
 }
 
 test('a 401 for a request sent without a session while none is stored stays silent on the login form', async () => {
-  sessionStorage.removeItem('openwa_api_key_id');
+  sessionStorage.removeItem('ubsblast_api_key_id');
   answer(401, 'API key is required');
   const result = sessionApi.list();
   assert.equal(await settled(result), false, 'the call settled, so its caller would render the failure');
-  assert.equal(sessionStorage.getItem('openwa_api_key_id'), null);
+  assert.equal(sessionStorage.getItem('ubsblast_api_key_id'), null);
   assert.deepEqual(navigations, []);
 });
 
 test('a late 401 for a request sent while signed out keeps the session signed in since', stale, async () => {
-  sessionStorage.removeItem('openwa_api_key_id');
+  sessionStorage.removeItem('ubsblast_api_key_id');
   const pending = deferAnswers(401, 'API key is required');
   const result = sessionApi.list();
   await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual(pending.sent, [{ credentials: 'include', csrf: 'OpenWA-Dashboard', apiKeyHeader: null }]);
-  sessionStorage.setItem('openwa_api_key_id', 'key-actor-2');
+  assert.deepEqual(pending.sent, [{ credentials: 'include', csrf: 'UbsBlast-Dashboard', apiKeyHeader: null }]);
+  sessionStorage.setItem('ubsblast_api_key_id', 'key-actor-2');
   pending.release();
   await rejectsWithStatus(result, 401);
-  assert.equal(sessionStorage.getItem('openwa_api_key_id'), 'key-actor-2');
+  assert.equal(sessionStorage.getItem('ubsblast_api_key_id'), 'key-actor-2');
   assert.deepEqual(navigations, []);
 });
 
@@ -259,7 +259,7 @@ test('archived media forwards cancellation through fetch and the response body',
   assert.ok(reading);
   assert.ok(requested?.endsWith('/sessions/s1/messages/100%40c.us/WA1/media'));
   assert.equal(options?.credentials, 'include');
-  assert.equal((options?.headers as Record<string, string>)['X-Requested-With'], 'OpenWA-Dashboard');
+  assert.equal((options?.headers as Record<string, string>)['X-Requested-With'], 'UbsBlast-Dashboard');
   assert.equal((options?.headers as Record<string, string>)['X-API-Key'], undefined);
   assert.equal(options?.signal, controller.signal);
   controller.abort();
@@ -441,8 +441,8 @@ for (const change of ['replace key', 'sign out', 'abort'] as const) {
       return pending;
     }) as typeof fetch;
     const result = sessionApi.getChats('s1', controller.signal);
-    if (change === 'replace key') sessionStorage.setItem('openwa_api_key_id', 'key-actor-2');
-    if (change === 'sign out') sessionStorage.removeItem('openwa_api_key_id');
+    if (change === 'replace key') sessionStorage.setItem('ubsblast_api_key_id', 'key-actor-2');
+    if (change === 'sign out') sessionStorage.removeItem('ubsblast_api_key_id');
     if (change === 'abort') controller.abort();
     release(chatResponse(Array.from({ length: 1000 }, (_, i) => ({ id: `chat-${i}` }))));
     await assert.rejects(result, change === 'abort' ? { name: 'AbortError' } : /Signed out/);

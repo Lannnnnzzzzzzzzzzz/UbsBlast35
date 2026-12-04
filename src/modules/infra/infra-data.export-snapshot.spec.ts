@@ -240,7 +240,7 @@ const expectArchiveOf = async (dump: InfraExportDataResult, before: InfraExportD
 };
 
 const copiesIn = (dir: string): string[] =>
-  fs.readdirSync(dir).filter(name => name.startsWith('openwa-export-snapshot-'));
+  fs.readdirSync(dir).filter(name => name.startsWith('ubsblast-export-snapshot-'));
 
 describe.each<JournalMode>(['WAL', 'DELETE', 'memory'])(
   'a data export of a %s database is a point-in-time copy',
@@ -495,7 +495,7 @@ describe('the copy a data export reads when the database is not in WAL mode', ()
     request.abort(new Error('the client went away'));
 
     await expect(opening).rejects.toThrow('the client went away');
-    expect(fs.readdirSync(directory).filter(name => name.startsWith('openwa-export-snapshot-'))).toEqual([]);
+    expect(fs.readdirSync(directory).filter(name => name.startsWith('ubsblast-export-snapshot-'))).toEqual([]);
     await transaction.commit();
   });
 
@@ -610,20 +610,20 @@ describe('the copy a data export reads when the database is not in WAL mode', ()
 
   it('removes at boot the copies an export left when its process died, and nothing else', async () => {
     const ds = await openDatabase('DELETE');
-    const left = path.join(directory, 'openwa-export-snapshot-0b0e7c1e-5a55-4b7c-9d8e-1f2a3b4c5d6e.sqlite');
-    const other = path.join(directory, 'openwa-export-snapshot-notes.txt');
+    const left = path.join(directory, 'ubsblast-export-snapshot-0b0e7c1e-5a55-4b7c-9d8e-1f2a3b4c5d6e.sqlite');
+    const other = path.join(directory, 'ubsblast-export-snapshot-notes.txt');
     for (const file of [left, `${left}-journal`, other]) fs.writeFileSync(file, 'x');
 
     await new InfraDataService(cfg as never, ds).onApplicationBootstrap();
 
-    expect(fs.readdirSync(directory).sort()).toEqual(['data-0.sqlite', 'openwa-export-snapshot-notes.txt']);
+    expect(fs.readdirSync(directory).sort()).toEqual(['data-0.sqlite', 'ubsblast-export-snapshot-notes.txt']);
   });
 
   it('boots all the same when a leftover cannot be removed, and still removes the others', async () => {
     const ds = await openDatabase('DELETE');
     // A directory under a copy's name: unlink refuses it.
-    const stuck = path.join(directory, 'openwa-export-snapshot-11111111-1111-4111-8111-111111111111.sqlite');
-    const left = path.join(directory, 'openwa-export-snapshot-22222222-2222-4222-8222-222222222222.sqlite');
+    const stuck = path.join(directory, 'ubsblast-export-snapshot-11111111-1111-4111-8111-111111111111.sqlite');
+    const left = path.join(directory, 'ubsblast-export-snapshot-22222222-2222-4222-8222-222222222222.sqlite');
     fs.mkdirSync(stuck);
     fs.writeFileSync(left, 'x');
 

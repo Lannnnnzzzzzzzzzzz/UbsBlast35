@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace OpenWA\Tests;
+namespace UbsBlast\Tests;
 
-use OpenWA\Client;
-use OpenWA\Exceptions\OpenWANotFoundException;
+use UbsBlast\Client;
+use UbsBlast\Exceptions\UbsBlastNotFoundException;
 use PHPUnit\Framework\TestCase;
 
 class ResourcesTest extends TestCase
@@ -657,7 +657,7 @@ class ResourcesTest extends TestCase
             'message' => 'Status media not found or expired',
             'error' => 'Not Found',
         ]);
-        $this->expectException(OpenWANotFoundException::class);
+        $this->expectException(UbsBlastNotFoundException::class);
         $backend->makeClient()->status->media('s', 'w1');
     }
 

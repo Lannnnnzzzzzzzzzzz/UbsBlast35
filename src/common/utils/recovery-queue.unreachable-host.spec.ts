@@ -10,7 +10,7 @@ import {
 
 /** What a socket raises when the database's host cannot be reached, as Node reports it. */
 const unreachable = (code: string): Error =>
-  Object.assign(new Error(`getaddrinfo ${code} openwa-db`), { code, syscall: 'getaddrinfo' });
+  Object.assign(new Error(`getaddrinfo ${code} ubsblast-db`), { code, syscall: 'getaddrinfo' });
 
 /** The same error once the data connection failed to connect with it, which marks it as the database's. */
 async function fromDataConnection(code: string): Promise<Error> {

@@ -1,7 +1,7 @@
 {
-    "name": "@rmyndharis/openwa",
+    "name": "@ubsblast/ubsblast",
     "version": "0.16.0",
-    "description": "Official JavaScript/TypeScript SDK for OpenWA, the open-source WhatsApp API Gateway (not affiliated with WhatsApp or Meta)",
+    "description": "Official JavaScript/TypeScript SDK for UbsBlast, the open-source WhatsApp API Gateway (not affiliated with WhatsApp or Meta)",
     "type": "module",
     "main": "./dist/cjs/index.js",
     "module": "./dist/esm/index.js",
@@ -35,14 +35,14 @@
         "whatsapp",
         "api",
         "sdk",
-        "openwa",
+        "ubsblast",
         "gateway"
     ],
-    "author": "OpenWA Contributors",
+    "author": "UbsBlast Contributors",
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "https://github.com/rmyndharis/OpenWA",
+        "url": "https://github.com/Lannnnnzzzzzzzzzzz/UbsBlast35",
         "directory": "sdk/javascript"
     },
     "engines": {

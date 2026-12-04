@@ -232,7 +232,7 @@ describe('inter-node-proxy-auth', () => {
         secret: SECRET,
         headers: {
           ...headers,
-          'X-OpenWA-Forwarded-Sig': headers[FORWARDED_HOP_SIG_HEADER],
+          'X-UbsBlast-Forwarded-Sig': headers[FORWARDED_HOP_SIG_HEADER],
         },
         method: METHOD,
         path: PATH,
@@ -254,9 +254,9 @@ describe('inter-node-proxy-auth', () => {
       verifyForwardedHop({
         secret: SECRET,
         headers: {
-          'X-OpenWA-Forwarded': headers[FORWARDED_HOP_HEADER],
-          'X-OpenWA-Forwarded-Ts': headers[FORWARDED_HOP_TS_HEADER],
-          'X-OpenWA-Forwarded-Sig': headers[FORWARDED_HOP_SIG_HEADER],
+          'X-UbsBlast-Forwarded': headers[FORWARDED_HOP_HEADER],
+          'X-UbsBlast-Forwarded-Ts': headers[FORWARDED_HOP_TS_HEADER],
+          'X-UbsBlast-Forwarded-Sig': headers[FORWARDED_HOP_SIG_HEADER],
         },
         method: METHOD,
         path: PATH,

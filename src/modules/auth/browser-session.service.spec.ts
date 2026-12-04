@@ -51,13 +51,13 @@ describe('browser-session.util', () => {
     expect(resolveBrowserSessionTtlMs(String(60 * 60 * 1000))).toBe(60 * 60 * 1000);
   });
 
-  it('parses openwa_session from single, multi-cookie, quoted, and URL-encoded Cookie headers', () => {
+  it('parses ubsblast_session from single, multi-cookie, quoted, and URL-encoded Cookie headers', () => {
     expect(extractBrowserSessionCookie(undefined)).toBeUndefined();
     expect(extractBrowserSessionCookie('other=1; theme=dark')).toBeUndefined();
-    expect(extractBrowserSessionCookie('openwa_session=')).toBeUndefined();
-    expect(extractBrowserSessionCookie('theme=dark; openwa_session=abc_123-XYZ; path=/')).toBe('abc_123-XYZ');
-    expect(extractBrowserSessionCookie('openwa_session="quoted%2Btok"')).toBe('quoted+tok');
-    expect(extractBrowserSessionCookie(['a=1', 'openwa_session=from-array'])).toBe('from-array');
+    expect(extractBrowserSessionCookie('ubsblast_session=')).toBeUndefined();
+    expect(extractBrowserSessionCookie('theme=dark; ubsblast_session=abc_123-XYZ; path=/')).toBe('abc_123-XYZ');
+    expect(extractBrowserSessionCookie('ubsblast_session="quoted%2Btok"')).toBe('quoted+tok');
+    expect(extractBrowserSessionCookie(['a=1', 'ubsblast_session=from-array'])).toBe('from-array');
   });
 
   it('classifies header-only API surfaces as cookie-disallowed even with duplicate slashes or percent-encoding', () => {
@@ -127,13 +127,13 @@ describe('browser-session.util', () => {
 
   it('formats HttpOnly SameSite=Strict Set-Cookie headers for set and clear', () => {
     expect(formatSessionSetCookie('tok123', 3600, false)).toBe(
-      'openwa_session=tok123; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600',
+      'ubsblast_session=tok123; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600',
     );
     expect(formatSessionSetCookie('tok123', 3600, true)).toBe(
-      'openwa_session=tok123; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600; Secure',
+      'ubsblast_session=tok123; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600; Secure',
     );
     expect(formatSessionClearCookie(true)).toBe(
-      'openwa_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0; Secure',
+      'ubsblast_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0; Secure',
     );
   });
 
@@ -181,7 +181,7 @@ describe('browser-session.util', () => {
             host: 'wa.example.com',
             origin: 'https://wa.example.com',
             'sec-fetch-site': 'same-origin',
-            'x-requested-with': 'OpenWA-Dashboard',
+            'x-requested-with': 'UbsBlast-Dashboard',
           },
         },
         [],
@@ -199,7 +199,7 @@ describe('browser-session.util', () => {
             host: 'wa.example.com',
             origin: 'https://wa.example.com',
             'sec-fetch-site': 'same-origin',
-            'x-requested-with': 'OpenWA-Dashboard',
+            'x-requested-with': 'UbsBlast-Dashboard',
           },
         },
         [],
@@ -217,7 +217,7 @@ describe('browser-session.util', () => {
             host: 'localhost:2886',
             origin: 'http://localhost:2886',
             'sec-fetch-site': 'same-origin',
-            'x-requested-with': 'OpenWA-Dashboard',
+            'x-requested-with': 'UbsBlast-Dashboard',
           },
         },
         [],
@@ -235,7 +235,7 @@ describe('browser-session.util', () => {
             host: 'wa.example.com',
             origin: 'http://wa.example.com',
             'sec-fetch-site': 'same-origin',
-            'x-requested-with': 'OpenWA-Dashboard',
+            'x-requested-with': 'UbsBlast-Dashboard',
           },
         },
         [],
@@ -253,7 +253,7 @@ describe('browser-session.util', () => {
             origin: 'http://wa.example.com',
             'x-forwarded-proto': 'http, https',
             'sec-fetch-site': 'same-origin',
-            'x-requested-with': 'OpenWA-Dashboard',
+            'x-requested-with': 'UbsBlast-Dashboard',
           },
         },
         ['10.0.0.1'],
@@ -793,7 +793,7 @@ describe('BrowserSessionController audit trail (SQLite)', () => {
       headers: {
         'x-api-key': 'ow_header_key',
         'user-agent': 'Mozilla/5.0 (test browser)',
-        ...(cookie ? { cookie: `openwa_session=${cookie}` } : {}),
+        ...(cookie ? { cookie: `ubsblast_session=${cookie}` } : {}),
       },
     }) as unknown as Request;
   const logoutRequest = (cookie?: string) =>
@@ -806,9 +806,9 @@ describe('BrowserSessionController audit trail (SQLite)', () => {
         host: 'wa.example.com',
         origin: 'https://wa.example.com',
         'sec-fetch-site': 'same-origin',
-        'x-requested-with': 'OpenWA-Dashboard',
+        'x-requested-with': 'UbsBlast-Dashboard',
         'user-agent': 'Mozilla/5.0 (test browser)',
-        ...(cookie ? { cookie: `openwa_session=${cookie}` } : {}),
+        ...(cookie ? { cookie: `ubsblast_session=${cookie}` } : {}),
       },
     }) as unknown as Request;
   const auditRows = () => ds.getRepository(AuditLog).find();
@@ -1136,12 +1136,12 @@ describe('BrowserSessionController', () => {
     expect(JSON.stringify(body)).not.toContain('opaque-browser-token');
     expect(setHeader).toHaveBeenCalledWith(
       'Set-Cookie',
-      'openwa_session=opaque-browser-token; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600; Secure',
+      'ubsblast_session=opaque-browser-token; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600; Secure',
     );
     expect(setHeader).toHaveBeenCalledWith('Cache-Control', 'no-store');
   });
 
-  it('POST /auth/session revokes an existing openwa_session cookie before issuing a replacement', async () => {
+  it('POST /auth/session revokes an existing ubsblast_session cookie before issuing a replacement', async () => {
     createSession.mockResolvedValue({
       token: 'replacement-token',
       session: { id: 'bs-2' },
@@ -1152,7 +1152,7 @@ describe('BrowserSessionController', () => {
       secure: true,
       headers: {
         'x-api-key': 'ow_raw_secret',
-        cookie: 'openwa_session=prior-cookie-token',
+        cookie: 'ubsblast_session=prior-cookie-token',
       },
     } as unknown as Request;
     const res = { setHeader } as unknown as Response;
@@ -1163,7 +1163,7 @@ describe('BrowserSessionController', () => {
   });
 
   it('POST /auth/session rejects requests that lack an API key header', async () => {
-    const req = { headers: { cookie: 'openwa_session=existing' } } as unknown as Request;
+    const req = { headers: { cookie: 'ubsblast_session=existing' } } as unknown as Request;
     const res = { setHeader: jest.fn() } as unknown as Response;
     await expect(controller.createSession({ id: 'k1', role: ApiKeyRole.ADMIN } as ApiKey, req, res)).rejects.toThrow(
       UnauthorizedException,
@@ -1210,7 +1210,7 @@ describe('BrowserSessionController', () => {
         {
           method: 'DELETE',
           secure: true,
-          headers: { cookie: 'openwa_session=tok-logout', host: 'wa.example.com', origin: 'https://wa.example.com' },
+          headers: { cookie: 'ubsblast_session=tok-logout', host: 'wa.example.com', origin: 'https://wa.example.com' },
         } as unknown as Request,
         res,
       ),
@@ -1222,11 +1222,11 @@ describe('BrowserSessionController', () => {
         method: 'DELETE',
         secure: true,
         headers: {
-          cookie: 'openwa_session=tok-logout',
+          cookie: 'ubsblast_session=tok-logout',
           host: 'wa.example.com',
           origin: 'https://wa.example.com',
           'sec-fetch-site': 'same-origin',
-          'x-requested-with': 'OpenWA-Dashboard',
+          'x-requested-with': 'UbsBlast-Dashboard',
         },
       } as unknown as Request,
       res,
@@ -1235,7 +1235,7 @@ describe('BrowserSessionController', () => {
     expect(revokeByToken).toHaveBeenCalledWith('tok-logout');
     expect(setHeader).toHaveBeenCalledWith(
       'Set-Cookie',
-      'openwa_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0; Secure',
+      'ubsblast_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0; Secure',
     );
 
     revokeByToken.mockClear();
@@ -1248,7 +1248,7 @@ describe('BrowserSessionController', () => {
     expect(revokeByToken).not.toHaveBeenCalled();
     expect(setHeader).toHaveBeenCalledWith(
       'Set-Cookie',
-      'openwa_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0',
+      'ubsblast_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0',
     );
 
     // Behind a TLS-terminating reverse proxy over plain HTTP with TRUSTED_PROXIES=[]:
@@ -1260,11 +1260,11 @@ describe('BrowserSessionController', () => {
         method: 'DELETE',
         secure: false,
         headers: {
-          cookie: 'openwa_session=tok-proxy-logout',
+          cookie: 'ubsblast_session=tok-proxy-logout',
           host: 'wa.example.com',
           origin: 'https://wa.example.com',
           'sec-fetch-site': 'same-origin',
-          'x-requested-with': 'OpenWA-Dashboard',
+          'x-requested-with': 'UbsBlast-Dashboard',
         },
       } as unknown as Request,
       res,
@@ -1297,7 +1297,7 @@ describe('BrowserSessionController', () => {
       );
       expect(setHeaderTrue).toHaveBeenCalledWith(
         'Set-Cookie',
-        'openwa_session=cfg-override-token; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600; Secure',
+        'ubsblast_session=cfg-override-token; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600; Secure',
       );
 
       // Force Secure=false on an HTTPS request via ConfigService.
@@ -1313,7 +1313,7 @@ describe('BrowserSessionController', () => {
       );
       expect(setHeaderFalse).toHaveBeenCalledWith(
         'Set-Cookie',
-        'openwa_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0',
+        'ubsblast_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0',
       );
     } finally {
       if (savedSecure === undefined) delete process.env.DASHBOARD_SESSION_COOKIE_SECURE;

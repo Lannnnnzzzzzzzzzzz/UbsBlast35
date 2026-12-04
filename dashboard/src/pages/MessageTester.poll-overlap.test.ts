@@ -14,7 +14,7 @@ const json = (body: unknown, status = 200) =>
 before(async () => {
   const { installJsdomGlobals } = await import('../test-helpers/jsdom.ts');
   await installJsdomGlobals();
-  window.sessionStorage.setItem('openwa_api_key_id', 'test-key');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'test-key');
   const { i18nReady } = await import('../i18n/index.ts');
   await i18nReady;
   rtl = await import('@testing-library/react');

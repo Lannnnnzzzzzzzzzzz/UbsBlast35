@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 /**
- * Startup guard for OpenWA's install-time engine patches.
+ * Startup guard for UbsBlast's install-time engine patches.
  *
  * The patches are applied two ways, and only one of them is loud. The Docker production stage runs
  * every patcher WITHOUT `--best-effort`, so an unrecognised source shape fails the image build. A
@@ -94,7 +94,7 @@ export function unappliedPatches(family: PatchFamily, scriptsDir?: string, depDi
 export function unappliedPatchesMessage(family: PatchFamily, names: string[]): string {
   const commands = names.map(name => `\`node scripts/${name}.js\``).join(', ');
   return (
-    `The installed ${PACKAGE_FOR[family]} is missing ${names.length} of OpenWA's install-time ` +
+    `The installed ${PACKAGE_FOR[family]} is missing ${names.length} of UbsBlast's install-time ` +
     `patches: ${names.join(', ')}. The capabilities each one repairs will fail with errors that ` +
     'name no cause. The install skipped them. When it ran with --ignore-scripts, apply them with ' +
     `${commands} (or reinstall with \`npm install\`) and restart. A patcher that refused a source shape ` +

@@ -138,7 +138,7 @@ describe('SessionProxyInterceptor', () => {
 
     it('refuses forwarding a cookie-authenticated request (no API key header) to a peer with 409 ConflictException', async () => {
       const req = request({
-        headers: { cookie: 'openwa_session=node-local-tok', 'content-type': 'application/json' },
+        headers: { cookie: 'ubsblast_session=node-local-tok', 'content-type': 'application/json' },
       });
       const { interceptor, context, next, handle } = build({ req, row: row({ nodeId: 'peer-node' }) });
       await expect(interceptor.intercept(context, next)).rejects.toMatchObject({
@@ -329,7 +329,7 @@ describe('SessionProxyInterceptor', () => {
 
       expect(res.status).toHaveBeenCalledWith(201);
       expect(res.setHeader).toHaveBeenCalledWith('content-type', 'application/json');
-      expect(res.setHeader).toHaveBeenCalledWith('x-openwa-served-by', 'peer-node');
+      expect(res.setHeader).toHaveBeenCalledWith('x-ubsblast-served-by', 'peer-node');
       expect(res.setHeader).not.toHaveBeenCalledWith('x-hop-by-hop', expect.anything());
       const sentBody = (res.send.mock.calls[0] as [Buffer])[0];
       expect(JSON.parse(String(sentBody))).toEqual({ servedBy: 'the-owner' });
@@ -902,7 +902,7 @@ describe('SessionProxyInterceptor', () => {
             expect(resp.headers.get('x-ratelimit-limit-short')).toBe('10');
             expect(resp.headers.get('x-ratelimit-remaining-short')).toBe('9');
             expect(resp.headers.get('x-ratelimit-reset-short')).toBe('1');
-            expect(resp.headers.get('x-openwa-served-by')).toBe('peer-node');
+            expect(resp.headers.get('x-ubsblast-served-by')).toBe('peer-node');
           } finally {
             nodeA.closeAllConnections();
             await new Promise<void>(resolve => nodeA.close(() => resolve()));
@@ -1013,7 +1013,7 @@ describe('SessionProxyInterceptor', () => {
             body: JSON.stringify({ text: `msg-${i}` }),
           });
           expect(resp.status).toBe(201);
-          expect(resp.headers.get('x-openwa-served-by')).toBe('node-b');
+          expect(resp.headers.get('x-ubsblast-served-by')).toBe('node-b');
           expect(resp.headers.get('x-ratelimit-limit-short')).toBe('3');
           expect(resp.headers.get('x-ratelimit-remaining-short')).toBe(String(3 - i));
         }
@@ -1202,8 +1202,8 @@ describe('SessionProxyInterceptor', () => {
       const sendText = function sendText(): void {};
 
       const prefixedServer = http.createServer((req, res) => {
-        // Simulate a path-stripping reverse proxy in front of Node B that strips `/openwa`.
-        const strippedUrl = (req.url ?? '/').replace(/^\/openwa/, '') || '/';
+        // Simulate a path-stripping reverse proxy in front of Node B that strips `/ubsblast`.
+        const strippedUrl = (req.url ?? '/').replace(/^\/ubsblast/, '') || '/';
         seen.push({ method: req.method, url: req.url, headers: req.headers, body: '' });
         const ownerReq = {
           ip: '203.0.113.55',
@@ -1233,7 +1233,7 @@ describe('SessionProxyInterceptor', () => {
         );
       });
       await new Promise<void>(resolve => prefixedServer.listen(0, '127.0.0.1', resolve));
-      const prefixedBase = `http://127.0.0.1:${(prefixedServer.address() as AddressInfo).port}/openwa`;
+      const prefixedBase = `http://127.0.0.1:${(prefixedServer.address() as AddressInfo).port}/ubsblast`;
 
       try {
         for (let i = 0; i < 2; i++) {
@@ -1249,7 +1249,7 @@ describe('SessionProxyInterceptor', () => {
         }
 
         expect(seen).toHaveLength(2);
-        expect(seen[0].url).toBe(`/openwa/api/sessions/${SID}/messages/send-text?trace=1`);
+        expect(seen[0].url).toBe(`/ubsblast/api/sessions/${SID}/messages/send-text?trace=1`);
         expect(
           verifyForwardedHop({
             secret,
@@ -1304,17 +1304,17 @@ describe('forwardTarget', () => {
   it('carries the owner base path when one is configured', () => {
     expect(forwardTarget('/api/sessions/s1', 'http://10.0.0.5:2785/')).toBe('http://10.0.0.5:2785/api/sessions/s1');
     // An owner behind a path-prefixed reverse proxy: the prefix is where its API lives.
-    expect(forwardTarget('/api/sessions/s1?x=1', 'https://node-a.example.com/openwa/')).toBe(
-      'https://node-a.example.com/openwa/api/sessions/s1?x=1',
+    expect(forwardTarget('/api/sessions/s1?x=1', 'https://node-a.example.com/ubsblast/')).toBe(
+      'https://node-a.example.com/ubsblast/api/sessions/s1?x=1',
     );
-    expect(forwardTarget('/api/sessions/s1', 'https://node-a.example.com/openwa')).toBe(
-      'https://node-a.example.com/openwa/api/sessions/s1',
+    expect(forwardTarget('/api/sessions/s1', 'https://node-a.example.com/ubsblast')).toBe(
+      'https://node-a.example.com/ubsblast/api/sessions/s1',
     );
   });
 
   it('keeps the owner origin and prefix for a network-path target under a prefixed base', () => {
-    const target = new URL(forwardTarget('http://attacker.tld//evil.host/x', 'https://node-a.example.com/openwa'));
+    const target = new URL(forwardTarget('http://attacker.tld//evil.host/x', 'https://node-a.example.com/ubsblast'));
     expect(target.origin).toBe('https://node-a.example.com');
-    expect(target.pathname.startsWith('/openwa/')).toBe(true);
+    expect(target.pathname.startsWith('/ubsblast/')).toBe(true);
   });
 });

@@ -47,7 +47,7 @@ before(async () => {
   globalThis.fetch = ((input: RequestInfo | URL): Promise<Response> => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
     const path = url.replace(/^https?:\/\/[^/]+/, '');
-    const actorId = window.sessionStorage.getItem('openwa_api_key_id');
+    const actorId = window.sessionStorage.getItem('ubsblast_api_key_id');
     calls.push({ path, key: actorId });
     if (path === '/api/sessions') return Promise.resolve(json([SESSION]));
     if (/\/chats\?/.test(path)) return Promise.resolve(json(LID_CHATS));
@@ -64,9 +64,9 @@ before(async () => {
     if (path.includes('/contacts/blocked')) return Promise.resolve(json([]));
     return Promise.resolve(json({ message: `unstubbed ${path}` }, 404));
   }) as typeof fetch;
-  window.sessionStorage.setItem('openwa_user_role', 'admin');
-  window.sessionStorage.setItem('openwa_engine_type', 'whatsapp-web.js');
-  window.sessionStorage.setItem('openwa_api_key_id', 'test-key');
+  window.sessionStorage.setItem('ubsblast_user_role', 'admin');
+  window.sessionStorage.setItem('ubsblast_engine_type', 'whatsapp-web.js');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'test-key');
   const { i18nReady } = await import('../i18n/index.ts');
   await i18nReady;
   rtl = await import('@testing-library/react');

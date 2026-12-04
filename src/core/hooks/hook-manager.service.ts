@@ -18,19 +18,19 @@ const ECHO_ORIGIN_TTL_MS = 5 * 60_000;
  * host-side bridges (such as `PluginSandboxBridge`) observe whether the active chain runs in
  * fail-closed mode without exposing a public field to plugin user code.
  */
-export const HOOK_FAIL_CLOSED_SYMBOL: unique symbol = Symbol('openwa.hookFailClosed');
+export const HOOK_FAIL_CLOSED_SYMBOL: unique symbol = Symbol('ubsblast.hookFailClosed');
 
 /**
  * Attached to `HookContext` the same way (not enumerable, not writable), carrying
  * {@link HookExecuteOptions.waitForRoom} to the sandbox bridge.
  */
-export const HOOK_WAIT_FOR_ROOM_SYMBOL: unique symbol = Symbol('openwa.hookWaitForRoom');
+export const HOOK_WAIT_FOR_ROOM_SYMBOL: unique symbol = Symbol('ubsblast.hookWaitForRoom');
 
 /** Attached the same way, carrying {@link HookExecuteOptions.burstId} to the sandbox bridge. */
-export const HOOK_BURST_SYMBOL: unique symbol = Symbol('openwa.hookBurst');
+export const HOOK_BURST_SYMBOL: unique symbol = Symbol('ubsblast.hookBurst');
 
 /** Attached the same way, carrying {@link HookExecuteOptions.onDispatch} to the sandbox bridge. */
-export const HOOK_DISPATCH_SYMBOL: unique symbol = Symbol('openwa.hookDispatch');
+export const HOOK_DISPATCH_SYMBOL: unique symbol = Symbol('ubsblast.hookDispatch');
 
 /**
  * Thrown when fail-closed hook execution is active and a plugin handler throws, reports an error,

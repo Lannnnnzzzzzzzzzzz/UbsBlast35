@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace OpenWA\Resources;
+namespace UbsBlast\Resources;
 
-use OpenWA\Http\HttpExecutor;
+use UbsBlast\Http\HttpExecutor;
 
 /**
  * Search resource — full-text search across persisted messages.

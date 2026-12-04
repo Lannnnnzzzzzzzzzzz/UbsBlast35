@@ -45,8 +45,8 @@ describe('RecoveryJournal', () => {
     const saved = process.env.RECOVERY_JOURNAL_PATH;
     delete process.env.RECOVERY_JOURNAL_PATH;
     expect(resolveRecoveryJournalPath()).toBe('./data/recovery-journal.jsonl');
-    process.env.RECOVERY_JOURNAL_PATH = '/var/lib/openwa/journal.jsonl';
-    expect(resolveRecoveryJournalPath()).toBe('/var/lib/openwa/journal.jsonl');
+    process.env.RECOVERY_JOURNAL_PATH = '/var/lib/ubsblast/journal.jsonl';
+    expect(resolveRecoveryJournalPath()).toBe('/var/lib/ubsblast/journal.jsonl');
     if (saved === undefined) delete process.env.RECOVERY_JOURNAL_PATH;
     else process.env.RECOVERY_JOURNAL_PATH = saved;
   });

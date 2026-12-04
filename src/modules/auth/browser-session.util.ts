@@ -4,9 +4,9 @@ import { hashApiKey } from './api-key-hash';
 import { resolveCorsPolicy } from '../../config/bootstrap-security';
 import { ipMatches, normalizeIp } from '../../common/utils/ip';
 
-export const BROWSER_SESSION_COOKIE_NAME = 'openwa_session';
+export const BROWSER_SESSION_COOKIE_NAME = 'ubsblast_session';
 export const DASHBOARD_CSRF_HEADER = 'x-requested-with';
-export const DASHBOARD_CSRF_HEADER_VALUE = 'OpenWA-Dashboard';
+export const DASHBOARD_CSRF_HEADER_VALUE = 'UbsBlast-Dashboard';
 
 export const DEFAULT_BROWSER_SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
 export const MIN_BROWSER_SESSION_TTL_MS = 5 * 60 * 1000; // 5 minutes
@@ -30,7 +30,7 @@ export function firstHeaderValue(value: string | string[] | undefined): string |
 }
 
 /**
- * Parse the `openwa_session` cookie value from a raw Cookie header, returning undefined when absent
+ * Parse the `ubsblast_session` cookie value from a raw Cookie header, returning undefined when absent
  * or blank.
  */
 export function extractBrowserSessionCookie(cookieHeader: string | string[] | undefined): string | undefined {
@@ -147,7 +147,7 @@ export function isHttpsTransportRequest(req: CookieRequestLike, trustedProxies: 
 }
 
 /**
- * Whether to attach the `Secure` attribute to `openwa_session`. An explicit boolean
+ * Whether to attach the `Secure` attribute to `ubsblast_session`. An explicit boolean
  * `secureOverride` (from `ConfigService`) or `DASHBOARD_SESSION_COOKIE_SECURE` env value
  * (`'true'`/`'false'`) wins; otherwise follows `isHttpsTransportRequest`.
  */
@@ -282,7 +282,7 @@ const SAFE_HTTP_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 /**
  * Shared CSRF defense for cookie-authenticated non-safe HTTP methods: requires
- * `X-Requested-With: OpenWA-Dashboard` and enforces `Sec-Fetch-Site` plus scheme- and
+ * `X-Requested-With: UbsBlast-Dashboard` and enforces `Sec-Fetch-Site` plus scheme- and
  * host-normalized `Origin` checks against same-origin or explicit `CORS_ORIGINS`.
  */
 export function assertBrowserCsrfSafe(req: CookieRequestLike & { method?: string }, trustedProxies: string[]): void {

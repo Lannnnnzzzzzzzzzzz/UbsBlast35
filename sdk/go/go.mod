@@ -1,3 +1,3 @@
-module github.com/rmyndharis/OpenWA/sdk/go
+module github.com/Lannnnnzzzzzzzzzzz/UbsBlast35/sdk/go
 
 go 1.22

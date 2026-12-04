@@ -40,7 +40,7 @@ const { writeFileAtomic } = require('./atomic-write');
 const DEFAULT_BAILEYS = path.join(__dirname, '..', 'node_modules', '@whiskeysockets', 'baileys');
 const BUFFER_PATH = path.join('lib', 'Utils', 'event-buffer.js');
 
-const MARKER = 'OpenWA: keep every buffered group update, history pair and RSVP';
+const MARKER = 'UbsBlast: keep every buffered group update, history pair and RSVP';
 
 const GROUPS_FIND = `        case 'groups.update':
             const groupUpdates = eventData;

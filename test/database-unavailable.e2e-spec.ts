@@ -28,7 +28,7 @@ import type { IWhatsAppEngine } from './../src/engine/interfaces/whatsapp-engine
 
 /** What pg raises, unwrapped, when the server refuses a new connection (ALTER DATABASE ... ALLOW_CONNECTIONS false). */
 const refusedConnection = (): DatabaseError =>
-  Object.assign(new DatabaseError('database "openwa" is not currently accepting connections', 118, 'error'), {
+  Object.assign(new DatabaseError('database "ubsblast" is not currently accepting connections', 118, 'error'), {
     severity: 'FATAL',
     code: '55000',
   });

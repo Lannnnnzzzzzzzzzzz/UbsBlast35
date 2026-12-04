@@ -858,7 +858,7 @@ describe('ApiKeyGuard', () => {
       else process.env.NODE_ENV = savedEnv.nodeEnv;
     });
 
-    it('authenticates safe GET requests using openwa_session cookie without requiring X-Requested-With', async () => {
+    it('authenticates safe GET requests using ubsblast_session cookie without requiring X-Requested-With', async () => {
       const apiKey = createMockApiKey({ role: ApiKeyRole.ADMIN });
       browserSessionService.validateSessionToken.mockResolvedValue({
         session: { id: 'bs-1', apiKeyId: apiKey.id },
@@ -866,7 +866,7 @@ describe('ApiKeyGuard', () => {
       });
 
       const ctx = makeCookieContext('GET', '/api/sessions', {
-        cookie: 'other=1; openwa_session=tok-abc; foo=bar',
+        cookie: 'other=1; ubsblast_session=tok-abc; foo=bar',
         host: 'wa.example.com',
       });
       await expect(cookieGuard.canActivate(ctx)).resolves.toBe(true);
@@ -880,7 +880,7 @@ describe('ApiKeyGuard', () => {
 
       const ctx = makeCookieContext('POST', '/api/sessions', {
         'x-api-key': 'raw-key',
-        cookie: 'openwa_session=tok-abc',
+        cookie: 'ubsblast_session=tok-abc',
       });
       await expect(cookieGuard.canActivate(ctx)).resolves.toBe(true);
       expect(authService.validateApiKey).toHaveBeenCalledWith('raw-key', '127.0.0.1', undefined);
@@ -890,7 +890,7 @@ describe('ApiKeyGuard', () => {
     it('rejects bogus cookie POST without X-Requested-With as 401 UnresolvedApiKeyException before CSRF check', async () => {
       browserSessionService.validateSessionToken.mockRejectedValue(new UnresolvedApiKeyException('Invalid session'));
       const ctx = makeCookieContext('POST', '/api/sessions', {
-        cookie: 'openwa_session=bogus-tok',
+        cookie: 'ubsblast_session=bogus-tok',
         host: 'wa.example.com',
         origin: 'https://wa.example.com',
       });
@@ -898,7 +898,7 @@ describe('ApiKeyGuard', () => {
       expect(browserSessionService.validateSessionToken).toHaveBeenCalledWith('bogus-tok', '127.0.0.1', undefined);
     });
 
-    it('rejects valid cookie-authenticated POST without X-Requested-With: OpenWA-Dashboard with 403', async () => {
+    it('rejects valid cookie-authenticated POST without X-Requested-With: UbsBlast-Dashboard with 403', async () => {
       const apiKey = createMockApiKey({ role: ApiKeyRole.ADMIN });
       browserSessionService.validateSessionToken.mockResolvedValue({
         session: { id: 'bs-1', apiKeyId: apiKey.id },
@@ -908,7 +908,7 @@ describe('ApiKeyGuard', () => {
         'POST',
         '/api/sessions',
         {
-          cookie: 'openwa_session=tok-abc',
+          cookie: 'ubsblast_session=tok-abc',
           host: 'wa.example.com',
           origin: 'https://wa.example.com',
           'sec-fetch-site': 'same-origin',
@@ -932,11 +932,11 @@ describe('ApiKeyGuard', () => {
         'POST',
         '/api/sessions',
         {
-          cookie: 'openwa_session=tok-abc',
+          cookie: 'ubsblast_session=tok-abc',
           host: 'wa.example.com',
           origin: 'https://evil.example',
           'sec-fetch-site': 'cross-site',
-          'x-requested-with': 'OpenWA-Dashboard',
+          'x-requested-with': 'UbsBlast-Dashboard',
         },
         {},
         { secure: true },
@@ -948,11 +948,11 @@ describe('ApiKeyGuard', () => {
         'POST',
         '/api/sessions',
         {
-          cookie: 'openwa_session=tok-abc',
+          cookie: 'ubsblast_session=tok-abc',
           host: 'wa.example.com',
           origin: 'http://wa.example.com',
           'sec-fetch-site': 'same-origin',
-          'x-requested-with': 'OpenWA-Dashboard',
+          'x-requested-with': 'UbsBlast-Dashboard',
         },
         {},
         { secure: true },
@@ -964,11 +964,11 @@ describe('ApiKeyGuard', () => {
         'PATCH',
         '/api/sessions/s1/config',
         {
-          cookie: 'openwa_session=tok-abc',
+          cookie: 'ubsblast_session=tok-abc',
           host: 'api.example.com',
           origin: 'https://dash.example.com',
           'sec-fetch-site': 'same-site',
-          'x-requested-with': 'OpenWA-Dashboard',
+          'x-requested-with': 'UbsBlast-Dashboard',
         },
         {},
         { secure: true },
@@ -987,11 +987,11 @@ describe('ApiKeyGuard', () => {
         'DELETE',
         '/api/sessions/s1',
         {
-          cookie: 'openwa_session=tok-abc',
+          cookie: 'ubsblast_session=tok-abc',
           host: 'wa.example.com:443',
           origin: 'https://wa.example.com',
           'sec-fetch-site': 'same-origin',
-          'x-requested-with': 'OpenWA-Dashboard',
+          'x-requested-with': 'UbsBlast-Dashboard',
         },
         {},
         { secure: true },
@@ -1004,13 +1004,13 @@ describe('ApiKeyGuard', () => {
         'DELETE',
         '/api/sessions/s1',
         {
-          cookie: 'openwa_session=tok-abc',
-          host: 'openwa-backend:2785',
+          cookie: 'ubsblast_session=tok-abc',
+          host: 'ubsblast-backend:2785',
           'x-forwarded-host': 'public.example.com:443',
           'x-forwarded-proto': 'https',
           origin: 'https://public.example.com',
           'sec-fetch-site': 'same-origin',
-          'x-requested-with': 'OpenWA-Dashboard',
+          'x-requested-with': 'UbsBlast-Dashboard',
         },
         {},
         { secure: false, remoteAddress: '10.0.0.1' },
@@ -1023,11 +1023,11 @@ describe('ApiKeyGuard', () => {
         'POST',
         '/api/sessions',
         {
-          cookie: 'openwa_session=tok-abc',
+          cookie: 'ubsblast_session=tok-abc',
           host: 'wa.example.com',
           origin: 'https://wa.example.com',
           'sec-fetch-site': 'same-origin',
-          'x-requested-with': 'OpenWA-Dashboard',
+          'x-requested-with': 'UbsBlast-Dashboard',
         },
         {},
         { secure: false, remoteAddress: '172.18.0.2' },
@@ -1040,12 +1040,12 @@ describe('ApiKeyGuard', () => {
         'POST',
         '/api/sessions',
         {
-          cookie: 'openwa_session=tok-abc',
+          cookie: 'ubsblast_session=tok-abc',
           host: 'wa.example.com',
           'x-forwarded-proto': 'https',
           origin: 'http://wa.example.com',
           'sec-fetch-site': 'same-origin',
-          'x-requested-with': 'OpenWA-Dashboard',
+          'x-requested-with': 'UbsBlast-Dashboard',
         },
         {},
         { secure: false, remoteAddress: '10.0.0.1' },
@@ -1064,7 +1064,7 @@ describe('ApiKeyGuard', () => {
       '/api/admin/queues/api/queues',
     ])('refuses cookie authentication on header-only surface %s with 401', async path => {
       const ctx = makeCookieContext('GET', path, {
-        cookie: 'openwa_session=tok-abc',
+        cookie: 'ubsblast_session=tok-abc',
         host: 'wa.example.com',
       });
       await expect(cookieGuard.canActivate(ctx)).rejects.toThrow(UnauthorizedException);
@@ -1096,8 +1096,8 @@ describe('ApiKeyGuard', () => {
     it.each([
       ['no headers', {}],
       ['only unrelated cookies', { cookie: 'theme=dark; lang=en' }],
-      ['an empty session cookie', { cookie: 'openwa_session=' }],
-      ['a quoted empty session cookie', { cookie: 'openwa_session=""' }],
+      ['an empty session cookie', { cookie: 'ubsblast_session=' }],
+      ['a quoted empty session cookie', { cookie: 'ubsblast_session=""' }],
       ['an empty X-API-Key', { 'x-api-key': '' }],
       ['a Bearer scheme with no token', { authorization: 'Bearer' }],
       ['a non-Bearer Authorization scheme', { authorization: 'Basic dXNlcjpwYXNz' }],
@@ -1173,13 +1173,13 @@ describe('ApiKeyGuard', () => {
     });
 
     it.each([
-      ['an unknown session cookie', '203.0.113.81', 'openwa_session=bogus-tok', 'bogus-tok', 'Invalid session'],
-      ['a revoked session cookie', '203.0.113.82', 'openwa_session=old-tok', 'old-tok', 'Session has been revoked'],
-      ['an expired session cookie', '203.0.113.83', 'theme=dark; openwa_session=stale', 'stale', 'Session has expired'],
+      ['an unknown session cookie', '203.0.113.81', 'ubsblast_session=bogus-tok', 'bogus-tok', 'Invalid session'],
+      ['a revoked session cookie', '203.0.113.82', 'ubsblast_session=old-tok', 'old-tok', 'Session has been revoked'],
+      ['an expired session cookie', '203.0.113.83', 'theme=dark; ubsblast_session=stale', 'stale', 'Session has expired'],
       [
         'a cookie with malformed percent-encoding',
         '203.0.113.84',
-        'openwa_session=%E0%A4%A',
+        'ubsblast_session=%E0%A4%A',
         '%E0%A4%A',
         'Invalid session',
       ],
@@ -1214,7 +1214,7 @@ describe('ApiKeyGuard', () => {
       const apiKey = createMockApiKey();
       browserSessionService.validateSessionToken.mockResolvedValue({ session: { id: 'bs-probe' }, apiKey });
 
-      await expect(probeGuard.canActivate(createMockContext({ cookie: 'openwa_session=live-tok' }))).resolves.toBe(
+      await expect(probeGuard.canActivate(createMockContext({ cookie: 'ubsblast_session=live-tok' }))).resolves.toBe(
         true,
       );
       await settle();

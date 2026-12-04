@@ -2,7 +2,7 @@
 
 ## 17.1 Overview
 
-The dashboard is a web-based management interface for OpenWA that lets users manage sessions, webhooks, and monitor activity without using the API directly.
+The dashboard is a web-based management interface for UbsBlast that lets users manage sessions, webhooks, and monitor activity without using the API directly.
 
 ### Tech Stack
 
@@ -22,7 +22,7 @@ flowchart LR
     end
 
     subgraph Backend
-        API[OpenWA API]
+        API[UbsBlast API]
         WS[socket.io WebSocket]
     end
 
@@ -179,7 +179,7 @@ mounted for any admin key.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│  🔵 OpenWA                              🔍 Search    👤 Admin    ☀️  │
+│  🔵 UbsBlast                              🔍 Search    👤 Admin    ☀️  │
 ├─────────────────────────────────────────────────────────────────────┤
 │                                                                      │
 │  ┌─────────────┬─────────────┬─────────────┬─────────────┐          │
@@ -395,7 +395,7 @@ mounted for any admin key.
 │                                                                      │
 │  ┌───────────────────────────────────────────────────────────────┐  │
 │  │  🔗 Main Webhook                                   ✅ Active   │  │
-│  │  https://api.example.com/webhook/openwa                        │  │
+│  │  https://api.example.com/webhook/ubsblast                        │  │
 │  │  Events: message.received, message.ack, session.status         │  │
 │  │  Sessions: All                                                 │  │
 │  │  ──────────────────────────────────────────────────────────── │  │
@@ -570,14 +570,14 @@ Three pages keep a server list in local state instead of the query cache:
 ### API client — raw payloads, no `{ data }` envelope
 
 The browser never keeps the API key. Sign-in (`authApi.createSession`) sends it once, as `X-API-Key`,
-to `POST /api/auth/session`, which answers with the `openwa_session` cookie (`HttpOnly; SameSite=Strict`,
+to `POST /api/auth/session`, which answers with the `ubsblast_session` cookie (`HttpOnly; SameSite=Strict`,
 backed by `browser_sessions` in `main.sqlite`); `sessionStorage` keeps only the key's non-secret id,
 role, scope and engine. On load the dashboard re-validates with `GET /api/auth/session`, and sign-out
 calls `DELETE /api/auth/session`.
 
 The client lives in `src/services/api.ts`. A single `request<T>()` helper sends every call with
 `credentials: 'include'`, so the browser attaches the cookie, and with the header
-`X-Requested-With: OpenWA-Dashboard`, which the API requires on a cookie request other than `GET`,
+`X-Requested-With: UbsBlast-Dashboard`, which the API requires on a cookie request other than `GET`,
 `HEAD` or `OPTIONS`. It then returns **the parsed JSON body as-is** — the backend sends the
 raw handler payload, so `request<Session[]>('/sessions')` resolves to a bare `Session[]`, not
 `{ data: Session[] }`. (A `204 No Content` resolves to `undefined`; a `401`, or a `403` because the
@@ -595,10 +595,10 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
   const sentActorId = getActiveApiKeyId(); // non-secret key id, compared when a 401 comes back
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     ...options,
-    credentials: 'include', // the browser attaches the HttpOnly openwa_session cookie
+    credentials: 'include', // the browser attaches the HttpOnly ubsblast_session cookie
     headers: {
       'Content-Type': 'application/json',
-      'X-Requested-With': 'OpenWA-Dashboard',
+      'X-Requested-With': 'UbsBlast-Dashboard',
       ...options.headers,
     },
   });
@@ -671,7 +671,7 @@ Real-time updates use **socket.io** (`socket.io-client`), not a raw browser `Web
   API), else `window.location.origin`. A path or trailing slash on either variable is dropped, and a
   value with no scheme (`host:port`) is dialled on the page's protocol.
 - **The session cookie, not a key.** The socket opens with `withCredentials: true`, so its handshake
-  carries the `openwa_session` cookie; the gateway accepts a cookie handshake only from the API's own
+  carries the `ubsblast_session` cookie; the gateway accepts a cookie handshake only from the API's own
   origin or one listed explicitly in `CORS_ORIGINS`. With no active key id in `sessionStorage` (signed
   out) the hook does not connect. Other clients authenticate with the socket.io `auth` payload
   (`auth.apiKey`) or an `X-API-Key` header, never the query string, where a key would leak into access
@@ -715,7 +715,7 @@ export function useWebSocket(events: WebSocketEvents = {}) {
       reconnection: true,
       reconnectionAttempts: 5,
       reconnectionDelay: 1000,
-      withCredentials: true, // the handshake carries the HttpOnly openwa_session cookie
+      withCredentials: true, // the handshake carries the HttpOnly ubsblast_session cookie
     });
 
     socketRef.current.on('connect', () => {
@@ -760,7 +760,7 @@ export function useWebSocket(events: WebSocketEvents = {}) {
 
 Theming is **not** shadcn HSL design tokens. It is a plain `useTheme` hook (`src/hooks/useTheme.ts`)
 that toggles one attribute on `<html>` and lets the CSS do the rest. The value is persisted to
-`localStorage` under `openwa_theme`:
+`localStorage` under `ubsblast_theme`:
 
 - **Mode** — `light | dark | system`. `system` removes `data-theme` so a `prefers-color-scheme`
   media query in the global CSS takes over; otherwise `data-theme="light|dark"` is set explicitly.
@@ -769,20 +769,20 @@ The sidebar footer button cycles light → dark → system; its accessible name 
 shows and then names the mode a click selects ("System, Switch to Light"); there is no
 picker popover and no `ThemeProvider` context wrapper — it's a hook consumed directly where needed.
 An earlier accent-palette picker (seven palettes via `data-palette`) was removed for
-maintainability; the legacy `openwa_palette` storage key and the attribute are cleaned up on load.
+maintainability; the legacy `ubsblast_palette` storage key and the attribute are cleaned up on load.
 
 ```typescript
 // src/hooks/useTheme.ts (abridged)
 export type Theme = 'light' | 'dark' | 'system';
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(/* localStorage 'openwa_theme' ?? 'system' */);
+  const [theme, setTheme] = useState<Theme>(/* localStorage 'ubsblast_theme' ?? 'system' */);
 
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'system') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme', theme);
-    localStorage.setItem('openwa_theme', theme);
+    localStorage.setItem('ubsblast_theme', theme);
   }, [theme]);
 
   return { theme, setTheme /* toggleTheme, resolvedTheme */ };

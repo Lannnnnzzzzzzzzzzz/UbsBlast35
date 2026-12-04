@@ -124,7 +124,7 @@ export async function startSession(
   t,
   { chatStateStore, messageStore, unarchiveChats = false, socket = {}, callbacks = {} } = {},
 ) {
-  const authDir = fs.mkdtempSync(path.join(os.tmpdir(), 'openwa-real-'));
+  const authDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ubsblast-real-'));
   const ev = lib.makeEventBuffer(quiet);
   const sock = {
     ev,

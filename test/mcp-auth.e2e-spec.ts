@@ -318,7 +318,7 @@ describe('MCP server (e2e)', () => {
   // there rather than the REST 503.
   it('keeps the tool result of a tool whose database refused the connection', async () => {
     const refused = Object.assign(
-      new DatabaseError('database "openwa" is not currently accepting connections', 118, 'error'),
+      new DatabaseError('database "ubsblast" is not currently accepting connections', 118, 'error'),
       { severity: 'FATAL', code: '55000' },
     );
     const list = jest.spyOn(app.get(SessionService), 'listChats').mockRejectedValueOnce(refused);

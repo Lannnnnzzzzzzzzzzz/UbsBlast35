@@ -1523,7 +1523,7 @@ describe('chunked body incremental accounting and keep-alive over real HTTP', ()
       expect(r2).toEqual({ status: 200, body: JSON.stringify({ bytes: formText.length }) });
 
       const mpData = 'hello-keepalive-multipart-'.repeat(200);
-      const boundary = '----openwaBoundary77';
+      const boundary = '----ubsblastBoundary77';
       const mpBody = Buffer.from(
         `--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="payload.bin"\r\n` +
           `Content-Type: application/octet-stream\r\n\r\n${mpData}\r\n--${boundary}--\r\n`,

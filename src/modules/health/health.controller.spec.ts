@@ -106,24 +106,24 @@ describe('HealthController', () => {
       expect(validateApiKey).toHaveBeenCalledWith('good-key', '127.0.0.1');
     });
 
-    it('reports the running version to a valid openwa_session cookie when no API key header is sent', async () => {
+    it('reports the running version to a valid ubsblast_session cookie when no API key header is sent', async () => {
       validateSessionToken.mockResolvedValue({ session: { id: 'bs-1' }, apiKey: { id: 'k1' } });
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const { version } = require('../../../package.json') as { version: string };
 
-      const result = await controller.check(reqWith({ cookie: 'openwa_session=valid-cookie-tok' }));
+      const result = await controller.check(reqWith({ cookie: 'ubsblast_session=valid-cookie-tok' }));
 
       expect(result.version).toBe(version);
       expect(validateSessionToken).toHaveBeenCalledWith('valid-cookie-tok', '127.0.0.1');
       expect(validateApiKey).not.toHaveBeenCalled();
     });
 
-    it('does not fall back to openwa_session cookie when an invalid X-API-Key header is presented', async () => {
+    it('does not fall back to ubsblast_session cookie when an invalid X-API-Key header is presented', async () => {
       validateApiKey.mockRejectedValue(new UnauthorizedException('Invalid API key'));
       validateSessionToken.mockResolvedValue({ session: { id: 'bs-1' }, apiKey: { id: 'k1' } });
 
       const result = await controller.check(
-        reqWith({ 'x-api-key': 'wrong-key', cookie: 'openwa_session=valid-cookie-tok' }),
+        reqWith({ 'x-api-key': 'wrong-key', cookie: 'ubsblast_session=valid-cookie-tok' }),
       );
 
       expect(result.status).toBe('ok');
@@ -132,10 +132,10 @@ describe('HealthController', () => {
       expect(validateSessionToken).not.toHaveBeenCalled();
     });
 
-    it('withholds version and audits an invalid openwa_session cookie', async () => {
+    it('withholds version and audits an invalid ubsblast_session cookie', async () => {
       validateSessionToken.mockRejectedValue(new UnauthorizedException('Invalid session'));
 
-      const result = await controller.check(reqWith({ cookie: 'openwa_session=bad-cookie-tok' }));
+      const result = await controller.check(reqWith({ cookie: 'ubsblast_session=bad-cookie-tok' }));
 
       expect(result.status).toBe('ok');
       expect(result).not.toHaveProperty('version');

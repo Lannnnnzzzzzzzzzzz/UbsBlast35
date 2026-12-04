@@ -4,13 +4,13 @@ import type { UserRole } from '../types/role';
 
 const USER_ROLES: readonly UserRole[] = ['admin', 'operator', 'viewer'];
 
-export const ACTIVE_API_KEY_ID_STORAGE_KEY = 'openwa_api_key_id';
-export const LEGACY_API_KEY_STORAGE_KEY = 'openwa_api_key';
+export const ACTIVE_API_KEY_ID_STORAGE_KEY = 'ubsblast_api_key_id';
+export const LEGACY_API_KEY_STORAGE_KEY = 'ubsblast_api_key';
 export const DASHBOARD_CSRF_HEADER = 'X-Requested-With';
-export const DASHBOARD_CSRF_HEADER_VALUE = 'OpenWA-Dashboard';
-export const AUTH_SYNC_CHANNEL_NAME = 'openwa_auth';
-export const AUTH_SYNC_STORAGE_KEY = 'openwa_auth_sync';
-export const DENIED_PERMISSIONS_STORAGE_KEY = 'openwa_denied_permissions';
+export const DASHBOARD_CSRF_HEADER_VALUE = 'UbsBlast-Dashboard';
+export const AUTH_SYNC_CHANNEL_NAME = 'ubsblast_auth';
+export const AUTH_SYNC_STORAGE_KEY = 'ubsblast_auth_sync';
+export const DENIED_PERMISSIONS_STORAGE_KEY = 'ubsblast_denied_permissions';
 
 /** Accept only a compact, unique list of capability strings from session metadata. */
 export function normalizeDeniedPermissions(value: unknown): string[] {
@@ -153,9 +153,9 @@ export function setActiveApiKeyId(apiKeyId: string | null): void {
 export function clearSessionMetadata(): void {
   sessionStorage.removeItem(ACTIVE_API_KEY_ID_STORAGE_KEY);
   sessionStorage.removeItem(LEGACY_API_KEY_STORAGE_KEY);
-  sessionStorage.removeItem('openwa_user_role');
-  sessionStorage.removeItem('openwa_engine_type');
-  sessionStorage.removeItem('openwa_key_scoped');
+  sessionStorage.removeItem('ubsblast_user_role');
+  sessionStorage.removeItem('ubsblast_engine_type');
+  sessionStorage.removeItem('ubsblast_key_scoped');
   sessionStorage.removeItem(DENIED_PERMISSIONS_STORAGE_KEY);
 }
 

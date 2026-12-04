@@ -154,10 +154,10 @@ export class PluginCatalogEntryDto {
   keywords?: string[];
 
   @ApiPropertyOptional({ example: '0.18.0' })
-  minOpenWAVersion?: string;
+  minUbsBlastVersion?: string;
 
   @ApiPropertyOptional({ example: '0.18.0' })
-  testedOpenWAVersion?: string;
+  testedUbsBlastVersion?: string;
 
   @ApiPropertyOptional({ example: '2026-08-01' })
   releasedAt?: string;

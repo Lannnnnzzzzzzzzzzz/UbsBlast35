@@ -21,7 +21,7 @@
  *    "not implemented" and return null/[] without throwing).
  *  - `rootCause` (present only when `not-available`): WHY it is not available, so a contributor knows
  *    exactly where to start. Three values:
- *      'adapter-gap'        — the underlying library HAS the capability; only the OpenWA adapter
+ *      'adapter-gap'        — the underlying library HAS the capability; only the UbsBlast adapter
  *                             wiring is missing. FIXABLE in this repo (a PR that calls the library
  *                             symbol the evidence points at).
  *      'library-limitation' — the underlying library exposes NO first-class symbol for this op. Not
@@ -308,7 +308,7 @@ export const CURATED_CAPABILITY_EXCEPTIONS: Record<string, MethodCapability> = {
     wwjs: { status: 'not-available', rootCause: 'library-limitation' },
     baileys: { status: 'supported' },
     evidence:
-      "baileys rejectCall(callId, callFrom) (Socket/messages-recv.d.ts) with the raw `from` JID cached from the 'offer' call event (Types/Call.d.ts); measured live on 2026-09-17 with 7.0.0-rc14, a real call fired call.received then call.rejected and auto-reject stopped the caller's phone at once. wwjs Call.reject() exists and is typed Promise<void> (index.d.ts) on the Call from the client 'call' event (index.d.ts), but measured live on 2026-09-17 on OpenWA 0.23.4 with WhatsApp Web 2.3000.1047471845-alpha the reject resolved and OpenWA logged the call as auto-rejected while the caller's phone kept ringing until it timed out. The cause is not established. The page function Call.reject() runs, WWebJS.rejectCall, carries upstream #201832 (shipped in 1.34.8), which reads getMaybeMePnUser()._serialized || $1",
+      "baileys rejectCall(callId, callFrom) (Socket/messages-recv.d.ts) with the raw `from` JID cached from the 'offer' call event (Types/Call.d.ts); measured live on 2026-09-17 with 7.0.0-rc14, a real call fired call.received then call.rejected and auto-reject stopped the caller's phone at once. wwjs Call.reject() exists and is typed Promise<void> (index.d.ts) on the Call from the client 'call' event (index.d.ts), but measured live on 2026-09-17 on UbsBlast 0.23.4 with WhatsApp Web 2.3000.1047471845-alpha the reject resolved and UbsBlast logged the call as auto-rejected while the caller's phone kept ringing until it timed out. The cause is not established. The page function Call.reject() runs, WWebJS.rejectCall, carries upstream #201832 (shipped in 1.34.8), which reads getMaybeMePnUser()._serialized || $1",
   },
   requestPairingCode: {
     wwjs: { status: 'supported' },

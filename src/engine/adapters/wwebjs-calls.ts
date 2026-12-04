@@ -92,8 +92,8 @@ export class WwebjsCalls {
    * Not available on this engine, despite `Call.reject()` existing and being typed `Promise<void>`
    * (`index.d.ts`).
    *
-   * Measured live on 2026-09-17 on OpenWA 0.23.4 with WhatsApp Web `2.3000.1047471845-alpha`: the
-   * reject resolved and OpenWA logged the call as auto-rejected, but the caller's phone kept ringing
+   * Measured live on 2026-09-17 on UbsBlast 0.23.4 with WhatsApp Web `2.3000.1047471845-alpha`: the
+   * reject resolved and UbsBlast logged the call as auto-rejected, but the caller's phone kept ringing
    * until it timed out, while a Baileys auto-reject stopped the caller's phone at once that day. Why
    * the rejection has no effect is not established. The page function it runs, `WWebJS.rejectCall`,
    * carries upstream whatsapp-web.js#201832 (shipped in 1.34.8), which reads the own user id as

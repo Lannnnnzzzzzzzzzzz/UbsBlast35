@@ -1,8 +1,8 @@
 {
-  "name": "openwa",
+  "name": "ubsblast",
   "version": "0.35.0",
   "description": "Open Source WhatsApp API Gateway - Free, Self-Hosted HTTP API for WhatsApp",
-  "author": "Yudhi Armyndharis & OpenWA Contributors",
+  "author": "UbsBlast Contributors",
   "private": true,
   "license": "MIT",
   "engines": {

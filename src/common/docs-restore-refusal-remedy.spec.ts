@@ -34,7 +34,7 @@ describe('the way out of the restore.sh DATABASE_TYPE refusal', () => {
   let dir: string;
 
   beforeEach(() => {
-    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openwa-restore-remedy-'));
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ubsblast-restore-remedy-'));
   });
 
   afterEach(() => {
@@ -45,17 +45,17 @@ describe('the way out of the restore.sh DATABASE_TYPE refusal', () => {
     const stage = path.join(dir, 'stage');
     fs.mkdirSync(stage);
     fs.writeFileSync(path.join(stage, 'main.sqlite'), 'main');
-    fs.writeFileSync(path.join(stage, 'openwa.sqlite'), 'data');
+    fs.writeFileSync(path.join(stage, 'ubsblast.sqlite'), 'data');
     const archive = path.join(dir, 'archive.tar.gz');
     expect(spawnSync('tar', ['-czf', archive, '-C', stage, '.']).status).toBe(0);
     const target = path.join(dir, 'target');
     fs.mkdirSync(target);
     // What the hazard row used to prescribe on its own: DATABASE_TYPE and DATABASE_NAME changed in ./.env.
-    fs.writeFileSync(path.join(target, '.env'), 'DATABASE_TYPE=sqlite\nDATABASE_NAME=./data/openwa.sqlite\n');
+    fs.writeFileSync(path.join(target, '.env'), 'DATABASE_TYPE=sqlite\nDATABASE_NAME=./data/ubsblast.sqlite\n');
 
     const run = spawnSync('bash', [path.join(repoRoot, 'scripts/restore.sh'), archive], {
       cwd: target,
-      env: { PATH: process.env.PATH ?? '', DATABASE_TYPE: 'postgres', DATABASE_NAME: 'openwa' },
+      env: { PATH: process.env.PATH ?? '', DATABASE_TYPE: 'postgres', DATABASE_NAME: 'ubsblast' },
       encoding: 'utf8',
     });
 

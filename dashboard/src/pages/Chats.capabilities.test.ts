@@ -138,11 +138,11 @@ afterEach(async () => {
 
 function renderAs(deniedPermissions: string[]): HTMLElement {
   denied = deniedPermissions;
-  sessionStorage.setItem('openwa_user_role', 'operator');
-  sessionStorage.setItem('openwa_engine_type', 'baileys');
+  sessionStorage.setItem('ubsblast_user_role', 'operator');
+  sessionStorage.setItem('ubsblast_engine_type', 'baileys');
   // useWebSocket dials only for an active actor id; the client it reaches is the socket.io double.
-  sessionStorage.setItem('openwa_api_key_id', 'key-1');
-  if (deniedPermissions.length) sessionStorage.setItem('openwa_denied_permissions', JSON.stringify(deniedPermissions));
+  sessionStorage.setItem('ubsblast_api_key_id', 'key-1');
+  if (deniedPermissions.length) sessionStorage.setItem('ubsblast_denied_permissions', JSON.stringify(deniedPermissions));
   rows.set(ALICE.id, [stored(ALICE.id, 'wamid.a1', 'hello from Alice', 1_700_000_100)]);
   rows.set(CAROL.id, [stored(CAROL.id, 'wamid.c1', 'hello from Carol', 1_700_000_050)]);
   rows.set(DAVE.id, [stored(DAVE.id, 'wamid.d1', 'hello from Dave', 1_700_000_020)]);

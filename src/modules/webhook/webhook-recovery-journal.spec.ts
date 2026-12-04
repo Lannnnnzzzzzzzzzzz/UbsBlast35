@@ -189,7 +189,7 @@ describe('What the database refused, across a restart', () => {
     mockFetch.mock.calls.map(([, init]) => {
       const { body, headers } = init as { body: string; headers: Record<string, string> };
       const parsed = JSON.parse(body) as { event: string; data: Record<string, unknown> };
-      return { event: parsed.event, key: headers['X-OpenWA-Idempotency-Key'], data: parsed.data };
+      return { event: parsed.event, key: headers['X-UbsBlast-Idempotency-Key'], data: parsed.data };
     });
   const received = (id = 'J-1') => ({
     id,

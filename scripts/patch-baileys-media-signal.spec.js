@@ -97,7 +97,7 @@ test('CONTROL: unpatched getHttpStream ignores AbortSignal on a stalled local HT
       fs.writeFileSync(
         file,
         current.replace(
-          /\/\/ OpenWA:[^\n]*\n\s*const response = await fetch\(url\.toString\(\), \{[\s\S]*?\}\);/,
+          /\/\/ UbsBlast:[^\n]*\n\s*const response = await fetch\(url\.toString\(\), \{[\s\S]*?\}\);/,
           FETCH_FIND,
         ),
       );
@@ -184,7 +184,7 @@ test('idempotent: a second run stands down and keeps isApplied true', () => {
       fs.writeFileSync(
         file,
         raw.replace(
-          /\/\/ OpenWA:[^\n]*\n\s*const response = await fetch\(url\.toString\(\), \{[\s\S]*?\}\);/,
+          /\/\/ UbsBlast:[^\n]*\n\s*const response = await fetch\(url\.toString\(\), \{[\s\S]*?\}\);/,
           FETCH_FIND,
         ),
       );

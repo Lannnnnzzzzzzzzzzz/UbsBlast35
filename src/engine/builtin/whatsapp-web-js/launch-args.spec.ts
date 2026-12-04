@@ -52,7 +52,7 @@ describe('whatsapp-web.js launch args', () => {
       '--disable-gpu',
       `--lang=${PINNED_BROWSER_LOCALE}`,
       NEW_PROFILE_IDB_BACKEND_ARG,
-      `--openwa-session=${SESSION_ID}`,
+      `--ubsblast-session=${SESSION_ID}`,
     ]);
     expect(DEFAULT_PUPPETEER_ARGS).toEqual([
       '--no-sandbox',
@@ -69,7 +69,7 @@ describe('whatsapp-web.js launch args', () => {
       '--no-sandbox',
       '--lang=de-DE',
       NEW_PROFILE_IDB_BACKEND_ARG,
-      `--openwa-session=${SESSION_ID}`,
+      `--ubsblast-session=${SESSION_ID}`,
     ]);
     expect(args).toEqual(['--no-sandbox', '--lang=de-DE']);
   });

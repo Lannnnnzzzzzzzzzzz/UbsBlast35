@@ -22,7 +22,7 @@ describe('Release note extraction', () => {
     ['literal text', '-n\n\\n stays literal\n${HOME} and $(false) are text'],
     ['empty', ''],
   ])('preserves %s notes without interpreting their content', (_name, notes) => {
-    const directory = mkdtempSync(join(tmpdir(), 'openwa-release-notes-'));
+    const directory = mkdtempSync(join(tmpdir(), 'ubsblast-release-notes-'));
     try {
       const output = join(directory, 'outputs');
       writeFileSync(output, '');
@@ -58,7 +58,7 @@ describe('Release note extraction', () => {
     const notes = '### Fixed\n\n- Preserve message order.\n';
 
     const run = (sponsor?: string): string => {
-      const directory = mkdtempSync(join(tmpdir(), 'openwa-release-sponsor-'));
+      const directory = mkdtempSync(join(tmpdir(), 'ubsblast-release-sponsor-'));
       try {
         writeFileSync(join(directory, 'release-notes.md'), notes);
         if (sponsor !== undefined) {

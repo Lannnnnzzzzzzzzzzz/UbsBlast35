@@ -6,7 +6,7 @@ import { readGeneratedEnv } from '../infra/generated-env';
 import { BUNDLED_SERVICE_ENV, namesBundledContainer } from './bundled-host';
 
 /**
- * The only Docker profiles OpenWA manages (and may start/stop). Used to bound teardown so a
+ * The only Docker profiles UbsBlast manages (and may start/stop). Used to bound teardown so a
  * caller-supplied profile name can never reach stopManagedService for an unrelated container.
  */
 export const MANAGED_DOCKER_PROFILES: readonly string[] = ['postgres', 'redis', 'minio'];
@@ -252,7 +252,7 @@ export class DockerService implements OnModuleInit {
   }
 
   /**
-   * List all OpenWA-related containers, or null when the daemon could not be asked: an empty list
+   * List all UbsBlast-related containers, or null when the daemon could not be asked: an empty list
    * means it was asked and none exist, which callers act on.
    */
   async listContainers(): Promise<ContainerInfo[] | null> {
@@ -267,9 +267,9 @@ export class DockerService implements OnModuleInit {
       );
       return containers
         .filter(c => {
-          // Filter by OpenWA labels or name prefix
+          // Filter by UbsBlast labels or name prefix
           const labels = c.Labels || {};
-          return labels['com.openwa.service'] || c.Names?.some(n => n.startsWith('/openwa-'));
+          return labels['com.ubsblast.service'] || c.Names?.some(n => n.startsWith('/ubsblast-'));
         })
         .map(c => ({
           id: c.Id.substring(0, 12),
@@ -286,25 +286,25 @@ export class DockerService implements OnModuleInit {
   }
 
   /**
-   * Which bundled (OpenWA-managed) service containers are currently RUNNING, keyed by the
-   * `com.openwa.service` label (`database` | `cache` | `storage`), and who created each: `'compose'` for one
-   * Docker Compose created (it carries Compose's project label and belongs to the deployment), `'openwa'` for
+   * Which bundled (UbsBlast-managed) service containers are currently RUNNING, keyed by the
+   * `com.ubsblast.service` label (`database` | `cache` | `storage`), and who created each: `'compose'` for one
+   * Docker Compose created (it carries Compose's project label and belongs to the deployment), `'ubsblast'` for
    * one createService made. Lets the dashboard show the real built-in state instead of the saved intent. All
    * false when none run; null when Docker could not be observed.
    */
   async getRunningBuiltinServices(): Promise<Record<
     'database' | 'cache' | 'storage',
-    false | 'compose' | 'openwa'
+    false | 'compose' | 'ubsblast'
   > | null> {
     const containers = await this.listContainers();
     if (containers === null) return null;
-    const creator = (svc: string): false | 'compose' | 'openwa' => {
+    const creator = (svc: string): false | 'compose' | 'ubsblast' => {
       const running = containers.find(
         c =>
-          c.labels['com.openwa.service'] === svc && c.labels['com.openwa.builtin'] === 'true' && c.state === 'running',
+          c.labels['com.ubsblast.service'] === svc && c.labels['com.ubsblast.builtin'] === 'true' && c.state === 'running',
       );
       if (!running) return false;
-      return running.labels['com.docker.compose.project'] ? 'compose' : 'openwa';
+      return running.labels['com.docker.compose.project'] ? 'compose' : 'ubsblast';
     };
     return { database: creator('database'), cache: creator('cache'), storage: creator('storage') };
   }
@@ -357,7 +357,7 @@ export class DockerService implements OnModuleInit {
         this.docker!.listContainers({
           all: true,
           filters: {
-            label: [`com.openwa.service=${canonicalService}`],
+            label: [`com.ubsblast.service=${canonicalService}`],
           },
           abortSignal,
         }),
@@ -368,17 +368,17 @@ export class DockerService implements OnModuleInit {
       return this.docker.getContainer(containers[0].Id);
     }
 
-    // Fallback: try matching com.openwa.service aliases or exact OpenWA-managed container names
+    // Fallback: try matching com.ubsblast.service aliases or exact UbsBlast-managed container names
     // (never a substring, which would resolve and touch unrelated containers).
-    const exactNames = new Set([`openwa-${service}`, `openwa-${canonicalService}`, `openwa-${canonicalProfile}`]);
+    const exactNames = new Set([`ubsblast-${service}`, `ubsblast-${canonicalService}`, `ubsblast-${canonicalProfile}`]);
     const allContainers = await this.answered(
       abortSignal => this.docker!.listContainers({ all: true, abortSignal }),
       'a container list',
     );
     const match = allContainers.find(
       c =>
-        c.Labels?.['com.openwa.service'] === service ||
-        c.Labels?.['com.openwa.service'] === canonicalService ||
+        c.Labels?.['com.ubsblast.service'] === service ||
+        c.Labels?.['com.ubsblast.service'] === canonicalService ||
         c.Names?.some(n => exactNames.has(n.replace(/^\//, ''))),
     );
 
@@ -400,7 +400,7 @@ export class DockerService implements OnModuleInit {
    *    default secret (an empty POSTGRES_PASSWORD fails when the volume is first initialized; a
    *    MINIO_ROOT_PASSWORD left on its sub-minimum placeholder fails at every start). The specs below
    *    are the dashboard built-in path: they provision the built-in credentials, by default
-   *    (openwa/openwa, minioadmin/minioadmin), that infra-config.controller writes to data/.env.generated
+   *    (ubsblast/ubsblast, minioadmin/minioadmin), that infra-config.controller writes to data/.env.generated
    *    and that the production boot guard (bootstrap-security.ts) exempts only while the
    *    *_BUILTIN flag is set AND the datastore host resolves to the internal-only container.
    *  - Postgres init script: compose bind-mounts scripts/postgres-init-schema.sh from the host
@@ -441,7 +441,7 @@ export class DockerService implements OnModuleInit {
     const specs: Record<string, ReturnType<typeof this.getContainerSpec>> = {
       redis: {
         image: 'redis:7-alpine',
-        name: 'openwa-redis',
+        name: 'ubsblast-redis',
         alias: 'redis', // DNS alias for resolution
         // noeviction mirrors docker-compose.yml: BullMQ requires it, or Redis may evict queue keys
         // once maxmemory is reached and silently drop queued jobs. maxmemory is half of memoryBytes,
@@ -454,7 +454,7 @@ export class DockerService implements OnModuleInit {
           'if [ -n "$REDIS_PASSWORD" ]; then exec docker-entrypoint.sh redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy noeviction --requirepass "$REDIS_PASSWORD"; else exec docker-entrypoint.sh redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy noeviction; fi',
         ],
         ...(redisPassword ? { env: [`REDIS_PASSWORD=${redisPassword}`] } : {}),
-        volumes: [{ name: 'openwa_redis-data', path: '/data' }],
+        volumes: [{ name: 'ubsblast_redis-data', path: '/data' }],
         healthcheck: {
           test: [
             'CMD-SHELL',
@@ -465,8 +465,8 @@ export class DockerService implements OnModuleInit {
           retries: 5,
         },
         labels: {
-          'com.openwa.service': 'cache',
-          'com.openwa.builtin': 'true',
+          'com.ubsblast.service': 'cache',
+          'com.ubsblast.builtin': 'true',
         },
         securityOpt: ['no-new-privileges:true'],
         capDrop: ['ALL'],
@@ -476,7 +476,7 @@ export class DockerService implements OnModuleInit {
       },
       postgres: {
         image: 'postgres:16-alpine',
-        name: 'openwa-postgres',
+        name: 'ubsblast-postgres',
         alias: 'postgres',
         // The built-in credentials: the dashboard saves them to data/.env.generated
         // (infra-config.controller) and the production boot guard exempts the default pair only for the
@@ -485,20 +485,20 @@ export class DockerService implements OnModuleInit {
         // database would otherwise never match the role this container initializes, and the app would
         // exit on its first connection.
         env: [
-          'POSTGRES_USER=openwa',
-          `POSTGRES_PASSWORD=${nextBoot('DATABASE_PASSWORD') || 'openwa'}`,
-          'POSTGRES_DB=openwa',
+          'POSTGRES_USER=ubsblast',
+          `POSTGRES_PASSWORD=${nextBoot('DATABASE_PASSWORD') || 'ubsblast'}`,
+          'POSTGRES_DB=ubsblast',
         ],
-        volumes: [{ name: 'openwa_postgres-data', path: '/var/lib/postgresql/data' }],
+        volumes: [{ name: 'ubsblast_postgres-data', path: '/var/lib/postgresql/data' }],
         healthcheck: {
-          test: ['CMD-SHELL', 'pg_isready -U openwa'],
+          test: ['CMD-SHELL', 'pg_isready -U ubsblast'],
           interval: 5000000000,
           timeout: 3000000000,
           retries: 5,
         },
         labels: {
-          'com.openwa.service': 'database',
-          'com.openwa.builtin': 'true',
+          'com.ubsblast.service': 'database',
+          'com.ubsblast.builtin': 'true',
         },
         securityOpt: ['no-new-privileges:true'],
         capDrop: ['ALL'],
@@ -510,7 +510,7 @@ export class DockerService implements OnModuleInit {
         // Same pin (release tag and digest) as the compose minio service; never a floating tag.
         image:
           'pgsty/silo:RELEASE.2026-11-12T00-00-00Z@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329',
-        name: 'openwa-minio',
+        name: 'ubsblast-minio',
         alias: 'minio',
         cmd: ['server', '/data', '--console-address', ':9001'],
         env: [
@@ -519,7 +519,7 @@ export class DockerService implements OnModuleInit {
           `MINIO_ROOT_USER=${nextBoot('S3_ACCESS_KEY_ID') || nextBoot('S3_ACCESS_KEY') || 'minioadmin'}`,
           `MINIO_ROOT_PASSWORD=${nextBoot('S3_SECRET_ACCESS_KEY') || nextBoot('S3_SECRET_KEY') || 'minioadmin'}`,
         ],
-        volumes: [{ name: 'openwa_minio-data', path: '/data' }],
+        volumes: [{ name: 'ubsblast_minio-data', path: '/data' }],
         healthcheck: {
           test: ['CMD', 'curl', '-f', 'http://localhost:9000/minio/health/live'],
           interval: 10000000000,
@@ -527,8 +527,8 @@ export class DockerService implements OnModuleInit {
           retries: 3,
         },
         labels: {
-          'com.openwa.service': 'storage',
-          'com.openwa.builtin': 'true',
+          'com.ubsblast.service': 'storage',
+          'com.ubsblast.builtin': 'true',
         },
         securityOpt: ['no-new-privileges:true'],
         capDrop: ['ALL'],
@@ -642,7 +642,7 @@ export class DockerService implements OnModuleInit {
         Env: spec.env,
         Labels: spec.labels,
         HostConfig: {
-          NetworkMode: 'openwa-network',
+          NetworkMode: 'ubsblast-network',
           RestartPolicy: { Name: 'unless-stopped' },
           Binds: spec.volumes?.map(v => `${v.name}:${v.path}`),
           SecurityOpt: spec.securityOpt,
@@ -661,7 +661,7 @@ export class DockerService implements OnModuleInit {
           : undefined,
         NetworkingConfig: {
           EndpointsConfig: {
-            'openwa-network': {
+            'ubsblast-network': {
               Aliases: [spec.alias, profile], // Add DNS aliases for network resolution
             },
           },
@@ -730,7 +730,7 @@ export class DockerService implements OnModuleInit {
    * the way out; start and stop behaviour stay as they are.
    *
    * A container Docker Compose created (its project label says so) belongs to the compose file, as
-   * getRunningBuiltinServices tells the two creators apart: recreated by OpenWA it would leave
+   * getRunningBuiltinServices tells the two creators apart: recreated by UbsBlast it would leave
    * Compose, under the container_name the next `docker compose up` needs, so its way out is
    * Compose's, and its command, which the compose file sets, is not compared.
    */
@@ -743,7 +743,7 @@ export class DockerService implements OnModuleInit {
       ? (labels['com.docker.compose.service'] ?? profile)
       : null;
     const recreate =
-      `Remove it with \`docker rm -f ${name}\` (its named data volume is kept) and restart OpenWA or ` +
+      `Remove it with \`docker rm -f ${name}\` (its named data volume is kept) and restart UbsBlast or ` +
       're-enable the service so it is recreated';
     if (running !== spec.image) {
       const wayOut = composeService
@@ -784,7 +784,7 @@ export class DockerService implements OnModuleInit {
    * only to a service that reads them at every start. MinIO does: after they change, remove the
    * container (`docker rm <name>`) before re-enabling. PostgreSQL does not: POSTGRES_PASSWORD seeds
    * the role only when the data volume is first initialized, so a recreated container still
-   * authenticates with the password stored in the volume. Change it with `ALTER ROLE openwa
+   * authenticates with the password stored in the volume. Change it with `ALTER ROLE ubsblast
    * PASSWORD '...'` in the running container, or re-initialize the volume (which discards the data).
    * Redis reads REDIS_PASSWORD from its container environment on creation (--requirepass when set,
    * passwordless when unset): after changing REDIS_PASSWORD, remove the container (`docker rm <name>`)
@@ -904,7 +904,7 @@ export class DockerService implements OnModuleInit {
 /**
  * Start the built-in PostgreSQL container before Nest builds the module graph. The data connection
  * dials the database while providers are instantiated, before any onModuleInit runs, so a stopped
- * openwa-postgres would otherwise fail every boot before DockerService could start it. Bounded
+ * ubsblast-postgres would otherwise fail every boot before DockerService could start it. Bounded
  * because dockerode sets no connect timeout; never throws, so on any failure boot proceeds as it
  * would without it and the data connection's retries decide.
  */

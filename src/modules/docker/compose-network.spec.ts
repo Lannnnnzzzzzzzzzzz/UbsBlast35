@@ -48,9 +48,9 @@ describe('docker-compose network segmentation', () => {
     expect(proxy.pids_limit).toBe(64);
   });
 
-  it('lets openwa-api reach the proxy via the internal network without hardcoding DOCKER_HOST', () => {
-    expect(compose.services['openwa-api'].networks).toContain('internal-docker');
-    const env = compose.services['openwa-api'].environment ?? [];
+  it('lets ubsblast-api reach the proxy via the internal network without hardcoding DOCKER_HOST', () => {
+    expect(compose.services['ubsblast-api'].networks).toContain('internal-docker');
+    const env = compose.services['ubsblast-api'].environment ?? [];
     expect(env).toContain('DOCKER_HOST=${DOCKER_HOST:-}');
     expect(env).toContain('DOCKER_ALLOW_LOCAL_SOCKET=${DOCKER_ALLOW_LOCAL_SOCKET:-}');
     expect(env).not.toContain('DOCKER_HOST=tcp://docker-proxy:2375');
@@ -58,7 +58,7 @@ describe('docker-compose network segmentation', () => {
 
   // Nothing in the image reads a compose file, and a short-syntax bind whose source is missing (the
   // stack started with `-f other.yml`) makes Docker create an empty host directory in its place.
-  it('mounts only the data volume into openwa-api', () => {
-    expect(compose.services['openwa-api'].volumes).toEqual(['openwa-data:/app/data']);
+  it('mounts only the data volume into ubsblast-api', () => {
+    expect(compose.services['ubsblast-api'].volumes).toEqual(['ubsblast-data:/app/data']);
   });
 });

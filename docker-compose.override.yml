@@ -1,8 +1,5 @@
 services:
-  openwa-api:
-    container_name: ubsblast35-api
-  docker-proxy:
-    container_name: ubsblast35-docker-proxy
-volumes:
-  openwa-data:
-    name: ubsblast35-data
+  ubsblast-api:
+    container_name: ubsblast-api
+    ports:
+      - "127.0.0.1:2787:2785"

@@ -44,7 +44,7 @@ const toTemplate = (template: Template): TemplateResponseDto => ({
 });
 
 /**
- * Templates are rows OpenWA keeps itself, so these tools behave the same on both engines and do not need the session
+ * Templates are rows UbsBlast keeps itself, so these tools behave the same on both engines and do not need the session
  * to be connected. They carry no `chatScope` mark: a template belongs to a session, not to a chat, so a key
  * restricted to selected chats keeps being refused. Every REST route asks for the OPERATOR role, reads included, and
  * so does each tool. The reads are framed as untrusted content: with the write tools mounted an agent can store text

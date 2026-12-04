@@ -32,7 +32,7 @@ const keysAfter = (text: string, calls: string): string[] =>
 const KEYS = [
   ...new Set(
     ['lib-env.sh', 'backup.sh', 'restore.sh'].flatMap(name =>
-      keysAfter(scriptText(name), 'openwa_resolve|openwa_env|archive_target'),
+      keysAfter(scriptText(name), 'ubsblast_resolve|ubsblast_env|archive_target'),
     ),
   ),
 ].sort();
@@ -42,14 +42,14 @@ const ARCHIVE_KEYS = keysAfter(scriptText('restore.sh'), 'archive_target').sort(
 /** The archive member each of those keys' targets is restored from, or, for the recovery journal, moved aside for. */
 const MEMBERS: Record<string, { name: string; kind: 'file' | 'dir' }> = {
   MAIN_DATABASE_NAME: { name: 'main.sqlite', kind: 'file' },
-  DATABASE_NAME: { name: 'openwa.sqlite', kind: 'file' },
+  DATABASE_NAME: { name: 'ubsblast.sqlite', kind: 'file' },
   SESSION_DATA_PATH: { name: 'sessions', kind: 'dir' },
   BAILEYS_AUTH_DIR: { name: 'baileys', kind: 'dir' },
   STORAGE_LOCAL_PATH: { name: 'media', kind: 'dir' },
   PLUGINS_DIR: { name: 'plugin-packages', kind: 'dir' },
   PLUGIN_STATE_DIR: { name: 'plugin-state', kind: 'dir' },
   BOOTSTRAP_KEY_FILE: { name: '.api-key', kind: 'file' },
-  RECOVERY_JOURNAL_PATH: { name: 'openwa.sqlite', kind: 'file' },
+  RECOVERY_JOURNAL_PATH: { name: 'ubsblast.sqlite', kind: 'file' },
 };
 
 const NBSP = String.fromCodePoint(0xa0);
@@ -93,14 +93,14 @@ function appValue(cwd: string, key: string, value: string): string | undefined {
   }
 }
 
-/** What openwa_resolve prints for `key`, once for each of `values` as its value in the environment. */
+/** What ubsblast_resolve prints for `key`, once for each of `values` as its value in the environment. */
 function scriptValues(cwd: string, key: string, values: string[], locale = UNSET): string[] {
   const run = spawnSync(
     'bash',
     [
       '-c',
       'lib="$1"; key="$2"; shift 2; . "$lib"; DATA_DIR=./data; ' +
-        `for value in "$@"; do ( export "$key=$value"; openwa_resolve "$key" ${FALLBACK}; printf "\\0" ); done`,
+        `for value in "$@"; do ( export "$key=$value"; ubsblast_resolve "$key" ${FALLBACK}; printf "\\0" ); done`,
       '_',
       libEnv,
       key,
@@ -142,7 +142,7 @@ describe('scripts/lib-env.sh against the app for a blank value in the environmen
   let bare: string;
 
   beforeEach(() => {
-    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openwa-env-blank-'));
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ubsblast-env-blank-'));
     bare = path.join(dir, 'bare');
     fs.mkdirSync(path.join(dir, 'data'));
     fs.mkdirSync(bare);
@@ -186,7 +186,7 @@ describe('scripts/lib-env.sh against the app for a blank value in the environmen
     key => {
       // Only printenv's status tells the two apart; the value is empty in both.
       const resolve = (env: Record<string, string>): string =>
-        spawnSync('bash', ['-c', `. "${libEnv}"; DATA_DIR=./data; openwa_resolve ${key} ${FALLBACK}`], {
+        spawnSync('bash', ['-c', `. "${libEnv}"; DATA_DIR=./data; ubsblast_resolve ${key} ${FALLBACK}`], {
           cwd: dir,
           env: { PATH: PATH_ENV, ...env },
           encoding: 'utf8',
@@ -283,14 +283,14 @@ describe('scripts/lib-env.sh against the app for a blank value in the environmen
     });
   });
 
-  it('openwa_media_dir settles a blank STORAGE_LOCAL_PATH as it does one that is not set', () => {
+  it('ubsblast_media_dir settles a blank STORAGE_LOCAL_PATH as it does one that is not set', () => {
     // A ./uploads left in ./.env is not where the app keeps media under a data directory that is not the working
     // directory's ./data, unless the environment names it: then the call is the caller's own.
     fs.writeFileSync(path.join(dir, '.env'), 'STORAGE_LOCAL_PATH=./uploads\n');
     const volume = path.join(dir, 'volume');
     fs.mkdirSync(volume);
     const mediaDir = (env: Record<string, string>) =>
-      spawnSync('bash', ['-c', `. "${libEnv}"; DATA_DIR="${volume}"; openwa_media_dir`], {
+      spawnSync('bash', ['-c', `. "${libEnv}"; DATA_DIR="${volume}"; ubsblast_media_dir`], {
         cwd: dir,
         env: { PATH: PATH_ENV, ...env },
         encoding: 'utf8',
@@ -318,7 +318,7 @@ describe('scripts/lib-env.sh against the app for a blank value in the environmen
     const stage = path.join(dir, 'stage');
     fs.mkdirSync(stage);
     fs.writeFileSync(path.join(stage, 'main.sqlite'), 'main');
-    fs.writeFileSync(path.join(stage, 'openwa.sqlite'), 'data');
+    fs.writeFileSync(path.join(stage, 'ubsblast.sqlite'), 'data');
     const postgres = 'DATABASE_TYPE=postgres\nDATABASE_HOST=db.example.invalid\n';
     if (where === 'archive') fs.writeFileSync(path.join(stage, '.env.generated'), postgres);
     const archive = path.join(dir, 'archive.tar.gz');
@@ -353,7 +353,7 @@ describe('scripts/lib-env.sh against the app for a blank value in the environmen
     async layer => {
       const install = path.join(dir, 'install');
       fs.mkdirSync(path.join(install, 'data'), { recursive: true });
-      for (const name of ['main', 'openwa']) {
+      for (const name of ['main', 'ubsblast']) {
         const db = new DataSource({ type: 'better-sqlite3', database: path.join(install, 'data', `${name}.sqlite`) });
         await db.initialize();
         await db.query('CREATE TABLE t (x TEXT)');
@@ -362,7 +362,7 @@ describe('scripts/lib-env.sh against the app for a blank value in the environmen
       }
       fs.writeFileSync(
         path.join(install, layer),
-        'DATABASE_TYPE=postgres\nDATABASE_HOST=db.example.invalid\nDATABASE_USERNAME=openwa\nDATABASE_PASSWORD=x\n',
+        'DATABASE_TYPE=postgres\nDATABASE_HOST=db.example.invalid\nDATABASE_USERNAME=ubsblast\nDATABASE_PASSWORD=x\n',
       );
       const out = path.join(dir, 'out');
 
@@ -380,7 +380,7 @@ describe('scripts/lib-env.sh against the app for a blank value in the environmen
       );
       // A run that dumps PostgreSQL, or fails for want of pg_dump or a server, is right; one that archives the stale
       // SQLite data store and exits 0 captured a database the app no longer reads.
-      expect(members).not.toContain('./openwa.sqlite');
+      expect(members).not.toContain('./ubsblast.sqlite');
       expect(run.status === 0 ? members : ['./database.sql']).toContain('./database.sql');
     },
   );
@@ -394,7 +394,7 @@ describe('scripts/lib-env.sh against the app for a blank value in the environmen
       fs.mkdirSync(path.join(install, folder, id), { recursive: true });
       fs.writeFileSync(path.join(install, folder, id, 'manifest.json'), '{}');
     }
-    for (const name of ['main', 'openwa']) {
+    for (const name of ['main', 'ubsblast']) {
       const db = new DataSource({ type: 'better-sqlite3', database: path.join(install, 'data', `${name}.sqlite`) });
       await db.initialize();
       await db.query('CREATE TABLE t (x TEXT)');

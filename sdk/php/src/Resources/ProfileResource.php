@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace OpenWA\Resources;
+namespace UbsBlast\Resources;
 
-use OpenWA\Http\HttpExecutor;
+use UbsBlast\Http\HttpExecutor;
 
 /**
  * Profile resource — the connected account's own profile.

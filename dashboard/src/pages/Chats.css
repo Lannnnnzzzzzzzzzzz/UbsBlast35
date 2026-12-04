@@ -853,7 +853,7 @@
 
 /* Text that is cut with an ellipsis takes its direction from its own characters (unicode-bidi: plaintext).
    Under an inherited direction the ellipsis eats the wrong end of a name written the other way round: a
-   Latin name in an Arabic page lost its first letters and kept its last ("...hi Armyndharis").
+   Latin name in an Arabic page lost its first letters and kept its last ("...di Santoso").
    The same property aligns the text by its own direction, so a box that a flex column stretches across its
    width would put a Latin name at the left edge of an Arabic page while its siblings sit at the right. Those
    boxes hug the start edge instead (align-self: flex-start, capped by max-width so the ellipsis still shows). */

@@ -194,13 +194,13 @@ describe('WebhookProcessor', () => {
     expect(outbox.close).not.toHaveBeenCalled();
   });
 
-  it('sets X-OpenWA-Retry-Count to the attempt number', async () => {
+  it('sets X-UbsBlast-Retry-Count to the attempt number', async () => {
     mockFetch.mockResolvedValue({ ok: true, status: 200 });
 
     await processor.process(makeJob({}, 2));
 
     const call = mockFetch.mock.calls[0] as unknown as [string, { headers: Record<string, string> }];
-    expect(call[1].headers['X-OpenWA-Retry-Count']).toBe('2');
+    expect(call[1].headers['X-UbsBlast-Retry-Count']).toBe('2');
   });
 
   it('throws on a non-ok response WITHOUT firing webhook:error before the final attempt', async () => {
@@ -509,7 +509,7 @@ describe('WebhookProcessor', () => {
         headers: {
           'Content-Type': 'application/json',
           Authorization: 'Bearer old',
-          'X-OpenWA-Signature': 'sha256=old',
+          'X-UbsBlast-Signature': 'sha256=old',
         },
       } as Partial<WebhookJobData>);
 
@@ -523,7 +523,7 @@ describe('WebhookProcessor', () => {
       expect(url).toBe('https://8.8.4.4/new');
       expect(init.headers.Authorization).toBe('Bearer new');
       const expected = `sha256=${createHmac('sha256', 'rotated').update(init.body).digest('hex')}`;
-      expect(init.headers['X-OpenWA-Signature']).toBe(expected);
+      expect(init.headers['X-UbsBlast-Signature']).toBe(expected);
       expect(init.body).toBe(JSON.stringify(job.data.payload));
     });
   });
@@ -1317,7 +1317,7 @@ describe('WebhookProcessor', () => {
       expect(before?.[1].payload.data).toEqual(rowData);
       expect(sentBody()).toMatchObject({ data: rowData, idempotencyKey: 'k', deliveryId: 'd' });
       const [, init] = mockFetch.mock.calls[0] as [string, { body: string; headers: Record<string, string> }];
-      expect(init.headers['X-OpenWA-Signature']).toBe(
+      expect(init.headers['X-UbsBlast-Signature']).toBe(
         `sha256=${createHmac('sha256', 'current-secret').update(init.body).digest('hex')}`,
       );
     });

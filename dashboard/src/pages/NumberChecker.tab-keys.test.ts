@@ -19,7 +19,7 @@ let queryClient: QueryClient | undefined;
 const sessions = [{ id: 's1', name: 'Primary Session', status: 'ready', phone: '919876543210' }];
 
 function renderPage() {
-  sessionStorage.setItem('openwa_user_role', 'operator');
+  sessionStorage.setItem('ubsblast_user_role', 'operator');
   queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 1_000 } } });
   return rtl.render(
     createElement(

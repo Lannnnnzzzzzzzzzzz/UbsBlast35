@@ -412,7 +412,7 @@ describe('ProxyAwareThrottlerGuard authenticated forwarded-hop skip', () => {
     await expect(guard.canActivate(contextFor(req))).resolves.toBe(true);
   });
 
-  it('throttles a spoofed x-openwa-forwarded header with no valid signature', async () => {
+  it('throttles a spoofed x-ubsblast-forwarded header with no valid signature', async () => {
     const guard = await makeGuard(SECRET);
     const spoofed = baseReq({ [FORWARDED_HOP_HEADER]: 'node-a' });
 

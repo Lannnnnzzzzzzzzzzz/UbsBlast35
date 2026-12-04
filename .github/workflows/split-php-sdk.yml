@@ -1,6 +1,6 @@
 name: Split PHP SDK
 
-# Mirrors the PHP SDK (sdk/php) into the standalone repo rmyndharis/openwa-php,
+# Mirrors the PHP SDK (sdk/php) into the standalone repo Lannnnnzzzzzzzzzzz/ubsblast-php,
 # which is what Packagist installs (Packagist needs composer.json at a repo root
 # and does not support subdirectories). Uses a dependency-free `git subtree
 # split` + force-push — no third-party action.
@@ -12,8 +12,8 @@ name: Split PHP SDK
 # which is where Packagist reads versions from.
 #
 # One-time setup:
-#   1. Create an empty GitHub repo: rmyndharis/openwa-php
-#   2. Create a PAT (fine-grained, repo = openwa-php, Contents: read & write)
+#   1. Create an empty GitHub repo: Lannnnnzzzzzzzzzzz/ubsblast-php
+#   2. Create a PAT (fine-grained, repo = ubsblast-php, Contents: read & write)
 #   3. Add it to THIS repo as the secret PHP_SDK_SPLIT_TOKEN
 
 on:
@@ -47,7 +47,7 @@ jobs:
       - run: ./vendor/bin/phpunit
 
   split:
-    name: Mirror sdk/php -> rmyndharis/openwa-php
+    name: Mirror sdk/php -> Lannnnnzzzzzzzzzzz/ubsblast-php
     if: github.ref == 'refs/heads/main'
     # Never mirror an untested (red) SDK to Packagist dev-main.
     needs: [test]
@@ -65,11 +65,11 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${SPLIT_TOKEN:-}" ]; then
-            echo "::notice::PHP_SDK_SPLIT_TOKEN is not set — skipping. Create rmyndharis/openwa-php and add the secret to enable the mirror."
+            echo "::notice::PHP_SDK_SPLIT_TOKEN is not set — skipping. Create Lannnnnzzzzzzzzzzz/ubsblast-php and add the secret to enable the mirror."
             exit 0
           fi
-          git config user.name "rmyndharis"
-          git config user.email "yudhi@rmyndharis.com"
+          git config user.name "Lannnnnzzzzzzzzzzz"
+          git config user.email "yudhi@Lannnnnzzzzzzzzzzz.com"
           # An unrelated main commit schedules no replacement run under the SDK path filter.
           # Compare SDK content, retaining the tested HEAD for the split and the push.
           git fetch --no-tags origin refs/heads/main
@@ -82,6 +82,6 @@ jobs:
           # Hooks off: nothing in this job runs project code, so none are expected, and none may run with the
           # token in the push URL.
           git -c core.hooksPath=/dev/null push --force \
-            "https://x-access-token:${SPLIT_TOKEN}@github.com/rmyndharis/openwa-php.git" \
+            "https://x-access-token:${SPLIT_TOKEN}@github.com/Lannnnnzzzzzzzzzzz/ubsblast-php.git" \
             "${SPLIT_SHA}:refs/heads/main"
-          echo "Mirrored sdk/php -> rmyndharis/openwa-php@main"
+          echo "Mirrored sdk/php -> Lannnnnzzzzzzzzzzz/ubsblast-php@main"

@@ -10,7 +10,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 type Storage = AsyncLocalStorage<unknown>;
 type Method = (this: Storage, ...args: unknown[]) => unknown;
 
-const USED = Symbol.for('openwa.test.usedAsyncLocalStorage');
+const USED = Symbol.for('ubsblast.test.usedAsyncLocalStorage');
 
 // The prototype belongs to Node, so it is shared by every test file of a worker, as the set kept on it is.
 const prototype = AsyncLocalStorage.prototype as unknown as { run: Method; enterWith: Method; [USED]?: Set<Storage> };

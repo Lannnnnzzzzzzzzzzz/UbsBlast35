@@ -1115,9 +1115,9 @@ describe('LidMappingStoreService: a negative result on the shared table', () => 
     type: 'postgres' as const,
     host: process.env.DATABASE_HOST || 'localhost',
     port: Number(process.env.DATABASE_PORT || 5432),
-    username: process.env.DATABASE_USERNAME || 'openwa',
-    password: process.env.DATABASE_PASSWORD || 'openwa',
-    database: process.env.DATABASE_NAME || 'openwa',
+    username: process.env.DATABASE_USERNAME || 'ubsblast',
+    password: process.env.DATABASE_PASSWORD || 'ubsblast',
+    database: process.env.DATABASE_NAME || 'ubsblast',
   };
   let schema = '';
   const onServer = async (sql: string): Promise<void> => {
@@ -3251,9 +3251,9 @@ describe('LidMappingStoreService: second-lid checks on a real table', () => {
     type: 'postgres' as const,
     host: process.env.DATABASE_HOST || 'localhost',
     port: Number(process.env.DATABASE_PORT || 5432),
-    username: process.env.DATABASE_USERNAME || 'openwa',
-    password: process.env.DATABASE_PASSWORD || 'openwa',
-    database: process.env.DATABASE_NAME || 'openwa',
+    username: process.env.DATABASE_USERNAME || 'ubsblast',
+    password: process.env.DATABASE_PASSWORD || 'ubsblast',
+    database: process.env.DATABASE_NAME || 'ubsblast',
   };
   const saved = process.env.LID_MAPPING_CACHE_MAX;
   let ds: DataSource;
@@ -3429,9 +3429,9 @@ describe('LidMappingStoreService: the table statements of one lid run in the ord
     type: 'postgres' as const,
     host: process.env.DATABASE_HOST || 'localhost',
     port: Number(process.env.DATABASE_PORT || 5432),
-    username: process.env.DATABASE_USERNAME || 'openwa',
-    password: process.env.DATABASE_PASSWORD || 'openwa',
-    database: process.env.DATABASE_NAME || 'openwa',
+    username: process.env.DATABASE_USERNAME || 'ubsblast',
+    password: process.env.DATABASE_PASSWORD || 'ubsblast',
+    database: process.env.DATABASE_NAME || 'ubsblast',
   };
   const LIVE = '22222222-2222-4222-8222-222222222222';
   let ds: DataSource;
@@ -3758,9 +3758,9 @@ describe('LidMappingStoreService: a lid whose table write is still under way', (
     type: 'postgres' as const,
     host: process.env.DATABASE_HOST || 'localhost',
     port: Number(process.env.DATABASE_PORT || 5432),
-    username: process.env.DATABASE_USERNAME || 'openwa',
-    password: process.env.DATABASE_PASSWORD || 'openwa',
-    database: process.env.DATABASE_NAME || 'openwa',
+    username: process.env.DATABASE_USERNAME || 'ubsblast',
+    password: process.env.DATABASE_PASSWORD || 'ubsblast',
+    database: process.env.DATABASE_NAME || 'ubsblast',
   };
   const OWNER = '11111111-1111-4111-8111-111111111111';
   const OTHER = '22222222-2222-4222-8222-222222222222';
@@ -5201,9 +5201,9 @@ describe('LidMappingStoreService: the readers agree with the table once overlapp
     type: 'postgres' as const,
     host: process.env.DATABASE_HOST || 'localhost',
     port: Number(process.env.DATABASE_PORT || 5432),
-    username: process.env.DATABASE_USERNAME || 'openwa',
-    password: process.env.DATABASE_PASSWORD || 'openwa',
-    database: process.env.DATABASE_NAME || 'openwa',
+    username: process.env.DATABASE_USERNAME || 'ubsblast',
+    password: process.env.DATABASE_PASSWORD || 'ubsblast',
+    database: process.env.DATABASE_NAME || 'ubsblast',
   };
   // Two linked sessions, one logged out, and one that is not in `sessions` at all.
   const LIVE1 = '11111111-1111-4111-8111-111111111111';
@@ -5413,9 +5413,9 @@ describe('LidMappingStoreService onMappingLearned notifications', () => {
     type: 'postgres' as const,
     host: process.env.DATABASE_HOST || 'localhost',
     port: Number(process.env.DATABASE_PORT || 5432),
-    username: process.env.DATABASE_USERNAME || 'openwa',
-    password: process.env.DATABASE_PASSWORD || 'openwa',
-    database: process.env.DATABASE_NAME || 'openwa',
+    username: process.env.DATABASE_USERNAME || 'ubsblast',
+    password: process.env.DATABASE_PASSWORD || 'ubsblast',
+    database: process.env.DATABASE_NAME || 'ubsblast',
   };
 
   it('notifies listeners when remember() persists a non-null phone, skips null/failed writes, and supports unsubscribe', async () => {

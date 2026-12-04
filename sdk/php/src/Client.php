@@ -2,37 +2,37 @@
 
 declare(strict_types=1);
 
-namespace OpenWA;
+namespace UbsBlast;
 
 use GuzzleHttp\ClientInterface;
-use OpenWA\Exceptions\OpenWAException;
-use OpenWA\Http\HttpExecutor;
-use OpenWA\Resources\CatalogResource;
-use OpenWA\Resources\CallsResource;
-use OpenWA\Resources\MediaResource;
-use OpenWA\Resources\ChannelsResource;
-use OpenWA\Resources\ChatsResource;
-use OpenWA\Resources\ContactsResource;
-use OpenWA\Resources\GroupsResource;
-use OpenWA\Resources\HealthResource;
-use OpenWA\Resources\LabelsResource;
-use OpenWA\Resources\MessagesResource;
-use OpenWA\Resources\ProfileResource;
-use OpenWA\Resources\SearchResource;
-use OpenWA\Resources\SessionsResource;
-use OpenWA\Resources\StatusResource;
-use OpenWA\Resources\TemplatesResource;
-use OpenWA\Resources\WebhooksResource;
+use UbsBlast\Exceptions\UbsBlastException;
+use UbsBlast\Http\HttpExecutor;
+use UbsBlast\Resources\CatalogResource;
+use UbsBlast\Resources\CallsResource;
+use UbsBlast\Resources\MediaResource;
+use UbsBlast\Resources\ChannelsResource;
+use UbsBlast\Resources\ChatsResource;
+use UbsBlast\Resources\ContactsResource;
+use UbsBlast\Resources\GroupsResource;
+use UbsBlast\Resources\HealthResource;
+use UbsBlast\Resources\LabelsResource;
+use UbsBlast\Resources\MessagesResource;
+use UbsBlast\Resources\ProfileResource;
+use UbsBlast\Resources\SearchResource;
+use UbsBlast\Resources\SessionsResource;
+use UbsBlast\Resources\StatusResource;
+use UbsBlast\Resources\TemplatesResource;
+use UbsBlast\Resources\WebhooksResource;
 
 /**
- * OpenWA PHP SDK — client core.
+ * UbsBlast PHP SDK — client core.
  *
  * The single entry point. It owns an {@see HttpExecutor} (which wraps a Guzzle
  * client with an injectable handler) and exposes domain resources as
  * properties:
  *
  * ```php
- * use OpenWA\Client;
+ * use UbsBlast\Client;
  *
  * $client = new Client([
  *     'baseUrl' => 'http://localhost:2785',
@@ -46,7 +46,7 @@ use OpenWA\Resources\WebhooksResource;
  * // then wait for status 'ready'. An unlinked session answers the send with 409.
  * $result = $client->messages->sendText($session['id'], [
  *     'chatId' => '628123456789@c.us',
- *     'text'   => 'Hello from the OpenWA PHP SDK!',
+ *     'text'   => 'Hello from the UbsBlast PHP SDK!',
  * ]);
  * echo $result['messageId'];
  * ```
@@ -84,26 +84,26 @@ class Client
      *     allowInsecureHttp?:bool
      * } $config
      *
-     * @throws OpenWAException If baseUrl or apiKey is missing, the key holds a control or non-ASCII
+     * @throws UbsBlastException If baseUrl or apiKey is missing, the key holds a control or non-ASCII
      *         character (a surrounding space or newline is trimmed), or a default header name is not an
      *         HTTP token or its value holds such a character.
      */
     public function __construct(#[\SensitiveParameter] array $config)
     {
         if (empty($config['baseUrl'])) {
-            throw new OpenWAException('OpenWA Client: baseUrl is required');
+            throw new UbsBlastException('UbsBlast Client: baseUrl is required');
         }
         // A key read from a secret file usually ends in a newline, which the HTTP layer refuses with an error
         // that quotes the whole key. Trim it, and refuse a control or non-ASCII character left inside: the
         // gateway takes any printable ASCII, a space included, and the other clients send it as it is.
         $rawApiKey = $config['apiKey'] ?? null;
         if (!is_string($rawApiKey) || trim($rawApiKey) === '') {
-            throw new OpenWAException('OpenWA Client: apiKey is required');
+            throw new UbsBlastException('UbsBlast Client: apiKey is required');
         }
         $apiKey = trim($rawApiKey);
         if (preg_match('/\A[\x20-\x7e]+\z/', $apiKey) !== 1) {
-            throw new OpenWAException(
-                'OpenWA Client: apiKey contains a control or non-ASCII character; check for a stray newline'
+            throw new UbsBlastException(
+                'UbsBlast Client: apiKey contains a control or non-ASCII character; check for a stray newline'
             );
         }
 
@@ -158,7 +158,7 @@ class Client
             $host = \strtolower(\trim($host, '[]'));
             if (!\in_array($host, ['localhost', '127.0.0.1', '::1'], true)) {
                 \error_log(
-                    "OpenWA Client: baseUrl uses an insecure http:// URL (host: {$host}). "
+                    "UbsBlast Client: baseUrl uses an insecure http:// URL (host: {$host}). "
                     . 'The API key will be sent in cleartext. Use https:// in production.'
                 );
             }

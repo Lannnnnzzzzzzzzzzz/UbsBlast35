@@ -1,9 +1,9 @@
-# OpenWA SDKs
+# UbsBlast SDKs
 
-This document describes SDK 0.16.0. `messages.sendAlbum` (`send_album` in Python, `Messages.SendAlbum` in Go) requires OpenWA 0.34.0 or later. The `deniedPermissions` field of the `auth()` response (`DeniedPermissions` from `Auth.Validate` in Go) requires OpenWA 0.33.0 or later. The idempotency key on `messages.clickButton` (`click_button` in Python, `Messages.ClickButton` in Go) requires OpenWA 0.32.0 or later, and `SessionStatsOverview.memoryUsage` (`MemoryUsage` in Go) is optional and omitted for non-admin or session-scoped keys starting in OpenWA 0.32.0. The `phone` field of a chat summary requires OpenWA 0.31.0 or later. The `linkPreview` key of a session's config requires OpenWA 0.30.3 or later. `messages.receipts` (`Messages.Receipts` in Go) requires OpenWA 0.28.0 or later. `contacts.lid` (`Contacts.Lid` in Go) requires OpenWA 0.27.1 or later. `setMemberLabel` (`set_member_label` in Python, `SetMemberLabel` in Go), the search `match` option, and the `thumbnailUrl` and `thumbnailBase64` fields of `customLinkPreview` require OpenWA 0.27.0 or later. Send idempotency, webhook failure redrive, message-window filters, poll choices, last-message types, and the `event.response` webhook event name require OpenWA 0.25.0 or later. The `message.receipt` and `poll.vote` webhook event names require OpenWA 0.26.0 or later.
+This document describes SDK 0.16.0. `messages.sendAlbum` (`send_album` in Python, `Messages.SendAlbum` in Go) requires UbsBlast 0.34.0 or later. The `deniedPermissions` field of the `auth()` response (`DeniedPermissions` from `Auth.Validate` in Go) requires UbsBlast 0.33.0 or later. The idempotency key on `messages.clickButton` (`click_button` in Python, `Messages.ClickButton` in Go) requires UbsBlast 0.32.0 or later, and `SessionStatsOverview.memoryUsage` (`MemoryUsage` in Go) is optional and omitted for non-admin or session-scoped keys starting in UbsBlast 0.32.0. The `phone` field of a chat summary requires UbsBlast 0.31.0 or later. The `linkPreview` key of a session's config requires UbsBlast 0.30.3 or later. `messages.receipts` (`Messages.Receipts` in Go) requires UbsBlast 0.28.0 or later. `contacts.lid` (`Contacts.Lid` in Go) requires UbsBlast 0.27.1 or later. `setMemberLabel` (`set_member_label` in Python, `SetMemberLabel` in Go), the search `match` option, and the `thumbnailUrl` and `thumbnailBase64` fields of `customLinkPreview` require UbsBlast 0.27.0 or later. Send idempotency, webhook failure redrive, message-window filters, poll choices, last-message types, and the `event.response` webhook event name require UbsBlast 0.25.0 or later. The `message.receipt` and `poll.vote` webhook event names require UbsBlast 0.26.0 or later.
 
-Official client libraries for [OpenWA](https://github.com/rmyndharis/OpenWA), the
-open-source WhatsApp API Gateway. OpenWA is an independent project, not
+Official client libraries for [UbsBlast](https://github.com/Lannnnnzzzzzzzzzzz/UbsBlast35), the
+open-source WhatsApp API Gateway. UbsBlast is an independent project, not
 affiliated with or endorsed by WhatsApp or Meta.
 
 All five SDKs are **hand-written** against the exact API surface (paths, DTOs,
@@ -16,11 +16,11 @@ resource methods; the PHP SDK has no types layer and returns plain arrays.
 
 | Language                | Package                                      | Notes                                                       |
 | ----------------------- | -------------------------------------------- | ----------------------------------------------------------- |
-| JavaScript / TypeScript | [`@rmyndharis/openwa`](javascript/)          | dual ESM/CJS, bundled types                                 |
-| Python                  | [`rmyndharis-openwa`](python/)               | sync (httpx), PEP 561 typed                                 |
-| PHP                     | [`rmyndharis/openwa`](php/)                  | sync (Guzzle, PHP 8.1+)                                     |
-| Java                    | [`com.rmyndharis:openwa`](java/)             | sync (java.net.http + Gson, Java 17)                        |
-| Go                      | [`github.com/rmyndharis/OpenWA/sdk/go`](go/) | stdlib-only, context-first, injectable transport (Go 1.22+) |
+| JavaScript / TypeScript | [`@ubsblast/ubsblast`](javascript/)          | dual ESM/CJS, bundled types                                 |
+| Python                  | [`Lannnnnzzzzzzzzzzz-ubsblast`](python/)               | sync (httpx), PEP 561 typed                                 |
+| PHP                     | [`Lannnnnzzzzzzzzzzz/ubsblast`](php/)                  | sync (Guzzle, PHP 8.1+)                                     |
+| Java                    | [`com.Lannnnnzzzzzzzzzzz:ubsblast`](java/)             | sync (java.net.http + Gson, Java 17)                        |
+| Go                      | [`github.com/Lannnnnzzzzzzzzzzz/UbsBlast35/sdk/go`](go/) | stdlib-only, context-first, injectable transport (Go 1.22+) |
 
 ## Coverage
 
@@ -76,13 +76,13 @@ second `create` with the same name answers `409`); afterwards, find its id with
 ## JavaScript / TypeScript
 
 ```bash
-npm install @rmyndharis/openwa
+npm install @ubsblast/ubsblast
 ```
 
 ```typescript
-import { OpenWAClient } from '@rmyndharis/openwa';
+import { UbsBlastClient } from '@ubsblast/ubsblast';
 
-const client = new OpenWAClient({
+const client = new UbsBlastClient({
   baseUrl: 'http://localhost:2785',
   apiKey: 'owa_k1_…',
 });
@@ -93,7 +93,7 @@ await client.sessions.start(session.id);
 // then wait for status 'ready'. An unlinked session answers the send with 409.
 const result = await client.messages.sendText(session.id, {
   chatId: '628123456789@c.us',
-  text: 'Hello from the OpenWA SDK!',
+  text: 'Hello from the UbsBlast SDK!',
 });
 console.log(result.messageId);
 ```
@@ -101,11 +101,11 @@ console.log(result.messageId);
 Errors are typed — branch with `instanceof`:
 
 ```typescript
-import { OpenWANotFoundError, OpenWAConflictError } from '@rmyndharis/openwa';
+import { UbsBlastNotFoundError, UbsBlastConflictError } from '@ubsblast/ubsblast';
 try {
   await client.messages.sendText(/* … */);
 } catch (e) {
-  if (e instanceof OpenWAConflictError) {
+  if (e instanceof UbsBlastConflictError) {
     /* a conflicting state (409): typically a session not ready, or a keyed send pending or unconfirmed */
   }
 }
@@ -117,13 +117,13 @@ try {
 ## Python
 
 ```bash
-pip install rmyndharis-openwa
+pip install Lannnnnzzzzzzzzzzz-ubsblast
 ```
 
 ```python
-from openwa import OpenWAClient, OpenWANotFoundError
+from ubsblast import UbsBlastClient, UbsBlastNotFoundError
 
-client = OpenWAClient(
+client = UbsBlastClient(
     base_url="http://localhost:2785",
     api_key="owa_k1_…",
 )
@@ -134,7 +134,7 @@ client.sessions.start(session["id"])
 # then wait for status "ready". An unlinked session answers the send with 409.
 result = client.messages.send_text(session["id"], {
     "chatId": "628123456789@c.us",
-    "text": "Hello from the OpenWA Python SDK!",
+    "text": "Hello from the UbsBlast Python SDK!",
 })
 print(result["messageId"])
 ```
@@ -145,12 +145,12 @@ monkey-patching required.
 ## PHP
 
 ```bash
-composer require rmyndharis/openwa
+composer require Lannnnnzzzzzzzzzzz/ubsblast
 ```
 
 ```php
 <?php
-use OpenWA\Client;
+use UbsBlast\Client;
 
 $client = new Client([
     'baseUrl' => 'http://localhost:2785',
@@ -163,7 +163,7 @@ $client->sessions->start($session['id']);
 // then wait for status 'ready'. An unlinked session answers the send with 409.
 $result = $client->messages->sendText($session['id'], [
     'chatId' => '628123456789@c.us',
-    'text'   => 'Hello from the OpenWA PHP SDK!',
+    'text'   => 'Hello from the UbsBlast PHP SDK!',
 ]);
 echo $result['messageId'];
 ```
@@ -175,20 +175,20 @@ handler is a `MockHandler` — no global state, no network.
 
 ```xml
 <dependency>
-  <groupId>com.rmyndharis</groupId>
-  <artifactId>openwa</artifactId>
+  <groupId>com.Lannnnnzzzzzzzzzzz</groupId>
+  <artifactId>ubsblast</artifactId>
   <version>0.16.0</version>
 </dependency>
 ```
 
 ```java
-import com.rmyndharis.openwa.OpenWAClient;
-import com.rmyndharis.openwa.model.CreateSessionRequest;
-import com.rmyndharis.openwa.model.MessageResponse;
-import com.rmyndharis.openwa.model.SendTextRequest;
-import com.rmyndharis.openwa.model.SessionResponse;
+import com.ubsblast.UbsBlastClient;
+import com.ubsblast.model.CreateSessionRequest;
+import com.ubsblast.model.MessageResponse;
+import com.ubsblast.model.SendTextRequest;
+import com.ubsblast.model.SessionResponse;
 
-OpenWAClient client = new OpenWAClient("http://localhost:2785", "owa_k1_…");
+UbsBlastClient client = new UbsBlastClient("http://localhost:2785", "owa_k1_…");
 
 SessionResponse session = client.sessions.create(CreateSessionRequest.builder().name("my-session").build());
 client.sessions.start(session.id());
@@ -197,20 +197,20 @@ client.sessions.start(session.id());
 MessageResponse result = client.messages.sendText(session.id(),
     SendTextRequest.builder()
         .chatId("628123456789@c.us")
-        .text("Hello from the OpenWA Java SDK!")
+        .text("Hello from the UbsBlast Java SDK!")
         .build());
 System.out.println(result.messageId());
 ```
 
 Requires Java 17+. Errors are a typed, unchecked hierarchy — branch with
-`instanceof OpenWANotFoundError` / `OpenWAConflictError`. For testing, inject a
+`instanceof UbsBlastNotFoundError` / `UbsBlastConflictError`. For testing, inject a
 custom `HttpTransport` that records the request — no network. See
 [`java/README.md`](java/README.md) for the full guide.
 
 ## Go
 
 ```bash
-go get github.com/rmyndharis/OpenWA/sdk/go
+go get github.com/Lannnnnzzzzzzzzzzz/UbsBlast35/sdk/go
 ```
 
 ```go
@@ -219,16 +219,16 @@ import (
     "fmt"
     "log"
 
-    openwa "github.com/rmyndharis/OpenWA/sdk/go"
+    ubsblast "github.com/Lannnnnzzzzzzzzzzz/UbsBlast35/sdk/go"
 )
 
-client, err := openwa.New("http://localhost:2785", "owa_k1_…")
+client, err := ubsblast.New("http://localhost:2785", "owa_k1_…")
 if err != nil {
     log.Fatal(err)
 }
 
 ctx := context.Background()
-session, err := client.Sessions.Create(ctx, openwa.CreateSessionRequest{Name: "my-session"})
+session, err := client.Sessions.Create(ctx, ubsblast.CreateSessionRequest{Name: "my-session"})
 if err != nil {
     log.Fatal(err)
 }
@@ -237,9 +237,9 @@ if _, err := client.Sessions.Start(ctx, session.ID); err != nil {
 }
 // Link the account before sending: scan Sessions.QRCode (or use Sessions.RequestPairingCode for a number with no linked session),
 // then wait for status "ready". An unlinked session answers the send with 409.
-res, err := client.Messages.SendText(ctx, session.ID, openwa.SendTextRequest{
+res, err := client.Messages.SendText(ctx, session.ID, ubsblast.SendTextRequest{
     ChatID: "628123456789@c.us",
-    Text:   "Hello from the OpenWA Go SDK!",
+    Text:   "Hello from the UbsBlast Go SDK!",
 })
 if err != nil {
     log.Fatal(err)
@@ -248,8 +248,8 @@ fmt.Println(res.MessageID)
 ```
 
 Requires Go 1.22+. Stdlib-only, context-first. Errors are typed — match with
-`errors.Is(err, openwa.ErrConflict)` or unwrap `*openwa.APIError` with
-`errors.As`. Inject an `http.RoundTripper` with `openwa.WithTransport(...)` for
+`errors.Is(err, ubsblast.ErrConflict)` or unwrap `*ubsblast.APIError` with
+`errors.As`. Inject an `http.RoundTripper` with `ubsblast.WithTransport(...)` for
 testing, retry, tracing, or metrics. See [`go/README.md`](go/README.md).
 
 ## Reliability & security
@@ -272,16 +272,16 @@ testing, retry, tracing, or metrics. See [`go/README.md`](go/README.md).
   `"ENGINE_PAGE_RELOADING"` (whatsapp-web.js, while WhatsApp Web reloads its
   page) is safe to repeat: wait the error's retry-after seconds and repeat the
   request, for up to a few minutes. No client retries it by default.
-- **Webhook signatures.** Every SDK verifies a delivery's `X-OpenWA-Signature`
+- **Webhook signatures.** Every SDK verifies a delivery's `X-UbsBlast-Signature`
   against the raw request body: `verifyWebhookSignature` (JavaScript),
   `verify_webhook_signature` (Python), `VerifyWebhookSignature` (Go),
   `WebhookSignature.verify` (Java) and `WebhookSignature::verify` (PHP). The
   JavaScript, Python, Go and Java SDKs also type the delivery body as
-  `WebhookDelivery`. Because `X-OpenWA-*` delivery headers are unsigned and the
+  `WebhookDelivery`. Because `X-UbsBlast-*` delivery headers are unsigned and the
   HMAC signature covers only the raw JSON body (with no timestamp), always
   route on `delivery.event` and deduplicate on `delivery.idempotencyKey` read
-  from the verified JSON body, not from `X-OpenWA-Event` or
-  `X-OpenWA-Idempotency-Key` headers. The gateway's retries and redrives reuse
+  from the verified JSON body, not from `X-UbsBlast-Event` or
+  `X-UbsBlast-Idempotency-Key` headers. The gateway's retries and redrives reuse
   the same payload `idempotencyKey`.
 - **Redirects are never followed.** A `3xx` surfaces to the caller rather than
   being followed, so the API key is never re-sent to a redirect target.
@@ -296,7 +296,7 @@ testing, retry, tracing, or metrics. See [`go/README.md`](go/README.md).
   up to about twice the `timeout`. A body that keeps trickling bytes is therefore
   not cut off. There a `0` still leaves PHP's `default_socket_timeout` (60s by
   default) before the response headers, and that wait ends with a Guzzle
-  exception, not `OpenWATimeoutException`; see the PHP README. A timeout ends the
+  exception, not `UbsBlastTimeoutException`; see the PHP README. A timeout ends the
   wait, not the call: the gateway may still complete the request, so retry a send
   only with the same `Idempotency-Key` and re-read state before repeating any other
   write. Path segments (chat / message ids) are percent-encoded; a base-URL path

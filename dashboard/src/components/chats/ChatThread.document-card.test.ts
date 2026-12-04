@@ -28,8 +28,8 @@ const realFetch = globalThis.fetch;
 afterEach(() => {
   rtl.cleanup();
   globalThis.fetch = realFetch;
-  window.sessionStorage.removeItem('openwa_user_role');
-  window.sessionStorage.removeItem('openwa_api_key_id');
+  window.sessionStorage.removeItem('ubsblast_user_role');
+  window.sessionStorage.removeItem('ubsblast_api_key_id');
 });
 
 const CHAT: Chat = {
@@ -60,8 +60,8 @@ const document_ = (id: string, media: NonNullable<ChatMessageView['metadata']>['
 });
 
 function renderThread(messages: ChatMessageView[]): HTMLElement {
-  window.sessionStorage.setItem('openwa_user_role', 'operator');
-  window.sessionStorage.setItem('openwa_api_key_id', 'test-key');
+  window.sessionStorage.setItem('ubsblast_user_role', 'operator');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'test-key');
   const noop = () => {};
   return rtl.render(
     createElement(

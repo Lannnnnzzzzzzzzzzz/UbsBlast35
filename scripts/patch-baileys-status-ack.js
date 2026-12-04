@@ -8,7 +8,7 @@
  *
  *  1. About 50 minutes after the connection opened, the server closes the stream and names the ack it
  *     never got (`<stream:error><ack class="status"/></stream:error>`). Baileys reports it as
- *     "Stream Errored (ack)" with status code 500, which OpenWA treats as a transient drop and
+ *     "Stream Errored (ack)" with status code 500, which UbsBlast treats as a transient drop and
  *     reconnects from.
  *  2. The pending stanza is redelivered on every reconnect, as an offline node, and is again never
  *     answered, so the loop repeats for as long as one status is pending. Reports also describe an
@@ -35,7 +35,7 @@
  *  - Any other shape is acknowledged undecoded. `decodeMessageNode` never reads the tag, so a contact
  *    JID in `from`, the form one upstream report describes, would surface the status as a direct message.
  *
- * The first revision of this patch (OpenWA 0.30.1) only acknowledged. An `npm install` that does not
+ * The first revision of this patch (UbsBlast 0.30.1) only acknowledged. An `npm install` that does not
  * reinstall the library leaves its tree in place, so that tree is recognised and brought up to this one.
  *
  * Exact and self-disabling, like the other patchers: an unknown shape fails rather than silently
@@ -54,7 +54,7 @@ const { writeFileAtomic } = require('./atomic-write');
 const DEFAULT_BAILEYS = path.join(__dirname, '..', 'node_modules', '@whiskeysockets', 'baileys');
 const RECV_PATH = path.join('lib', 'Socket', 'messages-recv.js');
 
-const MARKER = 'OpenWA: decode and acknowledge the top-level <status> stanza';
+const MARKER = 'UbsBlast: decode and acknowledge the top-level <status> stanza';
 
 /**
  * An upstream handler for the stanza, in whatever quoting the compiler emits. Only the registration
@@ -119,8 +119,8 @@ const MAP_REPLACE = `    // ${MARKER}.
     };
 ${MAP_WITH_STATUS}`;
 
-/** What the acknowledge-only revision of this patch (OpenWA 0.30.1) wrote at the same site. */
-const ACK_ONLY_MAP = `    // OpenWA: acknowledge the top-level <status> stanza.
+/** What the acknowledge-only revision of this patch (UbsBlast 0.30.1) wrote at the same site. */
+const ACK_ONLY_MAP = `    // UbsBlast: acknowledge the top-level <status> stanza.
     // WhatsApp delivers some accounts' contact statuses as a <status> node instead of
     // <message from="status@broadcast">. Nothing answers it, so the server ends the stream about 50 minutes
     // later ("Stream Errored (ack)") and redelivers the node on every reconnect. It is only acknowledged

@@ -94,7 +94,7 @@ export const STORAGE_FALLBACK_SHUTDOWN_WAIT_MS = 1_000;
 
 /**
  * Must equal docker-compose.yml and docker-compose.dev.yml stop_grace_period and
- * charts/openwa/values.yaml terminationGracePeriodSeconds. It holds for the default delay and drain.
+ * charts/ubsblast/values.yaml terminationGracePeriodSeconds. It holds for the default delay and drain.
  */
 export const SHUTDOWN_KILL_DEADLINE_MS = 90_000;
 

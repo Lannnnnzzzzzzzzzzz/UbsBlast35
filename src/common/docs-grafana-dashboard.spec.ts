@@ -30,21 +30,21 @@ interface Dashboard {
 }
 
 /**
- * `docs/examples/grafana/openwa-overview.json` is a dashboard an operator imports into Grafana, and
+ * `docs/examples/grafana/ubsblast-overview.json` is a dashboard an operator imports into Grafana, and
  * every panel in it is a PromQL string. Nothing in the build reads a PromQL string, so a metric
  * renamed or dropped in `MetricsService` would leave a panel that quietly shows "No data", a
  * failure an operator notices only during the incident the dashboard exists for.
  *
  * This gate reads the dashboard's queries against the renderer's own emission sites, the same way
  * `docs-metrics-list.spec.ts` binds the metric table in docs/10. It also guards the one trap in the
- * naming: `openwa_messages_total` and `openwa_messages_failed_total` end in `_total` but are gauges
+ * naming: `ubsblast_messages_total` and `ubsblast_messages_failed_total` end in `_total` but are gauges
  * of stored rows, so `rate()` over them looks right and plots nonsense.
  */
-describe('docs/examples/grafana dashboard matches the metrics OpenWA emits', () => {
+describe('docs/examples/grafana dashboard matches the metrics UbsBlast emits', () => {
   const repoRoot = join(__dirname, '..', '..');
   const read = (...parts: string[]): string => readFileSync(join(repoRoot, ...parts), 'utf8');
 
-  const dashboard = JSON.parse(read('docs', 'examples', 'grafana', 'openwa-overview.json')) as Dashboard;
+  const dashboard = JSON.parse(read('docs', 'examples', 'grafana', 'ubsblast-overview.json')) as Dashboard;
 
   /** Rows can nest panels when collapsed; a query inside one is a query like any other. */
   const flatten = (panels: DashboardPanel[]): DashboardPanel[] => panels.flatMap(p => [p, ...flatten(p.panels ?? [])]);
@@ -89,8 +89,8 @@ describe('docs/examples/grafana dashboard matches the metrics OpenWA emits', () 
     return found;
   };
 
-  /** The series names a query mentions: OpenWA's own prefix, plus the two unprefixed RED series. */
-  const SERIES = /\b((?:openwa|http)_[a-z0-9_]+)\b/g;
+  /** The series names a query mentions: UbsBlast's own prefix, plus the two unprefixed RED series. */
+  const SERIES = /\b((?:ubsblast|http)_[a-z0-9_]+)\b/g;
   const seriesIn = (expr: string): string[] => [...expr.matchAll(SERIES)].map(m => m[1]);
 
   // Positive control. The readers are regex-based, and one that matches nothing would make every
@@ -99,12 +99,12 @@ describe('docs/examples/grafana dashboard matches the metrics OpenWA emits', () 
     expect(queries().length).toBeGreaterThanOrEqual(20);
     expect(new Set(queries().flatMap(q => seriesIn(q.expr))).size).toBeGreaterThanOrEqual(15);
     expect(queryable().size).toBeGreaterThanOrEqual(15);
-    expect(queryable().get('openwa_up')).toBe('gauge');
+    expect(queryable().get('ubsblast_up')).toBe('gauge');
     expect(queryable().get('http_requests_total')).toBe('counter');
     expect(queryable().get('http_request_duration_seconds_bucket')).toBe('counter');
     // The trap named in the header comment: a `_total` suffix is not a counter here.
-    expect(queryable().get('openwa_messages_total')).toBe('gauge');
-    expect(queryable().get('openwa_messages_failed_total')).toBe('gauge');
+    expect(queryable().get('ubsblast_messages_total')).toBe('gauge');
+    expect(queryable().get('ubsblast_messages_failed_total')).toBe('gauge');
   });
 
   it('queries only series the renderer emits', () => {
@@ -190,7 +190,7 @@ describe('docs/examples/grafana dashboard matches the metrics OpenWA emits', () 
   });
 
   it('keeps a stable uid and title so a reimport updates the dashboard instead of adding one', () => {
-    expect(dashboard.uid).toBe('openwa-overview');
-    expect(dashboard.title).toBe('OpenWA Overview');
+    expect(dashboard.uid).toBe('ubsblast-overview');
+    expect(dashboard.title).toBe('UbsBlast Overview');
   });
 });

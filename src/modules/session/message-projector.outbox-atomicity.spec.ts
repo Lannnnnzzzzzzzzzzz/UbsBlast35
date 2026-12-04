@@ -1754,7 +1754,7 @@ describe('MessageProjector + WebhookOutbox transactional atomicity (SQLite)', ()
     expect(stats.replayed).toBe(1);
     expect(mockFetch).toHaveBeenCalledTimes(1);
     const [, init] = mockFetch.mock.calls[0] as [string, { body: string; headers: Record<string, string> }];
-    expect(init.headers['X-OpenWA-Idempotency-Key']).toBe(outboxRows[0].idempotencyKey);
+    expect(init.headers['X-UbsBlast-Idempotency-Key']).toBe(outboxRows[0].idempotencyKey);
     expect(JSON.parse(init.body)).toMatchObject({
       event: 'message.received',
       data: expect.objectContaining({ id: 'WA-CRASH-1', body: 'survives crash' }) as unknown,

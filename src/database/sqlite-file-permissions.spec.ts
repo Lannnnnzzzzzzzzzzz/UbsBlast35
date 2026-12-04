@@ -27,7 +27,7 @@ describe('tightenSqliteFilePermissions', () => {
   });
 
   it('tightens an existing database file and its WAL/journal sidecars to owner-only', () => {
-    const db = join(dir, 'openwa.sqlite');
+    const db = join(dir, 'ubsblast.sqlite');
     writeFileSync(db, '', { mode: 0o644 });
     writeFileSync(`${db}-wal`, '', { mode: 0o644 });
     writeFileSync(`${db}-shm`, '', { mode: 0o644 });
@@ -74,7 +74,7 @@ describe('SqlitePermissionsBoot', () => {
 
   it('tightens both bundled files when the data connection is SQLite', () => {
     const main = join(dir, 'main.sqlite');
-    const data = join(dir, 'openwa.sqlite');
+    const data = join(dir, 'ubsblast.sqlite');
     writeFileSync(main, '', { mode: 0o644 });
     writeFileSync(data, '', { mode: 0o644 });
     const boot = new SqlitePermissionsBoot(
@@ -126,7 +126,7 @@ describe('SqlitePermissionsBoot', () => {
       });
       const dataDs = fakeDataSource({
         type: 'better-sqlite3',
-        database: join(dir, 'openwa.sqlite'),
+        database: join(dir, 'ubsblast.sqlite'),
         query: dataQuery,
       });
       const boot = new SqlitePermissionsBoot(
@@ -148,7 +148,7 @@ describe('SqlitePermissionsBoot', () => {
       const deleteBoot = new SqlitePermissionsBoot(
         configReturning({ 'database.journalMode': 'DELETE' }),
         fakeDataSource({ type: 'better-sqlite3', database: join(dir, 'main.sqlite'), query: mainQuery }) as never,
-        fakeDataSource({ type: 'better-sqlite3', database: join(dir, 'openwa.sqlite'), query: dataQuery }) as never,
+        fakeDataSource({ type: 'better-sqlite3', database: join(dir, 'ubsblast.sqlite'), query: dataQuery }) as never,
       );
       await (deleteBoot as unknown as { beforeApplicationShutdown: () => Promise<void> }).beforeApplicationShutdown();
       expect(mainQuery).not.toHaveBeenCalled();
@@ -157,7 +157,7 @@ describe('SqlitePermissionsBoot', () => {
       const pgAndMemBoot = new SqlitePermissionsBoot(
         configReturning({ 'database.journalMode': 'WAL' }),
         fakeDataSource({ type: 'better-sqlite3', database: ':memory:', query: mainQuery }) as never,
-        fakeDataSource({ type: 'postgres', database: 'openwa', query: dataQuery }) as never,
+        fakeDataSource({ type: 'postgres', database: 'ubsblast', query: dataQuery }) as never,
       );
       await (pgAndMemBoot as unknown as { beforeApplicationShutdown: () => Promise<void> }).beforeApplicationShutdown();
       expect(mainQuery).not.toHaveBeenCalled();
@@ -182,7 +182,7 @@ describe('SqlitePermissionsBoot', () => {
       const boot = new SqlitePermissionsBoot(
         configReturning({ 'database.journalMode': 'WAL' }),
         fakeDataSource({ type: 'better-sqlite3', database: join(dir, 'main.sqlite'), query: mainQuery }) as never,
-        fakeDataSource({ type: 'better-sqlite3', database: join(dir, 'openwa.sqlite'), query: dataQuery }) as never,
+        fakeDataSource({ type: 'better-sqlite3', database: join(dir, 'ubsblast.sqlite'), query: dataQuery }) as never,
       );
 
       await expect(
@@ -197,7 +197,7 @@ describe('SqlitePermissionsBoot', () => {
       const bootIncomplete = new SqlitePermissionsBoot(
         configReturning({ 'database.journalMode': 'WAL' }),
         fakeDataSource({ type: 'better-sqlite3', database: join(dir, 'main.sqlite'), query: busyQuery }) as never,
-        fakeDataSource({ type: 'better-sqlite3', database: join(dir, 'openwa.sqlite'), query: partialQuery }) as never,
+        fakeDataSource({ type: 'better-sqlite3', database: join(dir, 'ubsblast.sqlite'), query: partialQuery }) as never,
       );
       const warnSpy = jest
         .spyOn((bootIncomplete as unknown as { logger: { warn: (msg: string) => void } }).logger, 'warn')

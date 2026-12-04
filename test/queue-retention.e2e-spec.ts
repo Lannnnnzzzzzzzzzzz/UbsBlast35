@@ -35,7 +35,7 @@ const describeRedis = REDIS_AVAILABLE ? describe : describe.skip;
  */
 describeRedis('Finished queue jobs past their declared age (e2e, real Redis)', () => {
   const connection = { host: REDIS_HOST, port: REDIS_PORT, maxRetriesPerRequest: null };
-  const prefix = `openwa-e2e-retention-${randomUUID()}`;
+  const prefix = `ubsblast-e2e-retention-${randomUUID()}`;
   let webhook: Queue;
   let ingress: Queue;
   let service: QueueRetentionService;

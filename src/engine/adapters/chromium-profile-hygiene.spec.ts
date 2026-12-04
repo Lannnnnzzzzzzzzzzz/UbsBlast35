@@ -108,7 +108,7 @@ describe('killOrphanedChromiumProcesses: a ps that does not answer', () => {
   // The deadline is armed before the spawn: armed after it, an answer that comes before execFile has returned ran its
   // callback against a timer that did not exist yet, and the sweep killed nothing.
   it('kills the orphan when ps answers before execFile has returned', async () => {
-    answerAtOnce = '  1501 /opt/chrome/chrome --headless --openwa-session=s1\n   77 /bin/sh -c sleep 1\n';
+    answerAtOnce = '  1501 /opt/chrome/chrome --headless --ubsblast-session=s1\n   77 /bin/sh -c sleep 1\n';
     const kill = jest.spyOn(process, 'kill').mockImplementation(() => true);
     const logger = { debug: jest.fn(), log: jest.fn() };
     try {

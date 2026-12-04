@@ -1,4 +1,4 @@
-// API Service Layer for OpenWA Dashboard
+// API Service Layer for UbsBlast Dashboard
 // Centralized API client with TypeScript types
 
 import { warnIfInsecureHttpUrl } from '../utils/urlSecurity';
@@ -703,9 +703,9 @@ export interface UpdateCheck {
 }
 
 export interface InfraStatus {
-  // `builtIn` = OpenWA's own bundled container is actually running and backing this service (live),
+  // `builtIn` = UbsBlast's own bundled container is actually running and backing this service (live),
   // not just the saved intent; falls back to the saved flag (the environment's first) beside a host that reaches the
-  // bundled container when Docker is unavailable. (#488) `running` = a bundled container OpenWA created is up,
+  // bundled container when Docker is unavailable. (#488) `running` = a bundled container UbsBlast created is up,
   // whether or not the service uses it, beside this instance's own built-in flag (the environment's first, else the
   // saved one); false for one Docker Compose created and with that flag not true, absent while Docker is unreachable,
   // and from an older gateway.
@@ -1659,8 +1659,8 @@ export interface CatalogPlugin {
   author?: string;
   license?: string;
   keywords?: string[];
-  minOpenWAVersion?: string;
-  testedOpenWAVersion?: string;
+  minUbsBlastVersion?: string;
+  testedUbsBlastVersion?: string;
   homepage?: string;
   download?: string;
   installed: boolean;

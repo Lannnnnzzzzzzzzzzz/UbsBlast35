@@ -404,7 +404,7 @@
     "sessionNotKept": "המפתח התקבל, אבל הדפדפן הזה לא שמר את ה-Cookie של ה-Session. הדאשבורד וה-API צריכים להיות באותו אתר, או להיות מוגשים מאותו Origin.",
     "help": "צריך עזרה?",
     "viewDocs": "לצפייה בתיעוד",
-    "footer": "נבנה באהבה על ידי Yudhi Armyndharis וקהילת UbsBlast",
+    "footer": "UbsBlast — WhatsApp API Gateway",
     "version": "v{{version}} · {{date}}"
   },
   "dashboard": {
@@ -743,7 +743,7 @@
       "hint": "אופציונלי. ערכים שמורים לא מוצגים שוב לאחר השמירה.",
       "editHint": "הסוד והכותרות השמורים לעולם אינם מוצגים. השאירו את החלק הזה ללא שינוי כדי לשמור אותם.",
       "secret": "סוד חתימה",
-      "secretHint": "16 עד 255 תווים. כל משלוח נושא חתימת HMAC-SHA256 בכותרת X-OpenWA-Signature.",
+      "secretHint": "16 עד 255 תווים. כל משלוח נושא חתימת HMAC-SHA256 בכותרת X-UbsBlast-Signature.",
       "secretKeepPlaceholder": "השאירו ריק כדי לשמור את הסוד הנוכחי",
       "generateSecret": "יצירה",
       "copySecret": "העתקה",
@@ -759,7 +759,7 @@
       "errors": {
         "headerName": "שמות כותרות יכולים להכיל רק אותיות, ספרות ומקפים.",
         "headerValue": "ערכי כותרות מוגבלים ל-1024 תווים, ללא תווי בקרה או תווים מחוץ ל-Latin-1.",
-        "headerReserved": "Content-Type, User-Agent, X-OpenWA-* וכותרות חיבור נקבעות על ידי השער ואי אפשר להשתמש בהן.",
+        "headerReserved": "Content-Type, User-Agent, X-UbsBlast-* וכותרות חיבור נקבעות על ידי השער ואי אפשר להשתמש בהן.",
         "headerDuplicate": "ניתן להשתמש בכל שם כותרת פעם אחת בלבד.",
         "tooMany": "מותרות לכל היותר 50 כותרות מותאמות.",
         "secretLength": "אורך סוד החתימה חייב להיות בין 16 ל-255 תווים."

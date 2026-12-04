@@ -31,7 +31,7 @@ function patchedClient() {
 }
 
 function makeDependency(source) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'openwa-login-route-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ubsblast-login-route-'));
   const client = path.join(root, 'src', 'Client.js');
   fs.mkdirSync(path.dirname(client), { recursive: true });
   fs.writeFileSync(client, source);
@@ -81,12 +81,12 @@ test('is idempotent, and reports itself applied only once it has run', () => {
 });
 
 test('fails when the installed Client.js is missing', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'openwa-login-route-missing-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ubsblast-login-route-missing-'));
   assert.throws(() => applyPatch(root), /Client\.js not found/);
 });
 
 test('reads an unreadable tree as applied rather than raising a false alarm', () => {
-  assert.equal(isApplied(path.join(os.tmpdir(), 'openwa-login-route-absent')), true);
+  assert.equal(isApplied(path.join(os.tmpdir(), 'ubsblast-login-route-absent')), true);
 });
 
 test('rejects an unknown or a half-patched shape without changing it', () => {
@@ -100,7 +100,7 @@ test('rejects an unknown or a half-patched shape without changing it', () => {
 
 test('fails the CLI on an unknown shape without --best-effort, and only warns with it', () => {
   // The CLI patches the tree beside the script, so run a copy from a scripts/ dir in a scratch root.
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'openwa-login-route-cli-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ubsblast-login-route-cli-'));
   const script = path.join(root, 'scripts', 'patch-wwebjs-login-route.js');
   fs.mkdirSync(path.dirname(script));
   fs.copyFileSync(path.join(__dirname, 'patch-wwebjs-login-route.js'), script);

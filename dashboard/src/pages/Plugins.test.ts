@@ -146,7 +146,7 @@ afterEach(() => {
   deleteReply = { success: true, message: UNINSTALLED };
   configUiHtml = null;
   requested.length = 0;
-  document.head.querySelectorAll('meta[name="openwa-csp-nonce"]').forEach(el => el.remove());
+  document.head.querySelectorAll('meta[name="ubsblast-csp-nonce"]').forEach(el => el.remove());
   rtl.cleanup();
   queryClient?.clear();
   queryClient = undefined;
@@ -260,7 +260,7 @@ test('a catalog prefetch that fails after the Catalog tab opened shows the error
   await screen.findByTitle('Configure');
   fireEvent.click(screen.getByRole('button', { name: 'Install plugin' }));
   fireEvent.click(document.querySelectorAll<HTMLButtonElement>('.install-tab')[1]);
-  await screen.findByText(/Install directly from the OpenWA plugin catalog/);
+  await screen.findByText(/Install directly from the UbsBlast plugin catalog/);
 
   failCatalog();
   const message = await screen.findByText(/catalog unreachable/);
@@ -528,7 +528,7 @@ test("another plugin's action settling first keeps a pending plugin's buttons di
 test('config-UI iframe stamps the CSP nonce only on inline scripts and skips SVG href and xlink:href scripts', async () => {
   const { screen, fireEvent, waitFor } = rtl;
   const meta = document.createElement('meta');
-  meta.name = 'openwa-csp-nonce';
+  meta.name = 'ubsblast-csp-nonce';
   meta.content = 'nonce-test-123';
   document.head.appendChild(meta);
   pluginOverride = { configUi: { entry: 'config/index.html', height: 420 } };

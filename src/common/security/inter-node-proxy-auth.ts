@@ -1,11 +1,11 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 /** Identifies the peer node that forwarded an inter-node request. */
-export const FORWARDED_HOP_HEADER = 'x-openwa-forwarded';
+export const FORWARDED_HOP_HEADER = 'x-ubsblast-forwarded';
 /** Millisecond epoch timestamp at which the forwarding node signed the hop. */
-export const FORWARDED_HOP_TS_HEADER = 'x-openwa-forwarded-ts';
+export const FORWARDED_HOP_TS_HEADER = 'x-ubsblast-forwarded-ts';
 /** Hex-encoded HMAC-SHA256 signature over length-prefixed `(ts, nodeId, METHOD, path)`. */
-export const FORWARDED_HOP_SIG_HEADER = 'x-openwa-forwarded-sig';
+export const FORWARDED_HOP_SIG_HEADER = 'x-ubsblast-forwarded-sig';
 /** Default maximum clock skew accepted when verifying a forwarded hop timestamp. */
 export const DEFAULT_FORWARDED_HOP_MAX_SKEW_MS = 30_000;
 

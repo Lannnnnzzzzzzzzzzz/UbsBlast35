@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 // those of the other queue suites sharing one Redis.
 process.env.QUEUE_ENABLED = 'true';
 process.env.REDIS_ENABLED = 'true';
-process.env.QUEUE_PREFIX = 'openwa-e2e-noid';
+process.env.QUEUE_PREFIX = 'ubsblast-e2e-noid';
 const REDIS_HOST = process.env.QUEUE_TEST_REDIS_HOST || process.env.REDIS_HOST || 'localhost';
 const REDIS_PORT = parseInt(process.env.QUEUE_TEST_REDIS_PORT || process.env.REDIS_PORT || '6379', 10);
 process.env.REDIS_HOST = REDIS_HOST;
@@ -103,7 +103,7 @@ describeQueueOn('Webhook delivery of messages whose id could not be read, throug
       req.on('end', () => {
         const body = JSON.parse(raw || '{}') as { data?: { body?: string } };
         received.push({
-          key: req.headers['x-openwa-idempotency-key'] as string | undefined,
+          key: req.headers['x-ubsblast-idempotency-key'] as string | undefined,
           text: body.data?.body ?? '',
         });
         res.writeHead(receiverStatus).end();

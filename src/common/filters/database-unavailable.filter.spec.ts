@@ -72,7 +72,7 @@ describe('DatabaseUnavailableFilter', () => {
   it.each<[string, Error]>([
     [
       'PostgreSQL refusing connections to the database',
-      pgError('database "openwa" is not currently accepting connections', '55000'),
+      pgError('database "ubsblast" is not currently accepting connections', '55000'),
     ],
     ['PostgreSQL out of connections', pgError('sorry, too many clients already', '53300')],
     ['PostgreSQL starting up', pgError('the database system is starting up', '57P03')],
@@ -132,7 +132,7 @@ describe('DatabaseUnavailableFilter', () => {
       'a table named after a connection that does not exist',
       failedStatement(pgError('relation "connection_log" does not exist', '42P01')),
     ],
-    ['a refused login', pgError('password authentication failed for user "openwa"', '28P01')],
+    ['a refused login', pgError('password authentication failed for user "ubsblast"', '28P01')],
     ['a PostgreSQL protocol violation', failedStatement(pgError('invalid frontend message type 0', '08P01'))],
     [
       "a value the database refused, quoting the caller's text",
@@ -145,11 +145,11 @@ describe('DatabaseUnavailableFilter', () => {
     ['a refusal whose text quotes a connection', new NotFoundException('Connection abc not found')],
     [
       'a failure raised once the request had acted',
-      markAfterEffect(pgError('database "openwa" is not currently accepting connections', '55000')),
+      markAfterEffect(pgError('database "ubsblast" is not currently accepting connections', '55000')),
     ],
     [
       'a send whose engine call failed before the database did',
-      markEngineSendFailure(pgError('database "openwa" is not currently accepting connections', '55000')),
+      markEngineSendFailure(pgError('database "ubsblast" is not currently accepting connections', '55000')),
     ],
   ])('answers %s exactly as Nest does without it', async (_label, error) => {
     const expected = await answer(withoutFilter, error);
@@ -161,7 +161,7 @@ describe('DatabaseUnavailableFilter', () => {
   // Retry-After would invite a client to replay a write without a key, which may already have taken effect.
   it('sends its 503 without a Retry-After', async () => {
     jest.spyOn(LoggerService.prototype, 'warn').mockImplementation(() => undefined);
-    thrown = pgError('database "openwa" is not currently accepting connections', '55000');
+    thrown = pgError('database "ubsblast" is not currently accepting connections', '55000');
 
     const res = await request(withFilter.getHttpServer()).get('/probe');
 
@@ -183,7 +183,7 @@ describe('DatabaseUnavailableFilter', () => {
     'answers 503 to a database host the data connection could not reach (%s), and 500 to it from elsewhere',
     async code => {
       const unreachable = (): Error =>
-        Object.assign(new Error(`getaddrinfo ${code} openwa-db`), { code, syscall: 'getaddrinfo' });
+        Object.assign(new Error(`getaddrinfo ${code} ubsblast-db`), { code, syscall: 'getaddrinfo' });
       const driver = { obtainMasterConnection: () => Promise.reject(unreachable()) };
       markConnectFailures({ driver } as unknown as DataSource);
       const marked = await driver.obtainMasterConnection().catch((error: Error) => error);

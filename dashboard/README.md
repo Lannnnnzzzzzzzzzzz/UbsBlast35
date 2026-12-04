@@ -1,10 +1,10 @@
-# OpenWA Dashboard
+# UbsBlast Dashboard
 
 <p align="center">
-  <img src="../docs/logo/openwa_logo.webp" alt="OpenWA Logo" width="120"/>
+  <img src="../docs/logo/ubsblast_logo.webp" alt="UbsBlast Logo" width="120"/>
 </p>
 
-Modern web dashboard for managing OpenWA WhatsApp API Gateway sessions, webhooks, and infrastructure.
+Modern web dashboard for managing UbsBlast WhatsApp API Gateway sessions, webhooks, and infrastructure.
 
 ## ✨ Features
 
@@ -103,4 +103,4 @@ does not keep that cookie across sites, and list its origin explicitly in the AP
 
 ## 📄 License
 
-MIT License - Part of the [OpenWA](https://github.com/rmyndharis/OpenWA) project.
+MIT License - Part of the [UbsBlast](https://github.com/Lannnnnzzzzzzzzzzz/UbsBlast35) project.

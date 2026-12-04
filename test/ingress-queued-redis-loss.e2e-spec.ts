@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 // prefix keeps this suite's jobs apart from the other queue suites sharing one Redis.
 process.env.QUEUE_ENABLED = 'true';
 process.env.REDIS_ENABLED = 'true';
-process.env.QUEUE_PREFIX = 'openwa-e2e-loss';
+process.env.QUEUE_PREFIX = 'ubsblast-e2e-loss';
 const REDIS_HOST = process.env.QUEUE_TEST_REDIS_HOST || process.env.REDIS_HOST || 'localhost';
 const REDIS_PORT = parseInt(process.env.QUEUE_TEST_REDIS_PORT || process.env.REDIS_PORT || '6379', 10);
 process.env.REDIS_HOST = REDIS_HOST;
@@ -332,7 +332,7 @@ describeQueueOn('An acknowledged ingress delivery whose job Redis loses (e2e, QU
       let body = '';
       req.on('data', chunk => (body += chunk));
       req.on('end', () => {
-        received.push(String(req.headers['x-openwa-idempotency-key']));
+        received.push(String(req.headers['x-ubsblast-idempotency-key']));
         res.writeHead(200).end();
       });
     });

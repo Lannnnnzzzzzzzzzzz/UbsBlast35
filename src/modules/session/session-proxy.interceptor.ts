@@ -479,7 +479,7 @@ export class SessionProxyInterceptor implements NestInterceptor {
         const value = upstream.headers.get(name);
         if (value) response.setHeader(name, value);
       }
-      response.setHeader('x-openwa-served-by', ownerNodeId);
+      response.setHeader('x-ubsblast-served-by', ownerNodeId);
       if (ended || !reader) {
         const body = Buffer.concat(held);
         if (body.length > 0) response.send(body);

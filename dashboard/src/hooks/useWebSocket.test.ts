@@ -16,7 +16,7 @@ before(async () => {
   const { installJsdomGlobals } = await import('../test-helpers/jsdom.ts');
   await installJsdomGlobals();
   // The hook opens no socket without an active session actor id.
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-ws-1');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-ws-1');
   rtl = await import('@testing-library/react');
   ({ useWebSocket } = await import('./useWebSocket.ts'));
 });
@@ -38,7 +38,7 @@ const subscribeFrames = (socket: NonNullable<ReturnType<typeof lastSocket>>): Fr
   socket.emitted.map(frame => frame.args[0] as Frame).filter(frame => frame.type === 'subscribe');
 
 test('the handshake uses cookie credentials (withCredentials) and never sends an API key in auth, headers, or URL', () => {
-  window.sessionStorage.setItem('openwa_api_key', 'legacy-secret');
+  window.sessionStorage.setItem('ubsblast_api_key', 'legacy-secret');
   try {
     rtl.renderHook(() => useWebSocket());
 
@@ -51,17 +51,17 @@ test('the handshake uses cookie credentials (withCredentials) and never sends an
     assert.equal(call.options.auth, undefined, 'cookie-authenticated WS must not pass raw API key in auth');
     assert.equal(call.options.extraHeaders, undefined, 'cookie-authenticated WS must not pass X-API-Key extraHeaders');
   } finally {
-    window.sessionStorage.removeItem('openwa_api_key');
+    window.sessionStorage.removeItem('ubsblast_api_key');
   }
 });
 
 test('no socket is opened without an active session actor id', () => {
-  window.sessionStorage.removeItem('openwa_api_key_id');
+  window.sessionStorage.removeItem('ubsblast_api_key_id');
   try {
     rtl.renderHook(() => useWebSocket());
     assert.equal(lastIoCall(), null);
   } finally {
-    window.sessionStorage.setItem('openwa_api_key_id', 'key-ws-1');
+    window.sessionStorage.setItem('ubsblast_api_key_id', 'key-ws-1');
   }
 });
 

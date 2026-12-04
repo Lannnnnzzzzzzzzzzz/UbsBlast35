@@ -38,7 +38,7 @@ export const DEFAULT_DATA_DIR = './data';
 export const DEFAULT_PLUGINS_DIR = path.join(DEFAULT_DATA_DIR, 'plugins');
 
 /**
- * The plugin package dir OpenWA ≤ 0.12.1 defaulted to. A host that ran on that default has working
+ * The plugin package dir UbsBlast ≤ 0.12.1 defaulted to. A host that ran on that default has working
  * plugin code sitting here, so the loader still scans it (and says so, loudly) when PLUGINS_DIR is
  * unset — see PluginLoaderService.onModuleInit.
  */
@@ -195,16 +195,16 @@ export default () => ({
   dataDatabase: {
     type: process.env.DATABASE_TYPE || 'sqlite',
     // SQLite path (used when type is sqlite)
-    database: process.env.DATABASE_NAME || './data/openwa.sqlite',
+    database: process.env.DATABASE_NAME || './data/ubsblast.sqlite',
     // SQLite journal mode (used when type is sqlite): WAL (default) or DELETE (NFS/SMB opt-out)
     journalMode: resolveSqliteJournalMode(process.env.SQLITE_JOURNAL_MODE),
     // Postgres database NAME (used when type is postgres). Resolved from the same
     // DATABASE_NAME env as the migration CLI (data-source.ts) so the runtime factory and
     // migrations never target different databases. Distinct sqlite-vs-pg defaults.
-    name: process.env.DATABASE_NAME || 'openwa',
+    name: process.env.DATABASE_NAME || 'ubsblast',
     // PostgreSQL schema (used when type is postgres). Default 'public' preserves the historical
-    // behavior; set POSTGRES_SCHEMA to place OpenWA's tables + the TypeORM migration ledger in a
-    // dedicated schema (e.g. a managed-Postgres project schema, or to isolate OpenWA from other
+    // behavior; set POSTGRES_SCHEMA to place UbsBlast's tables + the TypeORM migration ledger in a
+    // dedicated schema (e.g. a managed-Postgres project schema, or to isolate UbsBlast from other
     // apps sharing the database). The schema must already exist — a missing one fails fast at
     // migration time rather than silently falling back to public. SQLite ignores this.
     schema: process.env.POSTGRES_SCHEMA || 'public',
@@ -350,10 +350,10 @@ export default () => ({
 
   // Browser session authentication for the bundled dashboard
   auth: {
-    // Lifetime of an HttpOnly openwa_session browser cookie (default 12 hours, clamped between
+    // Lifetime of an HttpOnly ubsblast_session browser cookie (default 12 hours, clamped between
     // 5 minutes and 30 days by resolveBrowserSessionTtlMs).
     dashboardSessionTtlMs: resolveBrowserSessionTtlMs(process.env.DASHBOARD_SESSION_TTL_MS),
-    // Optional override for the Secure attribute on openwa_session ('true' or 'false').
+    // Optional override for the Secure attribute on ubsblast_session ('true' or 'false').
     // Unset follows direct TLS or trusted-proxy X-Forwarded-Proto=https detection.
     dashboardSessionCookieSecure: (() => {
       const raw = process.env.DASHBOARD_SESSION_COOKIE_SECURE?.trim();
@@ -386,10 +386,10 @@ export default () => ({
     // there keeps loading them. Null once PLUGINS_DIR is set — an operator who named the directory
     // has said where plugins live, and nothing may second-guess that.
     legacyDir: process.env.PLUGINS_DIR ? null : LEGACY_PLUGINS_DIR,
-    // Remote catalog of installable plugins (JSON array; the OpenWA-plugins repo's plugins.json).
+    // Remote catalog of installable plugins (JSON array; the UbsBlast-plugins repo's plugins.json).
     // Fetched through the SSRF guard — add its host to SSRF_ALLOWED_HOSTS if it is not publicly resolvable.
     catalogUrl:
-      process.env.PLUGIN_CATALOG_URL || 'https://raw.githubusercontent.com/rmyndharis/OpenWA-plugins/main/plugins.json',
+      process.env.PLUGIN_CATALOG_URL || 'https://raw.githubusercontent.com/Lannnnnzzzzzzzzzzz/UbsBlast35-plugins/main/plugins.json',
     // Cap on a plugin .zip downloaded by install-from-URL (matches the 5 MB upload limit). Fail-safe:
     // a non-numeric or non-positive value (parseInt → NaN/0/-n) falls back to the default rather than
     // silently disabling the cap (a downstream `??` would not catch NaN).

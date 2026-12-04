@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace OpenWA\Tests;
+namespace UbsBlast\Tests;
 
-use OpenWA\Exceptions\OpenWAException;
+use UbsBlast\Exceptions\UbsBlastException;
 use PHPUnit\Framework\TestCase;
 
 class HttpExecutorTest extends TestCase
@@ -83,7 +83,7 @@ class HttpExecutorTest extends TestCase
     {
         $secret = 'PROXYSECRET';
         $backend = (new MockBackend())->on(200, []);
-        $client = new \OpenWA\Client([
+        $client = new \UbsBlast\Client([
             'baseUrl' => 'http://localhost:2785',
             'apiKey' => 'owa_k1_test',
             'httpClient' => $backend->httpClient(),
@@ -133,7 +133,7 @@ class HttpExecutorTest extends TestCase
         string $expectedFragment
     ): void {
         $mock = new \GuzzleHttp\Handler\MockHandler([new \GuzzleHttp\Psr7\Response(200, [], '[]')]);
-        $client = new \OpenWA\Client([
+        $client = new \UbsBlast\Client([
             'baseUrl' => 'https://fixture.invalid/gateway',
             'apiKey' => 'fixture-key',
             'httpClient' => new \GuzzleHttp\Client(['handler' => \GuzzleHttp\HandlerStack::create($mock)]),
@@ -187,7 +187,7 @@ class HttpExecutorTest extends TestCase
     public function testEncodedIdentityHashesStayInThePath(): void
     {
         $mock = new \GuzzleHttp\Handler\MockHandler([new \GuzzleHttp\Psr7\Response(200, [], '{}')]);
-        $client = new \OpenWA\Client([
+        $client = new \UbsBlast\Client([
             'baseUrl' => 'https://fixture.invalid/gateway',
             'apiKey' => 'fixture-key',
             'httpClient' => new \GuzzleHttp\Client(['handler' => \GuzzleHttp\HandlerStack::create($mock)]),
@@ -213,15 +213,15 @@ class HttpExecutorTest extends TestCase
         ];
         foreach ($responses as $response) {
             $mock = new \GuzzleHttp\Handler\MockHandler([$response]);
-            $client = new \OpenWA\Client([
+            $client = new \UbsBlast\Client([
                 'baseUrl' => 'http://localhost',
                 'apiKey' => 'fixture-key',
                 'httpClient' => new \GuzzleHttp\Client(['handler' => \GuzzleHttp\HandlerStack::create($mock)]),
             ]);
             try {
                 $client->sessions->get('sess-1');
-                $this->fail('Expected OpenWAException for non-object 2xx payload');
-            } catch (OpenWAException $e) {
+                $this->fail('Expected UbsBlastException for non-object 2xx payload');
+            } catch (UbsBlastException $e) {
                 $this->assertStringContainsString('expected JSON object/array response', $e->getMessage());
             }
         }
@@ -234,7 +234,7 @@ class HttpExecutorTest extends TestCase
             new \GuzzleHttp\Psr7\Response(200, [], '"raw"'),
             new \GuzzleHttp\Psr7\Response(204),
         ]);
-        $client = new \OpenWA\Client([
+        $client = new \UbsBlast\Client([
             'baseUrl' => 'http://localhost',
             'apiKey' => 'fixture-key',
             'httpClient' => new \GuzzleHttp\Client(['handler' => \GuzzleHttp\HandlerStack::create($mock)]),
@@ -242,8 +242,8 @@ class HttpExecutorTest extends TestCase
 
         try {
             $client->webhooks->deliveryFailures();
-            $this->fail('Expected OpenWAException for scalar JSON');
-        } catch (OpenWAException $e) {
+            $this->fail('Expected UbsBlastException for scalar JSON');
+        } catch (UbsBlastException $e) {
             $this->assertStringContainsString('expected JSON object/array response', $e->getMessage());
         }
 
@@ -258,7 +258,7 @@ class HttpExecutorTest extends TestCase
             new \GuzzleHttp\Psr7\Response(204),
             new \GuzzleHttp\Psr7\Response(200, [], '{"valid":true,"role":"admin"}'),
         ]);
-        $client = new \OpenWA\Client([
+        $client = new \UbsBlast\Client([
             'baseUrl' => 'http://localhost',
             'apiKey' => 'fixture-key',
             'httpClient' => new \GuzzleHttp\Client(['handler' => \GuzzleHttp\HandlerStack::create($mock)]),
@@ -266,8 +266,8 @@ class HttpExecutorTest extends TestCase
 
         try {
             $client->auth();
-            $this->fail('Expected OpenWAException for scalar auth payload');
-        } catch (OpenWAException $e) {
+            $this->fail('Expected UbsBlastException for scalar auth payload');
+        } catch (UbsBlastException $e) {
             $this->assertStringContainsString('expected JSON object/array response', $e->getMessage());
         }
 

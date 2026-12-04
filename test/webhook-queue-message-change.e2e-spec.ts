@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 // job waiting long enough for a change to reach the message between its attempts.
 process.env.QUEUE_ENABLED = 'true';
 process.env.REDIS_ENABLED = 'true';
-process.env.QUEUE_PREFIX = 'openwa-e2e-change';
+process.env.QUEUE_PREFIX = 'ubsblast-e2e-change';
 process.env.WEBHOOK_RETRY_DELAY = '1500';
 const REDIS_HOST = process.env.QUEUE_TEST_REDIS_HOST || process.env.REDIS_HOST || 'localhost';
 const REDIS_PORT = parseInt(process.env.QUEUE_TEST_REDIS_PORT || process.env.REDIS_PORT || '6379', 10);

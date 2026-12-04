@@ -59,7 +59,7 @@ afterEach(() => {
 });
 
 async function openPairingDialog() {
-  window.sessionStorage.setItem('openwa_user_role', 'admin');
+  window.sessionStorage.setItem('ubsblast_user_role', 'admin');
   queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 1_000 } } });
   rtl.render(
     createElement(

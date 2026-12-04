@@ -132,8 +132,8 @@ before(async () => {
     if (path.endsWith('/chats/read')) return Promise.resolve(json({ success: true }));
     return Promise.resolve(json({ message: `unstubbed ${path}` }, 404));
   }) as typeof fetch;
-  window.sessionStorage.setItem('openwa_engine_type', 'whatsapp-web.js');
-  window.sessionStorage.setItem('openwa_api_key_id', 'test-key');
+  window.sessionStorage.setItem('ubsblast_engine_type', 'whatsapp-web.js');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'test-key');
   const { i18nReady } = await import('../i18n/index.ts');
   await i18nReady;
   rtl = await import('@testing-library/react');
@@ -163,7 +163,7 @@ after(() => {
 
 async function openAlice(role: 'admin' | 'viewer' = 'admin'): Promise<HTMLElement> {
   const { screen, fireEvent } = rtl;
-  window.sessionStorage.setItem('openwa_user_role', role);
+  window.sessionStorage.setItem('ubsblast_user_role', role);
   client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 1_000 } } });
   client.getQueryCache().subscribe(event => {
     if (event.type === 'added') queries.add(event.query);

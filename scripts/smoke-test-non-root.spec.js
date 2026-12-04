@@ -1,7 +1,7 @@
 /**
  * Unit tests for scripts/smoke-test-non-root.sh (node:test). Run: `npm run test:scripts`.
  *
- * The script boots the gateway with the hardening docker-compose.yml gives the openwa-api service. The
+ * The script boots the gateway with the hardening docker-compose.yml gives the ubsblast-api service. The
  * flags are written out in the script, so a capability added to or dropped from compose (or a changed
  * read-only root, tmpfs, security option or limit) has to reach the script as well, or the smoke test
  * passes an image that fails on an operator's `docker compose up`.
@@ -16,7 +16,7 @@ const yaml = require('js-yaml');
 
 const ROOT = path.join(__dirname, '..');
 const SCRIPT = fs.readFileSync(path.join(__dirname, 'smoke-test-non-root.sh'), 'utf8');
-const API = yaml.load(fs.readFileSync(path.join(ROOT, 'docker-compose.yml'), 'utf8')).services['openwa-api'];
+const API = yaml.load(fs.readFileSync(path.join(ROOT, 'docker-compose.yml'), 'utf8')).services['ubsblast-api'];
 
 const VALUE_FLAGS = new Set(['--tmpfs', '--cap-drop', '--cap-add', '--security-opt', '--pids-limit', '--memory']);
 
@@ -29,10 +29,10 @@ function pairs(words) {
   return out.sort();
 }
 
-/** The value compose runs with when the variable is unset: `${OPENWA_PIDS_LIMIT:-2048}` gives 2048. */
+/** The value compose runs with when the variable is unset: `${UBSBLAST_PIDS_LIMIT:-2048}` gives 2048. */
 const composeDefault = value => String(value).replace(/^\$\{[A-Z0-9_]+:-([^}]*)\}$/, '$1');
 
-test('the boot flags match the hardening of the openwa-api compose service', () => {
+test('the boot flags match the hardening of the ubsblast-api compose service', () => {
   const listed = /^API_HARDENING="([^"]*)"$/m.exec(SCRIPT);
   assert.ok(listed, 'smoke-test-non-root.sh no longer defines API_HARDENING');
   const expected = [

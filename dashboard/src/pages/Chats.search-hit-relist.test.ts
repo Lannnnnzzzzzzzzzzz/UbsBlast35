@@ -114,9 +114,9 @@ beforeEach(() => {
   finishFirstList = undefined;
   mode = '';
   hits = [hit(SECOND, 1), hit(FOURTH, 2)];
-  window.sessionStorage.setItem('openwa_user_role', 'admin');
-  window.sessionStorage.setItem('openwa_engine_type', 'whatsapp-web.js');
-  window.sessionStorage.setItem('openwa_api_key_id', 'test-key');
+  window.sessionStorage.setItem('ubsblast_user_role', 'admin');
+  window.sessionStorage.setItem('ubsblast_engine_type', 'whatsapp-web.js');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'test-key');
 });
 
 afterEach(async () => {

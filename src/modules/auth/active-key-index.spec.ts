@@ -268,27 +268,27 @@ describe('ActiveKeyIndex', () => {
     const index = new IndexCtor(keyRepo, sessionRepo);
     await index.onApplicationBootstrap();
     try {
-      expect(index.recognise({ cookie: `openwa_session=${sessionToken}` }, '10.0.0.1', '/api/infra/import-data')).toBe(
+      expect(index.recognise({ cookie: `ubsblast_session=${sessionToken}` }, '10.0.0.1', '/api/infra/import-data')).toBe(
         sha('k1'),
       );
       expect(
-        index.recognise({ cookie: `openwa_session=${sessionToken}` }, '10.0.0.99', '/api/infra/import-data'),
+        index.recognise({ cookie: `ubsblast_session=${sessionToken}` }, '10.0.0.99', '/api/infra/import-data'),
       ).toBeUndefined();
-      expect(index.recognise({ cookie: `openwa_session=${sessionToken}` }, '10.0.0.1', '/mcp')).toBeUndefined();
-      expect(index.recognise({ cookie: `openwa_session=${sessionToken}` }, '10.0.0.1', '/api/metrics')).toBeUndefined();
+      expect(index.recognise({ cookie: `ubsblast_session=${sessionToken}` }, '10.0.0.1', '/mcp')).toBeUndefined();
+      expect(index.recognise({ cookie: `ubsblast_session=${sessionToken}` }, '10.0.0.1', '/api/metrics')).toBeUndefined();
       expect(
-        index.recognise({ cookie: `openwa_session=${sessionToken}` }, '10.0.0.1', '/api/admin/queues'),
+        index.recognise({ cookie: `ubsblast_session=${sessionToken}` }, '10.0.0.1', '/api/admin/queues'),
       ).toBeUndefined();
       // Header precedence: invalid or whitespace-only X-API-Key does not fall back to a valid cookie.
       expect(
         index.recognise(
-          { 'x-api-key': 'wrong', cookie: `openwa_session=${sessionToken}` },
+          { 'x-api-key': 'wrong', cookie: `ubsblast_session=${sessionToken}` },
           '10.0.0.1',
           '/api/sessions',
         ),
       ).toBeUndefined();
       expect(
-        index.recognise({ 'x-api-key': '   ', cookie: `openwa_session=${sessionToken}` }, '10.0.0.1', '/api/sessions'),
+        index.recognise({ 'x-api-key': '   ', cookie: `ubsblast_session=${sessionToken}` }, '10.0.0.1', '/api/sessions'),
       ).toBeUndefined();
       // ActiveKeyIndex.load() filters out expired rows at query time (expiresAt > now).
       const findCalls = sessionRepo.find.mock.calls as Array<Array<{ where?: { expiresAt?: unknown } }>>;

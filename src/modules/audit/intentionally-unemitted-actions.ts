@@ -23,7 +23,7 @@ export const INTENTIONALLY_UNEMITTED_ACTIONS: Partial<Record<AuditAction, string
   [AuditAction.MESSAGE_FAILED]:
     'Not emitted: per failed send, redundant with the outcome persisted on the messages table.',
   [AuditAction.WEBHOOK_TRIGGERED]:
-    'Not emitted: per delivery attempt, redundant with the webhook_delivery_failures dead-letter table and the openwa_webhook_delivery_failures_total counter.',
+    'Not emitted: per delivery attempt, redundant with the webhook_delivery_failures dead-letter table and the ubsblast_webhook_delivery_failures_total counter.',
   [AuditAction.WEBHOOK_FAILED]:
-    'Not emitted: per failed delivery, redundant with the webhook_delivery_failures dead-letter table and the openwa_webhook_delivery_failures_total counter.',
+    'Not emitted: per failed delivery, redundant with the webhook_delivery_failures dead-letter table and the ubsblast_webhook_delivery_failures_total counter.',
 };

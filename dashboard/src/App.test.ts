@@ -79,8 +79,8 @@ function renderAt(path: string, as: string): void {
   role = as;
   requested.length = 0;
   window.history.replaceState(null, '', path);
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-test-1');
-  window.sessionStorage.setItem('openwa_user_role', as);
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-test-1');
+  window.sessionStorage.setItem('ubsblast_user_role', as);
   rtl.render(createElement(App));
 }
 
@@ -123,7 +123,7 @@ for (const [page, capability] of [
 ] as const) {
   test(`blocking ${capability} hides /${page} and rejects its direct route`, async () => {
     deniedPermissions = [capability];
-    window.sessionStorage.setItem('openwa_denied_permissions', JSON.stringify(deniedPermissions));
+    window.sessionStorage.setItem('ubsblast_denied_permissions', JSON.stringify(deniedPermissions));
     renderAt(`/${page}`, 'operator');
     // Webhooks stays for a key blocking sessions:read, which loses Sessions and Chats.
     await rtl.waitFor(() =>
@@ -138,7 +138,7 @@ for (const [page, capability] of [
 for (const role of ['operator', 'admin']) {
   test(`an ${role} blocked from stats:read keeps the overview, which reads no statistics`, async () => {
     deniedPermissions = ['stats:read'];
-    window.sessionStorage.setItem('openwa_denied_permissions', JSON.stringify(deniedPermissions));
+    window.sessionStorage.setItem('ubsblast_denied_permissions', JSON.stringify(deniedPermissions));
     renderAt('/', role);
     await rtl.waitFor(
       () => assert.ok(document.querySelector('.dashboard .stats-grid'), 'the overview did not render'),
@@ -165,7 +165,7 @@ for (const [page, capability] of [
 ] as const) {
   test(`an admin blocked from ${capability} cannot see or open /${page}`, async () => {
     deniedPermissions = [capability];
-    window.sessionStorage.setItem('openwa_denied_permissions', JSON.stringify(deniedPermissions));
+    window.sessionStorage.setItem('ubsblast_denied_permissions', JSON.stringify(deniedPermissions));
     renderAt(`/${page}`, 'admin');
     await rtl.waitFor(() => assert.ok(document.querySelector('a[href="/sessions"]')));
     await rtl.waitFor(() => assert.notEqual(window.location.pathname, `/${page}`));
@@ -175,7 +175,7 @@ for (const [page, capability] of [
 
 test('a key blocked from every page gets a stable no-access screen instead of a redirect loop', async () => {
   deniedPermissions = [...new Set(Object.values(DASHBOARD_PAGE_CAPABILITIES).flat())];
-  window.sessionStorage.setItem('openwa_denied_permissions', JSON.stringify(deniedPermissions));
+  window.sessionStorage.setItem('ubsblast_denied_permissions', JSON.stringify(deniedPermissions));
   renderAt('/', 'operator');
   await rtl.screen.findByRole('alert');
   assert.match(document.querySelector('[role="alert"]')?.textContent ?? '', /blocked from every dashboard page/i);
@@ -187,7 +187,7 @@ test('a key blocked from every page gets a stable no-access screen instead of a 
 for (const page of ['api-keys', 'infrastructure', 'plugins']) {
   test(`a session-scoped admin opening /${page} is sent home without calling its routes`, async () => {
     scoped = true;
-    window.sessionStorage.setItem('openwa_key_scoped', 'true');
+    window.sessionStorage.setItem('ubsblast_key_scoped', 'true');
     renderAt(`/${page}`, 'admin');
     await rtl.waitFor(() => assert.ok(document.querySelector('a[href="/sessions"]')));
     await rtl.waitFor(() => assert.equal(window.location.pathname, '/'));
@@ -217,8 +217,8 @@ test('a startup validation that lands after a sign-in with another key is ignore
   }) as typeof fetch;
   try {
     window.history.replaceState(null, '', '/');
-    window.sessionStorage.setItem('openwa_api_key_id', 'key-old-admin');
-    window.sessionStorage.setItem('openwa_user_role', 'admin');
+    window.sessionStorage.setItem('ubsblast_api_key_id', 'key-old-admin');
+    window.sessionStorage.setItem('ubsblast_user_role', 'admin');
     rtl.render(createElement(App));
 
     const logout = await rtl.waitFor(() => {
@@ -243,8 +243,8 @@ test('a startup validation that lands after a sign-in with another key is ignore
       await new Promise(resolve => setTimeout(resolve, 50));
     });
     assert.equal(logsLink() === null, true, "the old session's admin role was applied to the new viewer session");
-    assert.equal(window.sessionStorage.getItem('openwa_api_key_id'), 'key-new-viewer');
-    assert.equal(window.sessionStorage.getItem('openwa_api_key'), null);
+    assert.equal(window.sessionStorage.getItem('ubsblast_api_key_id'), 'key-new-viewer');
+    assert.equal(window.sessionStorage.getItem('ubsblast_api_key'), null);
   } finally {
     globalThis.fetch = previous;
   }

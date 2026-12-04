@@ -1,4 +1,4 @@
-package openwa
+package ubsblast
 
 import (
 	"encoding/json"
@@ -45,7 +45,7 @@ type SendTextRequest struct {
 	// LinkPreview controls the URL preview. False suppresses it on both engines. Otherwise the
 	// engines differ: whatsapp-web.js builds one in-page by default, while on Baileys a preview is
 	// OPT-IN — it needs true, because generating one is a blocking outbound fetch of the
-	// first URL in the text. Unset, the session's linkPreview config applies when one is set (OpenWA
+	// first URL in the text. Unset, the session's linkPreview config applies when one is set (UbsBlast
 	// 0.30.3 or later).
 	LinkPreview *bool `json:"linkPreview,omitempty"`
 	// CustomLinkPreview attaches a preview you supply instead of one fetched from the URL. The page is

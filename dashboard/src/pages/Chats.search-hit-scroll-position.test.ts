@@ -202,9 +202,9 @@ before(async () => {
     if (path.endsWith('/chats/read')) return Promise.resolve(json({ success: true }));
     return Promise.resolve(json({ message: `unstubbed ${path}` }, 404));
   }) as typeof fetch;
-  window.sessionStorage.setItem('openwa_engine_type', 'whatsapp-web.js');
-  window.sessionStorage.setItem('openwa_api_key_id', 'test-key');
-  window.sessionStorage.setItem('openwa_user_role', 'admin');
+  window.sessionStorage.setItem('ubsblast_engine_type', 'whatsapp-web.js');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'test-key');
+  window.sessionStorage.setItem('ubsblast_user_role', 'admin');
   const { i18nReady } = await import('../i18n/index.ts');
   await i18nReady;
   rtl = await import('@testing-library/react');

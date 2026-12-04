@@ -97,7 +97,7 @@ afterEach(() => {
   updateGate = undefined;
   updatePaths.length = 0;
   requested.length = 0;
-  window.sessionStorage.removeItem('openwa_api_key_id');
+  window.sessionStorage.removeItem('ubsblast_api_key_id');
 });
 
 function renderApiKeys(deniedPermissions: readonly string[] = []): void {
@@ -584,7 +584,7 @@ test('the create form says a key left without an IP list or expiry takes those o
 });
 
 test('the create form keeps the open-key hints for an unrestricted signed-in key with an IP list and an expiry', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'actor-key');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'actor-key');
   keyList = [billingBot, signedInRow({ ...ownLimits, deniedPermissions: [] })];
   await openCreate();
   assert.deepEqual(limitHints(), [anyAddress, neverExpires]);
@@ -811,11 +811,11 @@ test('a refused update keeps the editor open and shows the reason', async () => 
 });
 
 test('editing the key the dashboard is signed in with warns before saving', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', billingBot.id);
+  window.sessionStorage.setItem('ubsblast_api_key_id', billingBot.id);
   await openEdit(billingBot);
   rtl.screen.getByText(/This dashboard is signed in with this key/);
   rtl.cleanup();
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-other');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-other');
   await openEdit(billingBot);
   assert.equal(rtl.screen.queryByText(/This dashboard is signed in with this key/) === null, true);
 });
@@ -842,7 +842,7 @@ async function openEditOf(list: Record<string, unknown>[], name: string): Promis
 const signedInNote = () => rtl.screen.queryByText(/This dashboard is signed in with this key/);
 
 test('editing the key seeded from API_MASTER_KEY warns when the dashboard is signed in with it', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', masterKey.id);
+  window.sessionStorage.setItem('ubsblast_api_key_id', masterKey.id);
   await openEditOf([masterKey, billingBot], 'Default Admin Key');
   assert.notEqual(signedInNote(), null);
   rtl.cleanup();
@@ -851,7 +851,7 @@ test('editing the key seeded from API_MASTER_KEY warns when the dashboard is sig
 });
 
 test('editing the key seeded from API_MASTER_KEY does not warn when the dashboard is signed in with another key', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', billingBot.id);
+  window.sessionStorage.setItem('ubsblast_api_key_id', billingBot.id);
   await openEditOf([masterKey, billingBot], 'Default Admin Key');
   assert.equal(signedInNote(), null);
   rtl.cleanup();

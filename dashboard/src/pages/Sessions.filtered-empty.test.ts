@@ -60,7 +60,7 @@ afterEach(() => {
 });
 
 function renderSessions(role: 'admin' | 'viewer') {
-  window.sessionStorage.setItem('openwa_user_role', role);
+  window.sessionStorage.setItem('ubsblast_user_role', role);
   queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 1_000 } } });
   return rtl.render(
     createElement(
@@ -110,7 +110,7 @@ test('a gateway with no session still tells an admin to create one', async () =>
 test('a gateway with no session does not tell a viewer or a session-scoped key to create one', async () => {
   sessionList = [];
   for (const scoped of [false, true]) {
-    window.sessionStorage.setItem('openwa_key_scoped', String(scoped));
+    window.sessionStorage.setItem('ubsblast_key_scoped', String(scoped));
     renderSessions(scoped ? 'admin' : 'viewer');
     await rtl.screen.findByText(TITLE);
     assert.equal(shown(CREATE_HINT), false, `${scoped ? 'a scoped key' : 'a viewer'} was told to create a session`);

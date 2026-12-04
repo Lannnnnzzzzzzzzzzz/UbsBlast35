@@ -21,7 +21,7 @@ test('a long name keeps its start', () => {
   const out = shortenLabel('Kopi Opsis Pemasaran Bersama');
   assert.equal(out, 'Kopi Opsis Pema…');
   assert.equal(Array.from(out).length, 16);
-  assert.equal(shortenLabel('Yudhi Armyndharis'), 'Yudhi Armyndhar…');
+  assert.equal(shortenLabel("UbsBlast Administrator"), "UbsBlast Admini…");
 });
 
 test('a cut never splits an emoji', () => {

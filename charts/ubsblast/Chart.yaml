@@ -1,0 +1,13 @@
+apiVersion: v2
+name: ubsblast
+description: UbsBlast — WhatsApp API. Single-instance StatefulSet (see values.yaml replicaCount warning).
+type: application
+version: 0.1.40
+appVersion: '0.35.0'
+keywords:
+  - whatsapp
+  - ubsblast
+  - api
+home: https://github.com/Lannnnnzzzzzzzzzzz/UbsBlast35
+sources:
+  - https://github.com/Lannnnnzzzzzzzzzzz/UbsBlast35

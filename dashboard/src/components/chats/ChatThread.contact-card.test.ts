@@ -30,7 +30,7 @@ before(async () => {
 
 afterEach(() => {
   rtl.cleanup();
-  window.sessionStorage.removeItem('openwa_user_role');
+  window.sessionStorage.removeItem('ubsblast_user_role');
   document.documentElement.dir = 'ltr';
 });
 
@@ -66,7 +66,7 @@ const message = (over: Partial<ChatMessageView>): ChatMessageView => ({
 });
 
 function renderThread(messages: ChatMessageView[], dir: 'ltr' | 'rtl' = 'ltr'): HTMLElement {
-  window.sessionStorage.setItem('openwa_user_role', 'operator');
+  window.sessionStorage.setItem('ubsblast_user_role', 'operator');
   document.documentElement.dir = dir;
   const noop = () => {};
   return rtl.render(

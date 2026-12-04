@@ -15,11 +15,11 @@ const STATEMENTS: [file: string, from: string, to: RegExp][] = [
   ['sdk/javascript/src/types.ts', 'export interface ChatSummary {', /phone\?: string;/],
   ['sdk/go/types_chat.go', 'type ChatSummary struct', /Phone\s+string/],
   [
-    'sdk/java/src/main/java/com/rmyndharis/openwa/model/ChatSummary.java',
+    'sdk/java/src/main/java/com/ubsblast/model/ChatSummary.java',
     'public record ChatSummary(',
     /String phone\)/,
   ],
-  ['sdk/python/openwa/types.py', 'class ChatSummary(TypedDict):', /phone: NotRequired\[str\]/],
+  ['sdk/python/ubsblast/types.py', 'class ChatSummary(TypedDict):', /phone: NotRequired\[str\]/],
   ['sdk/php/src/Resources/ChatsResource.php', 'Entries include lastMessageType', /public function list\(/],
 ];
 

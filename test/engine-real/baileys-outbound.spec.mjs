@@ -188,7 +188,7 @@ test('an unanswered or rejected phone query is a transport failure before sendin
   }
 });
 
-test('a stalled phone query stops at the OpenWA deadline', async t => {
+test('a stalled phone query stops at the UbsBlast deadline', async t => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const { messaging, sock } = build(t, { budget: 20 });
   sock.onWhatsApp.mock.mockImplementation(() => new Promise(noop));
@@ -266,7 +266,7 @@ function loggedOutSocket(t) {
     sent.push(node);
     return Promise.resolve({ tag: 'iq', attrs: { type: 'result' } });
   };
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openwa-engine-real-logout-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ubsblast-engine-real-logout-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const authPath = path.join(dir, 's1');
   fs.mkdirSync(authPath);
@@ -602,7 +602,7 @@ test('the library builds a key cache with an interval timer that only the librar
 });
 
 test('connecting, and reconnecting, leaves no interval timer running for a socket that has ended', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openwa-engine-real-keycache-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ubsblast-engine-real-keycache-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const authPath = path.join(dir, 's1');
   const sockets = [];

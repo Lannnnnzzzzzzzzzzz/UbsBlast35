@@ -2,7 +2,7 @@
 
 ## 9.1 Current Status
 
-OpenWA now has an active Jest test suite covering the backend core, engine adapters, security helpers,
+UbsBlast now has an active Jest test suite covering the backend core, engine adapters, security helpers,
 database migrations, plugin hooks, and smoke-level e2e boot paths. This document describes the current
 test layout and the expected testing workflow for contributors.
 
@@ -42,7 +42,7 @@ npm --prefix dashboard run test:unit
 | `npm run test:pg-smoke`                                          | Run the PostgreSQL migration and UUID-default smoke test                                                     |
 | `npm run test:scripts`                                           | Run the repo-level script tests on the Node test runner                                                      |
 | `npm run build && npm run test:engine-real`                      | Exercise inbound messages, chat updates, and outbound recipient preparation through the real Baileys library |
-| `OPENWA_SMOKE_IMAGE=<image> ./scripts/smoke-test-engine-libs.sh` | Import Baileys, launch the browser, check the image has no TypeScript toolchain and run the migration CLI    |
+| `UBSBLAST_SMOKE_IMAGE=<image> ./scripts/smoke-test-engine-libs.sh` | Import Baileys, launch the browser, check the image has no TypeScript toolchain and run the migration CLI    |
 | `./scripts/smoke-test-backup-restore.sh`                         | Run the backup/restore smoke test used by the `scripts-smoke` job                                            |
 | `npm run lint`                                                   | Run backend ESLint with type-aware rules                                                                     |
 | `npm run format:check`                                           | Check Prettier formatting for backend source and specs                                                       |
@@ -274,7 +274,7 @@ request's superseded run; push runs on `main` are never cancelled or queued behi
 | `scripts-smoke` | shellcheck on `docker-entrypoint.sh` and every `scripts/*.sh`, plus the backup/restore smoke test                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `chart`         | helm lint, helm template with default and fully-toggled values, kubeconform on both renders, the rendered-behaviour check, actionlint on the workflows                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `build`         | backend build after lint/audit/test/dashboard/scripts-smoke/chart jobs pass, then `test:engine-real`, which feeds proto-built inbound messages, the chat updates Baileys raises for them and the outbound recipient preparation through the real Baileys library and the compiled adapter (every jest lane stubs Baileys; the script names its files, and `test-lane-partition.spec.ts` fails for a `.mjs` or `.js` file under `test/engine-real/`, in a subdirectory too and `support/` apart, that it leaves out)                                                                                                                                                      |
-| `docker`        | multi-arch build on pushes and pull requests, then against the built image `scripts/smoke-test-non-root.sh` (the entrypoint's root→openwa drop, then a boot to `/api/health/ready` under the `openwa-api` hardening from `docker-compose.yml`) and `scripts/smoke-test-engine-libs.sh` (imports Baileys and launches the browser, on the runner's native architecture only; the release workflow also runs it for linux/arm64 under emulation, where only the browser binary is executed). Publishes only on push: `:<sha>` from the build, then the branch tag (`:main`) once the smokes pass and only while the commit is still the branch head                        |
+| `docker`        | multi-arch build on pushes and pull requests, then against the built image `scripts/smoke-test-non-root.sh` (the entrypoint's root→ubsblast drop, then a boot to `/api/health/ready` under the `ubsblast-api` hardening from `docker-compose.yml`) and `scripts/smoke-test-engine-libs.sh` (imports Baileys and launches the browser, on the runner's native architecture only; the release workflow also runs it for linux/arm64 under emulation, where only the browser binary is executed). Publishes only on push: `:<sha>` from the build, then the branch tag (`:main`) once the smokes pass and only while the commit is still the branch head                        |
 
 SDK CI is defined in `.github/workflows/sdk-ci.yml` and is path-filtered to SDK sources plus server
 contract surfaces that SDKs mirror (`src/**/dto/**`, `src/**/*.controller.ts`, `src/**/*.service.ts`, and
@@ -348,7 +348,7 @@ For production-compose changes:
 
 ```bash
 docker compose up -d --build
-docker compose logs -f openwa-api
+docker compose logs -f ubsblast-api
 ```
 
 Live WhatsApp checks require an operator-owned account and should not be part of CI:

@@ -41,8 +41,8 @@ interface SqliteHandle {
 }
 type SqliteHandleClass = new (file: string, options: { readonly: true; fileMustExist: true }) => SqliteHandle;
 
-const COPY_PREFIX = 'openwa-export-snapshot-';
-const COPY_FILE = /^openwa-export-snapshot-[0-9a-f-]{36}\.sqlite(-journal)?$/;
+const COPY_PREFIX = 'ubsblast-export-snapshot-';
+const COPY_FILE = /^ubsblast-export-snapshot-[0-9a-f-]{36}\.sqlite(-journal)?$/;
 
 /** Pages copied per turn of the event loop: 8 MiB at the default page size, a few milliseconds. */
 const COPY_PAGES_PER_STEP = 2048;
@@ -150,7 +150,7 @@ function sqliteSnapshot(handle: SqliteHandle, at: Date, release: () => void): Ex
  * it was while the shared connection goes on writing, and it never sees a transaction that has not
  * committed. The cost is that the WAL cannot be checkpointed past the snapshot until it is closed.
  */
-function openWalReader(shared: SqliteHandle): ExportSnapshot {
+function walSnapshotReader(shared: SqliteHandle): ExportSnapshot {
   const handle = new (shared.constructor as SqliteHandleClass)(shared.name, { readonly: true, fileMustExist: true });
   try {
     // BEGIN alone takes no snapshot, the first read does. Both run before this turn ends, so no
@@ -285,7 +285,7 @@ export async function openExportSnapshot(dataSource: DataSource, signal?: AbortS
   if (dataSource.options.type === 'postgres') return openPostgresSnapshot(dataSource);
   const shared = sharedConnection(dataSource);
   const walFile = !shared.memory && shared.pragma('journal_mode', { simple: true }) === 'wal';
-  return walFile ? openWalReader(shared) : openCopy(shared, signal);
+  return walFile ? walSnapshotReader(shared) : openCopy(shared, signal);
 }
 
 /**

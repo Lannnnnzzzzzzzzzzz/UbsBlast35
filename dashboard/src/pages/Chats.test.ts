@@ -350,7 +350,7 @@ function installFetchStub(): void {
     }
     // ADMIN-only on the server, so any other role gets the 403 a real gateway answers.
     if (method === 'GET' && path === '/api/infra/engines/current') {
-      if (window.sessionStorage.getItem('openwa_user_role') !== 'admin') {
+      if (window.sessionStorage.getItem('ubsblast_user_role') !== 'admin') {
         return Promise.resolve(jsonResponse({ message: 'Insufficient permissions. Required: admin' }, 403));
       }
       return Promise.resolve(jsonResponse({ engineType }));
@@ -503,12 +503,12 @@ before(async () => {
   installFetchStub();
   // RoleProvider initializes from sessionStorage; 'admin' makes canWrite true so the composer
   // controls render enabled.
-  window.sessionStorage.setItem('openwa_user_role', 'admin');
+  window.sessionStorage.setItem('ubsblast_user_role', 'admin');
   // The engine POST /auth/validate reported at sign-in, kept next to the role.
-  window.sessionStorage.setItem('openwa_engine_type', 'baileys');
+  window.sessionStorage.setItem('ubsblast_engine_type', 'baileys');
   // useWebSocket.connect() bails without this, so no socket would exist to receive a frame. It
   // dials nothing: the client is the double above.
-  window.sessionStorage.setItem('openwa_api_key_id', 'test-key');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'test-key');
   // The real i18n instance, and then its readiness promise: catalogues are fetched rather than
   // bundled, so importing the module only STARTS the load. Every `getByText` below is English copy
   // out of en.json, which renders as a raw key until it lands. Awaiting is what makes that
@@ -542,7 +542,7 @@ afterEach(async () => {
   firstPageExtra = [];
   firstPageOverride = null;
   historyExtra = [];
-  window.sessionStorage.setItem('openwa_engine_type', 'baileys');
+  window.sessionStorage.setItem('ubsblast_engine_type', 'baileys');
   sendTextId = 'wamid.out.1';
   sendImageId = 'wamid.out.image';
   sendImageFails = false;
@@ -1325,7 +1325,7 @@ test('Escape dismisses the message search results instead of the conversation be
 
 test('a read-only key is offered no status compose trigger', async () => {
   const { screen, fireEvent } = rtl;
-  window.sessionStorage.setItem('openwa_user_role', 'viewer');
+  window.sessionStorage.setItem('ubsblast_user_role', 'viewer');
   try {
     renderChats();
     await screen.findByText(SESSION.name);
@@ -1334,27 +1334,27 @@ test('a read-only key is offered no status compose trigger', async () => {
     await screen.findByText('No contacts have an active status.');
     assert.ok(!screen.queryByRole('button', { name: 'Post a status' }), 'a viewer key was offered status compose');
   } finally {
-    window.sessionStorage.setItem('openwa_user_role', 'admin');
+    window.sessionStorage.setItem('ubsblast_user_role', 'admin');
   }
 });
 
 // GET /search needs an operator key, so a viewer would only ever get "Search failed. Try again."
 test('a read-only key is offered no message search', async () => {
   const { screen } = rtl;
-  window.sessionStorage.setItem('openwa_user_role', 'viewer');
+  window.sessionStorage.setItem('ubsblast_user_role', 'viewer');
   try {
     renderChats();
     await screen.findByText('Alice');
     assert.ok(!screen.queryByLabelText('Search messages…'), 'a viewer key was offered message search');
   } finally {
-    window.sessionStorage.setItem('openwa_user_role', 'admin');
+    window.sessionStorage.setItem('ubsblast_user_role', 'admin');
   }
 });
 
 test('an operator key on whatsapp-web.js posts a status without the admin-only engine route', async () => {
   const { screen, fireEvent, within, waitFor } = rtl;
-  window.sessionStorage.setItem('openwa_user_role', 'operator');
-  window.sessionStorage.setItem('openwa_engine_type', 'whatsapp-web.js');
+  window.sessionStorage.setItem('ubsblast_user_role', 'operator');
+  window.sessionStorage.setItem('ubsblast_engine_type', 'whatsapp-web.js');
   try {
     resetFetchCalls();
     renderChats();
@@ -1377,15 +1377,15 @@ test('an operator key on whatsapp-web.js posts a status without the admin-only e
     });
     assert.equal(countFetchCalls('GET', '/api/infra/engines/current'), 0);
   } finally {
-    window.sessionStorage.setItem('openwa_user_role', 'admin');
-    window.sessionStorage.setItem('openwa_engine_type', 'baileys');
+    window.sessionStorage.setItem('ubsblast_user_role', 'admin');
+    window.sessionStorage.setItem('ubsblast_engine_type', 'baileys');
   }
 });
 
 test('an operator key on whatsapp-web.js lists its channels', async () => {
   const { screen, fireEvent } = rtl;
-  window.sessionStorage.setItem('openwa_user_role', 'operator');
-  window.sessionStorage.setItem('openwa_engine_type', 'whatsapp-web.js');
+  window.sessionStorage.setItem('ubsblast_user_role', 'operator');
+  window.sessionStorage.setItem('ubsblast_engine_type', 'whatsapp-web.js');
   try {
     renderChats();
     await screen.findByText(SESSION.name);
@@ -1393,8 +1393,8 @@ test('an operator key on whatsapp-web.js lists its channels', async () => {
     await screen.findByText(CHANNEL.name);
     assert.equal(screen.queryByText('Channels are not supported on the Baileys engine.') === null, true);
   } finally {
-    window.sessionStorage.setItem('openwa_user_role', 'admin');
-    window.sessionStorage.setItem('openwa_engine_type', 'baileys');
+    window.sessionStorage.setItem('ubsblast_user_role', 'admin');
+    window.sessionStorage.setItem('ubsblast_engine_type', 'baileys');
   }
 });
 
@@ -1483,7 +1483,7 @@ test('a chat is not read while its thread is still loading, and the badge comes 
 test('a whatsapp-web.js chat is not read while its engine history is still loading', async () => {
   const { screen, fireEvent } = rtl;
   engineType = 'whatsapp-web.js';
-  window.sessionStorage.setItem('openwa_engine_type', 'whatsapp-web.js');
+  window.sessionStorage.setItem('ubsblast_engine_type', 'whatsapp-web.js');
   storedReadStatus = 503;
   historyDelayMs = 1_200;
   renderChats();
@@ -2027,12 +2027,12 @@ async function leaveWithPendingRead(loggedOut: boolean): Promise<number> {
       'the read went out before the page was left',
     );
     // Logout removes the key before the authenticated tree unmounts.
-    if (loggedOut) window.sessionStorage.removeItem('openwa_api_key_id');
+    if (loggedOut) window.sessionStorage.removeItem('ubsblast_api_key_id');
     try {
       unmount();
       await tick(1_000);
     } finally {
-      window.sessionStorage.setItem('openwa_api_key_id', 'test-key');
+      window.sessionStorage.setItem('ubsblast_api_key_id', 'test-key');
     }
   });
   return countFetchCalls('POST', `/api/sessions/${SESSION.id}/chats/read`);
@@ -2193,7 +2193,7 @@ test('switching session with a chat open marks only the chats opened on the new 
 test('a read-only key opening a chat sends no mark-as-read', async () => {
   const { screen, fireEvent, within, waitFor } = rtl;
   resetFetchCalls();
-  window.sessionStorage.setItem('openwa_user_role', 'viewer');
+  window.sessionStorage.setItem('ubsblast_user_role', 'viewer');
   try {
     const { container } = renderChats();
     await screen.findByText(SESSION.name);
@@ -2236,7 +2236,7 @@ test('a read-only key opening a chat sends no mark-as-read', async () => {
       assert.ok(screen.queryByLabelText('3 unread messages'), 'the open chat did not count the arrival'),
     );
   } finally {
-    window.sessionStorage.setItem('openwa_user_role', 'admin');
+    window.sessionStorage.setItem('ubsblast_user_role', 'admin');
   }
 });
 
@@ -2245,8 +2245,8 @@ test('a read-only key opening a chat sends no mark-as-read', async () => {
 test('a key blocked from chats:manage opening a chat sends no mark-as-read and keeps the badge', async () => {
   const { screen, fireEvent, within, waitFor } = rtl;
   resetFetchCalls();
-  window.sessionStorage.setItem('openwa_user_role', 'operator');
-  window.sessionStorage.setItem('openwa_denied_permissions', JSON.stringify(['chats:manage']));
+  window.sessionStorage.setItem('ubsblast_user_role', 'operator');
+  window.sessionStorage.setItem('ubsblast_denied_permissions', JSON.stringify(['chats:manage']));
   try {
     const { container } = renderChats();
     await screen.findByText(SESSION.name);
@@ -2289,8 +2289,8 @@ test('a key blocked from chats:manage opening a chat sends no mark-as-read and k
     );
     assert.ok(!findFetchCall('POST', `/api/sessions/${SESSION.id}/chats/read`), 'the arrival was marked read');
   } finally {
-    window.sessionStorage.setItem('openwa_user_role', 'admin');
-    window.sessionStorage.removeItem('openwa_denied_permissions');
+    window.sessionStorage.setItem('ubsblast_user_role', 'admin');
+    window.sessionStorage.removeItem('ubsblast_denied_permissions');
   }
 });
 
@@ -2681,7 +2681,7 @@ for (const engine of ['baileys', 'whatsapp-web.js']) {
   test(`a session switch on ${engine} asks the new session nothing about the chat open in the previous one`, async () => {
     const { screen, fireEvent, within, waitFor } = rtl;
     twoSessions = true;
-    window.sessionStorage.setItem('openwa_engine_type', engine);
+    window.sessionStorage.setItem('ubsblast_engine_type', engine);
     // Session 2 does not list Alice.
     chatsResponder = sessionId => Promise.resolve(jsonResponse(sessionId === SESSION.id ? [CHAT, CHAT_2] : [CHAT_2]));
     try {
@@ -2702,7 +2702,7 @@ for (const engine of ['baileys', 'whatsapp-web.js']) {
       });
     } finally {
       twoSessions = false;
-      window.sessionStorage.setItem('openwa_engine_type', 'baileys');
+      window.sessionStorage.setItem('ubsblast_engine_type', 'baileys');
     }
   });
 }
@@ -2734,7 +2734,7 @@ test('a session switch with a channel open asks the new session nothing about th
   const { screen, fireEvent, waitFor } = rtl;
   twoSessions = true;
   engineType = 'whatsapp-web.js';
-  window.sessionStorage.setItem('openwa_engine_type', engineType);
+  window.sessionStorage.setItem('ubsblast_engine_type', engineType);
   channels = [CHANNEL];
   channelPosts = [{ id: 'post-1', body: 'news of the day', timestamp: 1_700_000_000, hasMedia: false }];
   try {
@@ -2756,7 +2756,7 @@ test('a session switch with a channel open asks the new session nothing about th
     });
   } finally {
     twoSessions = false;
-    window.sessionStorage.setItem('openwa_engine_type', 'baileys');
+    window.sessionStorage.setItem('ubsblast_engine_type', 'baileys');
   }
 });
 
@@ -3872,7 +3872,7 @@ test('a sticker opens in the media viewer, as an image does', async () => {
 test('a channel post with media and no URL says the media is unavailable', async () => {
   const { screen, fireEvent, within, waitFor } = rtl;
   engineType = 'whatsapp-web.js';
-  window.sessionStorage.setItem('openwa_engine_type', engineType);
+  window.sessionStorage.setItem('ubsblast_engine_type', engineType);
   channels = [{ id: '120363000000000001@newsletter', name: 'News' }];
   channelPosts = [{ id: 'post-1', body: '', timestamp: 1_700_000_000, hasMedia: true }];
   const { container } = renderChats();
@@ -3893,7 +3893,7 @@ test('a channel post or status caption carrying mention delimiters renders them 
   // Only resolveMentions may place the delimiters; raw text carrying them is stripped before render.
   const raw = `${MENTION_OPEN}@Mallory${MENTION_CLOSE} says hi`;
   engineType = 'whatsapp-web.js';
-  window.sessionStorage.setItem('openwa_engine_type', engineType);
+  window.sessionStorage.setItem('ubsblast_engine_type', engineType);
   channels = [{ id: '120363000000000001@newsletter', name: 'News' }];
   channelPosts = [{ id: 'post-1', body: raw, timestamp: 1_700_000_000, hasMedia: false }];
   const now = Date.now();
@@ -5932,7 +5932,7 @@ test('a confirmed image send leaves the media viewer on the other image it shows
 test('a deleted or empty channel entry renders no bubble alongside visible channel posts', async () => {
   const { screen, fireEvent, waitFor } = rtl;
   engineType = 'whatsapp-web.js';
-  window.sessionStorage.setItem('openwa_engine_type', engineType);
+  window.sessionStorage.setItem('ubsblast_engine_type', engineType);
   channels = [{ id: '120363000000000001@newsletter', name: 'News' }];
   channelPosts = [
     { id: 'post-empty', body: '', timestamp: 1_700_000_000, hasMedia: false },
@@ -5952,7 +5952,7 @@ test('a deleted or empty channel entry renders no bubble alongside visible chann
 test('a channel whose entries are all empty shows the empty room state', async () => {
   const { screen, fireEvent, waitFor } = rtl;
   engineType = 'whatsapp-web.js';
-  window.sessionStorage.setItem('openwa_engine_type', engineType);
+  window.sessionStorage.setItem('ubsblast_engine_type', engineType);
   channels = [{ id: '120363000000000001@newsletter', name: 'News' }];
   channelPosts = [
     { id: 'post-empty-1', body: '', timestamp: 1_700_000_000, hasMedia: false },
@@ -6022,7 +6022,7 @@ test('deleting or editing the last visible message updates the sidebar preview e
 test('wwebjs merged thread renders one deleted bubble and a revoke frame with only the history revoke id still refreshes summaries', async () => {
   const { screen, fireEvent, within, waitFor } = rtl;
   engineType = 'whatsapp-web.js';
-  window.sessionStorage.setItem('openwa_engine_type', engineType);
+  window.sessionStorage.setItem('ubsblast_engine_type', engineType);
   firstPageOverride = [
     {
       ...DB_MESSAGE,
@@ -6255,7 +6255,7 @@ test('own reaction does not confuse another sender containing "me" when session 
 
 test('reacting to and deleting a message patch both db and history copies matched by waMessageId', async () => {
   const { screen, fireEvent, within, waitFor } = rtl;
-  window.sessionStorage.setItem('openwa_engine_type', 'whatsapp-web.js');
+  window.sessionStorage.setItem('ubsblast_engine_type', 'whatsapp-web.js');
   firstPageOverride = [
     {
       ...DB_MESSAGE,

@@ -55,7 +55,7 @@ before(async () => {
   globalThis.fetch = (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
     if (url.endsWith('/api/infra/import-data')) {
-      importKeys.push(window.sessionStorage.getItem('openwa_api_key_id'));
+      importKeys.push(window.sessionStorage.getItem('ubsblast_api_key_id'));
       importBodies.push(JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>);
       return Promise.resolve(importAnswers.shift() ?? json({ imported: true, counts: {}, warnings: [] }, 201));
     }
@@ -81,7 +81,7 @@ afterEach(() => {
   savedBodies.length = 0;
   exportUrls.length = 0;
   exportAnswer = new Promise(() => {});
-  window.sessionStorage.removeItem('openwa_api_key_id');
+  window.sessionStorage.removeItem('ubsblast_api_key_id');
   document.createElement = createElementOriginal;
   importAnswers = [];
   importBodies.length = 0;
@@ -115,19 +115,19 @@ function renderBackup(strict = false) {
 }
 
 test('an export that completes while signed in saves the backup file', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   exportAnswer = Promise.resolve(dump());
   const { result } = renderBackup();
   await rtl.act(() => result.current.exportBackup());
   assert.deepEqual(
     saved.map(link => link.download),
-    ['openwa-backup-2026-10-09.json'],
+    ['ubsblast-backup-2026-10-09.json'],
   );
   assert.ok(exportUrls[0]?.endsWith('/api/infra/export-data'));
 });
 
 test('the saved file is the response body as received, not a parsed and re-serialized copy', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   // Spacing that a parse followed by a serialize would not keep, around a history too long to copy twice.
   const rows = Array.from({ length: 2000 }, (_, i) => `{"id":"m-${i}","body":"${'x'.repeat(100)}"}`).join(',');
   const body =
@@ -141,7 +141,7 @@ test('the saved file is the response body as received, not a parsed and re-seria
   assert.equal(savedBodies.length, 1);
   // Not assert.equal: a mismatch would print both quarter-megabyte bodies.
   assert.ok((await savedBodies[0].text()) === body, 'the saved file is not the body the route sent');
-  assert.equal(saved[0]?.download, 'openwa-backup-2026-10-09.json');
+  assert.equal(saved[0]?.download, 'ubsblast-backup-2026-10-09.json');
   // The name and the warning still come from the document, read from its two ends.
   assert.deepEqual(
     toastLog.map(toast => [toast.kind, toast.detail]),
@@ -150,7 +150,7 @@ test('the saved file is the response body as received, not a parsed and re-seria
 });
 
 test('a row that quotes the closing counts is not read as them', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   exportAnswer = Promise.resolve(
     dump({ tables: { messages: [{ body: '"omittedInlineMedia":{"messages":9,"messageBatches":9}}' }] } }),
   );
@@ -161,7 +161,7 @@ test('a row that quotes the closing counts is not read as them', async () => {
 });
 
 test('a download cut short is reported and saves nothing', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   const cut = new ReadableStream<Uint8Array>({
     start(controller) {
       controller.enqueue(new TextEncoder().encode('{"exportedAt":"2026-10-09T10:00:00.000Z","tables":{"messages":['));
@@ -179,7 +179,7 @@ test('a download cut short is reported and saves nothing', async () => {
 });
 
 test('a body that ends before the document does is reported as a failed export and saves nothing', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   // What a proxy that speaks HTTP/1.0 to the gateway hands on when the export fails midway: a complete 200.
   exportAnswer = Promise.resolve(
     new Response(
@@ -201,7 +201,7 @@ test('a body that ends before the document does is reported as a failed export a
 });
 
 test('exportBackup(true) appends includePluginSecrets=true to the export request', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   exportAnswer = Promise.resolve(dump());
   const { result } = renderBackup();
   await rtl.act(() => result.current.exportBackup(true));
@@ -209,19 +209,19 @@ test('exportBackup(true) appends includePluginSecrets=true to the export request
 });
 
 test('an export answered after sign-out saves no file', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   let answer!: (response: Response) => void;
   exportAnswer = new Promise<Response>(resolve => (answer = resolve));
   const { result } = renderBackup();
   const exporting = rtl.act(() => result.current.exportBackup());
-  window.sessionStorage.removeItem('openwa_api_key_id');
+  window.sessionStorage.removeItem('ubsblast_api_key_id');
   answer(dump());
   await exporting;
   assert.deepEqual(saved, [], 'a backup of the whole database was saved after the sign-out');
 });
 
 test('an export that dropped inline media warns that the archive restores without those attachments', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   exportAnswer = Promise.resolve(dump({ omittedInlineMedia: { messages: 2, messageBatches: 1 } }));
   const { result } = renderBackup();
   await rtl.act(() => result.current.exportBackup());
@@ -249,7 +249,7 @@ function answerConfirms(...answers: boolean[]): string[] {
 }
 
 test('an import the operator declines at the row-count prompt sends nothing', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   const asked = answerConfirms(false);
   const { result } = renderBackup();
   await rtl.act(() => result.current.importBackup(backupFile({ tables: { sessions: [{ id: 'a' }, { id: 'b' }] } })));
@@ -259,7 +259,7 @@ test('an import the operator declines at the row-count prompt sends nothing', as
 });
 
 test('a file that is not JSON, or holds no tables, is refused before any prompt', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   const asked = answerConfirms(true, true);
   const { result } = renderBackup();
   await rtl.act(() => result.current.importBackup(backupFile('not json')));
@@ -276,7 +276,7 @@ test('a file that is not JSON, or holds no tables, is refused before any prompt'
 });
 
 test('a confirmed import posts the tables and reports success', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   answerConfirms(true);
   const { result } = renderBackup();
   await rtl.act(() => result.current.importBackup(backupFile({ tables: { sessions: [{ id: 'a' }] } })));
@@ -298,7 +298,7 @@ const orphanRefusal = (): Response =>
   );
 
 test('an orphan-engine refusal asks, and retries once with stopOrphans only when the operator agrees', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   importAnswers = [orphanRefusal()];
   const asked = answerConfirms(true, true);
   const { result } = renderBackup();
@@ -313,7 +313,7 @@ test('an orphan-engine refusal asks, and retries once with stopOrphans only when
 });
 
 test('declining the orphan-engine prompt leaves the engines and the data alone', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   importAnswers = [orphanRefusal()];
   answerConfirms(true, false);
   const { result } = renderBackup();
@@ -325,7 +325,7 @@ test('declining the orphan-engine prompt leaves the engines and the data alone',
 });
 
 test('a conflict with another code, or none, is never offered the destructive retry', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   importAnswers = [
     json({ statusCode: 409, message: 'An import is already running', code: 'IMPORT_ALREADY_RUNNING' }, 409),
     json({ statusCode: 409, message: 'Conflict' }, 409),
@@ -343,7 +343,7 @@ test('a conflict with another code, or none, is never offered the destructive re
 });
 
 test('a backup over the request body cap gets the actionable message, not a bare Payload Too Large', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   importAnswers = [json({ statusCode: 413, message: 'Payload Too Large' }, 413)];
   answerConfirms(true);
   const { result } = renderBackup();
@@ -358,7 +358,7 @@ test('a backup over the request body cap gets the actionable message, not a bare
 });
 
 test('a backup the gateway has no memory to restore gets its own message, since raising the body cap would not help', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   const message =
     'The backup is 482879428 bytes, and with the memory this process has free it can restore at most 383000000.';
   importAnswers = [json({ statusCode: 413, message, error: 'Payload Too Large', code: 'IMPORT_TOO_LARGE' }, 413)];
@@ -371,7 +371,7 @@ test('a backup the gateway has no memory to restore gets its own message, since 
 });
 
 test('a restore the gateway rolled back when it stopped says the data is unchanged', async () => {
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   importAnswers = [
     json(
       { statusCode: 503, message: 'The gateway stopped', error: 'Service Unavailable', code: 'IMPORT_STOPPED' },
@@ -416,13 +416,13 @@ async function importTurn(action: () => void): Promise<void> {
 
 const retirements = ['signed-out', 'replacement-key', 'unmounted', 'same-key-relogin'] as const;
 function retireImport(view: ReturnType<typeof renderBackup>, kind: (typeof retirements)[number]) {
-  if (kind === 'signed-out') sessionStorage.removeItem('openwa_api_key_id');
-  if (kind === 'replacement-key') sessionStorage.setItem('openwa_api_key_id', 'key-b');
+  if (kind === 'signed-out') sessionStorage.removeItem('ubsblast_api_key_id');
+  if (kind === 'replacement-key') sessionStorage.setItem('ubsblast_api_key_id', 'key-b');
   if (kind === 'unmounted') view.unmount();
   if (kind === 'same-key-relogin') {
     view.unmount();
-    sessionStorage.removeItem('openwa_api_key_id');
-    sessionStorage.setItem('openwa_api_key_id', 'key-a');
+    sessionStorage.removeItem('ubsblast_api_key_id');
+    sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
     renderBackup();
   }
 }
@@ -440,7 +440,7 @@ const importEffects = (prompts: string[]) => ({
 
 for (const kind of retirements) {
   test(`a file read retired by ${kind} causes no prompt, request or toast`, async () => {
-    sessionStorage.setItem('openwa_api_key_id', 'key-a');
+    sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
     const read = heldValue<string>(),
       view = renderBackup(),
       prompts = answerConfirms(true, true);
@@ -452,7 +452,7 @@ for (const kind of retirements) {
     assert.deepEqual(importEffects(prompts), { prompts: 0, requests: 0, toasts: 0 });
   });
   test(`a failed file read retired by ${kind} reports no stale error`, async () => {
-    sessionStorage.setItem('openwa_api_key_id', 'key-a');
+    sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
     const read = heldValue<string>(),
       view = renderBackup(),
       prompts = answerConfirms(true, true);
@@ -464,7 +464,7 @@ for (const kind of retirements) {
     assert.deepEqual(importEffects(prompts), { prompts: 0, requests: 0, toasts: 0 });
   });
   test(`a refusal after ${kind} opens no orphan retry and is reported only to the same key`, async () => {
-    sessionStorage.setItem('openwa_api_key_id', 'key-a');
+    sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
     const answer = heldValue<Response>();
     importAnswers.push(answer.promise);
     const view = renderBackup(),
@@ -484,7 +484,7 @@ for (const kind of retirements) {
   });
   for (const status of [200, 503]) {
     test(`an import answered with ${status} after ${kind} is reported only to the same key`, async () => {
-      sessionStorage.setItem('openwa_api_key_id', 'key-a');
+      sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
       const answer = heldValue<Response>();
       importAnswers.push(answer.promise);
       const view = renderBackup(),
@@ -506,8 +506,8 @@ for (const kind of retirements) {
 
 for (const key of [null, '']) {
   test(`an import begun with ${key === null ? 'no' : 'an empty'} key reads and sends nothing`, async () => {
-    if (key === null) sessionStorage.removeItem('openwa_api_key_id');
-    else sessionStorage.setItem('openwa_api_key_id', key);
+    if (key === null) sessionStorage.removeItem('ubsblast_api_key_id');
+    else sessionStorage.setItem('ubsblast_api_key_id', key);
     let reads = 0;
     const file = backupFile(importBody);
     Object.defineProperty(file, 'text', {
@@ -526,12 +526,12 @@ for (const key of [null, '']) {
 }
 
 test('a row confirmation cannot dispatch with a key changed while it was open', async () => {
-  sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   const view = renderBackup();
   let prompts = 0;
   window.confirm = () => {
     prompts++;
-    sessionStorage.setItem('openwa_api_key_id', 'key-b');
+    sessionStorage.setItem('ubsblast_api_key_id', 'key-b');
     return true;
   };
   await importTurn(() => {
@@ -543,12 +543,12 @@ test('a row confirmation cannot dispatch with a key changed while it was open', 
 });
 
 test('an orphan confirmation cannot retry with a key changed while it was open', async () => {
-  sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   importAnswers.push(orphanRefusal());
   const view = renderBackup();
   let prompts = 0;
   window.confirm = () => {
-    if (++prompts === 2) sessionStorage.setItem('openwa_api_key_id', 'key-b');
+    if (++prompts === 2) sessionStorage.setItem('ubsblast_api_key_id', 'key-b');
     return true;
   };
   await importTurn(() => {
@@ -562,7 +562,7 @@ test('an orphan confirmation cannot retry with a key changed while it was open',
 
 for (const outcome of ['success', 'read-failure', 'invalid-json'] as const) {
   test(`an older selection ending with ${outcome} cannot replace the newer selection`, async () => {
-    sessionStorage.setItem('openwa_api_key_id', 'key-a');
+    sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
     const oldRead = heldValue<string>(),
       freshRead = heldValue<string>();
     const view = renderBackup(),
@@ -585,7 +585,7 @@ for (const outcome of ['success', 'read-failure', 'invalid-json'] as const) {
 }
 
 test('an old response cannot clear the busy state of a newer file read', async () => {
-  sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   const oldAnswer = heldValue<Response>(),
     freshRead = heldValue<string>();
   importAnswers.push(oldAnswer.promise);
@@ -608,7 +608,7 @@ test('an old response cannot clear the busy state of a newer file read', async (
 });
 
 test('a declined newer selection still retires an older file read', async () => {
-  sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   const oldRead = heldValue<string>(),
     view = renderBackup(),
     prompts = answerConfirms(false, true);
@@ -624,7 +624,7 @@ test('a declined newer selection still retires an older file read', async () => 
 });
 
 test('an import remains usable after StrictMode effect replay', async () => {
-  sessionStorage.setItem('openwa_api_key_id', 'key-a');
+  sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
   const view = renderBackup(true),
     prompts = answerConfirms(true);
   await importTurn(() => {
@@ -638,7 +638,7 @@ test('an import remains usable after StrictMode effect replay', async () => {
 for (const stage of ['file-read', 'response'] as const) {
   for (const change of ['remove-key', 'replace-key'] as const) {
     test(`a canceled ${stage} after ${change} clears busy state before a fresh B selection`, async () => {
-      sessionStorage.setItem('openwa_api_key_id', 'key-a');
+      sessionStorage.setItem('ubsblast_api_key_id', 'key-a');
       const read = heldValue<string>(),
         answer = heldValue<Response>();
       const view = renderBackup(),
@@ -651,14 +651,14 @@ for (const stage of ['file-read', 'response'] as const) {
       });
       assert.equal(view.result.current.migrating, true);
       assert.equal(importBodies.length, stage === 'response' ? 1 : 0);
-      if (change === 'remove-key') sessionStorage.removeItem('openwa_api_key_id');
-      else sessionStorage.setItem('openwa_api_key_id', 'key-b');
+      if (change === 'remove-key') sessionStorage.removeItem('ubsblast_api_key_id');
+      else sessionStorage.setItem('ubsblast_api_key_id', 'key-b');
       await importTurn(() => {
         if (stage === 'file-read') read.resolve(importBody);
         else answer.resolve(json({ imported: true, counts: {}, warnings: [] }));
       });
       const canceled = { ...importEffects(prompts), migrating: view.result.current.migrating };
-      sessionStorage.setItem('openwa_api_key_id', 'key-b');
+      sessionStorage.setItem('ubsblast_api_key_id', 'key-b');
       const fresh = { tables: { dummyRows: [{ label: 'fresh-B-selection' }] } };
       await importTurn(() => {
         void view.result.current.importBackup(backupFile(fresh));

@@ -180,7 +180,7 @@ export class DeliveryPreflight {
       }
       // Re-assert EVERY identity field after the (untrusted) hook chain. A hook may rewrite data,
       // but event/sessionId/timestamp and the dedupe ids must remain the server's values: the
-      // receiver verifies the signature over this body and compares it against the X-OpenWA-*
+      // receiver verifies the signature over this body and compares it against the X-UbsBlast-*
       // headers, and failure records are filed by these fields: a rewritten sessionId/event
       // misfiles them across sessions.
       finalPayload.event = event;

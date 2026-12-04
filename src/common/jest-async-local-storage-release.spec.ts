@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 
 // Read before anything below loads the module: only the jest setup file can have installed it by now.
-const installedForThisFile = Symbol.for('openwa.test.usedAsyncLocalStorage') in AsyncLocalStorage.prototype;
+const installedForThisFile = Symbol.for('ubsblast.test.usedAsyncLocalStorage') in AsyncLocalStorage.prototype;
 
 /**
  * On Node 22 an AsyncLocalStorage that has run stays in a process-wide list that every new async resource walks, until

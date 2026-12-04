@@ -1673,7 +1673,7 @@ export class WebhookDeliveryService implements OnModuleInit, OnModuleDestroy {
       // Fallback: deliver directly when the queue add failed (Redis not connected yet, or down with the
       // producer's enableOfflineQueue:false). This is at-least-once — if add() actually reached
       // Redis before rejecting, the queued job AND this fallback may both POST. Both paths carry the
-      // same X-OpenWA-Idempotency-Key / X-OpenWA-Delivery-Id, so a conformant receiver dedupes.
+      // same X-UbsBlast-Idempotency-Key / X-UbsBlast-Delivery-Id, so a conformant receiver dedupes.
       ctx.signal?.throwIfAborted();
       this.shutdownAbort.signal.throwIfAborted();
       try {

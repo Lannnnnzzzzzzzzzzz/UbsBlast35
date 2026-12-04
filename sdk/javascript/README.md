@@ -1,15 +1,15 @@
-# @rmyndharis/openwa
+# @ubsblast/ubsblast
 
-This document describes SDK 0.16.0. `messages.sendAlbum` requires OpenWA 0.34.0 or later. The `deniedPermissions` field of the `auth()` response requires OpenWA 0.33.0 or later. The idempotency key parameter on `messages.clickButton` requires OpenWA 0.32.0 or later, and `SessionStatsOverview.memoryUsage` is optional starting in OpenWA 0.32.0. The `phone` field of a chat summary requires OpenWA 0.31.0 or later. The `linkPreview` key of a session's config requires OpenWA 0.30.3 or later. `messages.receipts` requires OpenWA 0.28.0 or later. `contacts.lid` requires OpenWA 0.27.1 or later. `groups.setMemberLabel`, the `match` key of the search query, and the `thumbnailUrl` and `thumbnailBase64` fields of `customLinkPreview` require OpenWA 0.27.0 or later. Send idempotency, webhook failure redrive, message-window filters, poll choices, last-message types, and the `event.response` webhook event name require OpenWA 0.25.0 or later. The `message.receipt` and `poll.vote` webhook event names require OpenWA 0.26.0 or later.
+This document describes SDK 0.16.0. `messages.sendAlbum` requires UbsBlast 0.34.0 or later. The `deniedPermissions` field of the `auth()` response requires UbsBlast 0.33.0 or later. The idempotency key parameter on `messages.clickButton` requires UbsBlast 0.32.0 or later, and `SessionStatsOverview.memoryUsage` is optional starting in UbsBlast 0.32.0. The `phone` field of a chat summary requires UbsBlast 0.31.0 or later. The `linkPreview` key of a session's config requires UbsBlast 0.30.3 or later. `messages.receipts` requires UbsBlast 0.28.0 or later. `contacts.lid` requires UbsBlast 0.27.1 or later. `groups.setMemberLabel`, the `match` key of the search query, and the `thumbnailUrl` and `thumbnailBase64` fields of `customLinkPreview` require UbsBlast 0.27.0 or later. Send idempotency, webhook failure redrive, message-window filters, poll choices, last-message types, and the `event.response` webhook event name require UbsBlast 0.25.0 or later. The `message.receipt` and `poll.vote` webhook event names require UbsBlast 0.26.0 or later.
 
-Official JavaScript/TypeScript SDK for [OpenWA](https://github.com/rmyndharis/OpenWA), the open-source WhatsApp API Gateway. OpenWA is an independent project, not affiliated with or endorsed by WhatsApp or Meta.
+Official JavaScript/TypeScript SDK for [UbsBlast](https://github.com/Lannnnnzzzzzzzzzzz/UbsBlast35), the open-source WhatsApp API Gateway. UbsBlast is an independent project, not affiliated with or endorsed by WhatsApp or Meta.
 
 Ships dual CJS + ESM builds with bundled type declarations.
 
 ## Install
 
 ```bash
-npm install @rmyndharis/openwa
+npm install @ubsblast/ubsblast
 ```
 
 Requires Node.js >= 18 (relies on the global `fetch`).
@@ -17,9 +17,9 @@ Requires Node.js >= 18 (relies on the global `fetch`).
 ## Usage
 
 ```typescript
-import { OpenWAClient } from '@rmyndharis/openwa';
+import { UbsBlastClient } from '@ubsblast/ubsblast';
 
-const client = new OpenWAClient({
+const client = new UbsBlastClient({
   baseUrl: 'https://your-gateway.example.com',
   apiKey: 'owa_k1_…',
 });
@@ -33,12 +33,12 @@ await client.sessions.start(session.id);
 // then wait for status 'ready'. An unlinked session answers the send with 409.
 const result = await client.messages.sendText(session.id, {
   chatId: '628123456789@c.us',
-  text: 'Hello from the OpenWA SDK!',
+  text: 'Hello from the UbsBlast SDK!',
 });
 console.log(result.messageId);
 ```
 
-CommonJS consumers use `require('@rmyndharis/openwa')` identically.
+CommonJS consumers use `require('@ubsblast/ubsblast')` identically.
 
 For an endpoint the SDK does not wrap, call `client.request({ method, path, query, body })`, which
 takes an `Idempotency-Key` as its second argument, or `client.requestBytes(...)` for a binary response body. A
@@ -52,11 +52,11 @@ slashes, such as `../x`, is refused the same way.
 
 ## Errors
 
-Non-2xx responses throw a typed `OpenWAApiError` subclass (`OpenWAAuthError`,
-`OpenWAForbiddenError`, `OpenWANotFoundError`, `OpenWAConflictError`,
-`OpenWARateLimitError`, `OpenWANotImplementedError`,
-`OpenWAServiceUnavailableError` for 503), each carrying `.status` and the parsed
-`.body`. Timeouts throw `OpenWATimeoutError`, though the gateway may still
+Non-2xx responses throw a typed `UbsBlastApiError` subclass (`UbsBlastAuthError`,
+`UbsBlastForbiddenError`, `UbsBlastNotFoundError`, `UbsBlastConflictError`,
+`UbsBlastRateLimitError`, `UbsBlastNotImplementedError`,
+`UbsBlastServiceUnavailableError` for 503), each carrying `.status` and the parsed
+`.body`. Timeouts throw `UbsBlastTimeoutError`, though the gateway may still
 complete the request: retry a send only with the same `Idempotency-Key`. The SDK
 does **not** retry — wrap calls with your own backoff if needed. 503 means the gateway could not complete
 the request right now: the path to WhatsApp failed, the gateway is draining or
@@ -90,7 +90,7 @@ answers 502 or 504, and a 503 from the owner itself is relayed unchanged.
 ## Receiving webhooks
 
 A webhook configured with a secret signs each delivery in its
-`X-OpenWA-Signature` header. Check it with `verifyWebhookSignature` against the
+`X-UbsBlast-Signature` header. Check it with `verifyWebhookSignature` against the
 raw request body, exactly as received, and parse the JSON only after the check
 passes: a re-serialized body can differ byte for byte and will not verify. The
 helper resolves `false` (never throws) for a missing, malformed or non-matching
@@ -98,12 +98,12 @@ signature. `WebhookDelivery` types the parsed body.
 
 ```typescript
 import express from 'express';
-import { verifyWebhookSignature, type WebhookDelivery } from '@rmyndharis/openwa';
+import { verifyWebhookSignature, type WebhookDelivery } from '@ubsblast/ubsblast';
 
 const app = express();
 
-app.post('/openwa/webhook', express.raw({ type: 'application/json' }), async (req, res) => {
-  if (!(await verifyWebhookSignature(req.body, req.get('X-OpenWA-Signature'), secret))) {
+app.post('/ubsblast/webhook', express.raw({ type: 'application/json' }), async (req, res) => {
+  if (!(await verifyWebhookSignature(req.body, req.get('X-UbsBlast-Signature'), secret))) {
     return res.status(401).send('Invalid signature');
   }
   const delivery = JSON.parse(req.body.toString('utf8')) as WebhookDelivery;
@@ -112,11 +112,11 @@ app.post('/openwa/webhook', express.raw({ type: 'application/json' }), async (re
 });
 ```
 
-The signature covers the raw JSON body only (not `X-OpenWA-*` headers, which
+The signature covers the raw JSON body only (not `X-UbsBlast-*` headers, which
 are unsigned) and carries no timestamp, so a captured delivery still verifies
 when it is sent again. Always deduplicate on `delivery.idempotencyKey` and
 route on `delivery.event` from the verified JSON payload rather than trusting
-the unsigned `X-OpenWA-Idempotency-Key` or `X-OpenWA-Event` headers: the
+the unsigned `X-UbsBlast-Idempotency-Key` or `X-UbsBlast-Event` headers: the
 gateway's own retries and an operator's redrive of a failed delivery reuse
 `delivery.idempotencyKey`, so a key you have already handled is the same event
 arriving again.
@@ -132,11 +132,11 @@ automatically. Nothing long-lived exists to leak, expire, or migrate when
 2FA-bypass tokens lose direct publish in January 2027.
 
 One-time setup, required **before** the first tag — on npmjs.com, open the
-package settings for `@rmyndharis/openwa` and add a Trusted Publisher:
+package settings for `@ubsblast/ubsblast` and add a Trusted Publisher:
 
 - Provider: **GitHub Actions**
-- Organization: `rmyndharis`
-- Repository: `OpenWA`
+- Organization: `Lannnnnzzzzzzzzzzz`
+- Repository: `UbsBlast`
 - Workflow filename: `js-sdk-release.yml` (the extension is part of the value)
 
 There are no repository secrets to add. Until the trusted publisher exists npm
@@ -159,7 +159,7 @@ Cutting a release:
 
 ## Send idempotency
 
-The example below requires SDK 0.6.0 or later and OpenWA 0.25.0 or later. SDK 0.5.1 does not expose this per-send key argument.
+The example below requires SDK 0.6.0 or later and UbsBlast 0.25.0 or later. SDK 0.5.1 does not expose this per-send key argument.
 
 Supply a unique caller-owned key for one logical send and reuse it when retrying that same call. Keys contain 1-255 visible ASCII characters; unrelated calls must use different keys. The SDK forwards the key without changing its retry policy or generating one automatically.
 

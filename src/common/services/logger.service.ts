@@ -28,7 +28,7 @@ export interface LogContext {
 // careless `logger.info('…', { password })` can't leak a credential. Matches the key NAME only
 // (case-insensitive), never the value's content, to avoid false positives on innocuous fields.
 const SECRET_KEY_PATTERN =
-  /password|passwd|secret|token|api[-_]?key|authorization|credential|pepper|private[-_]?key|(?:set[-_]?)?cookie|proxy[-_]?url|x-openwa-forwarded-sig/i;
+  /password|passwd|secret|token|api[-_]?key|authorization|credential|pepper|private[-_]?key|(?:set[-_]?)?cookie|proxy[-_]?url|x-ubsblast-forwarded-sig/i;
 
 // Metadata is copied whole down to this depth, however wide, which is where it normally lives; only REDACT_MAX_ENTRIES
 // bounds that part. Below it one copy takes at most REDACT_DEEP_NODES more objects and arrays and writes the rest as
@@ -436,8 +436,8 @@ export class LoggerService implements NestLoggerService {
   }
 
   // Render a single entry as a human-readable line in the same shape NestJS's ConsoleLogger uses
-  // (so it lines up with the framework's own output), but tagged honestly as [OpenWA]:
-  //   [OpenWA] 1896  - 25/06/2026, 4:59:22 PM     LOG [AuthService] API Docs: … sessionId=abc
+  // (so it lines up with the framework's own output), but tagged honestly as [UbsBlast]:
+  //   [UbsBlast] 1896  - 25/06/2026, 4:59:22 PM     LOG [AuthService] API Docs: … sessionId=abc
   private formatPretty(level: LogLevel, entry: Record<string, unknown>): string {
     const useColor = LoggerService.colorEnabled();
     const paint = (code: string, text: string): string => (useColor ? `${code}${text}${ANSI.reset}` : text);
@@ -456,7 +456,7 @@ export class LoggerService implements NestLoggerService {
       .join(' ');
 
     let line =
-      `${paint(levelColor, `[OpenWA] ${process.pid}  -`)} ${timestamp} ` +
+      `${paint(levelColor, `[UbsBlast] ${process.pid}  -`)} ${timestamp} ` +
       `${paint(levelColor, label)} ${paint(ANSI.yellow, `[${contextName}]`)} ${paint(levelColor, message)}`;
 
     if (meta) {

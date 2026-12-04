@@ -86,9 +86,9 @@ describe('BaileysLifecycle key store', () => {
   it('hands every socket it builds a key cache of its own', async () => {
     const noCallback = (): undefined => undefined;
     const host = {
-      authPath: '/nonexistent/openwa-key-cache-spec/session-1',
+      authPath: '/nonexistent/ubsblast-key-cache-spec/session-1',
       logger: { log: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() },
-      config: { sessionId: 'session-1', dbSessionId: 'session-1', authDir: '/nonexistent/openwa-key-cache-spec' },
+      config: { sessionId: 'session-1', dbSessionId: 'session-1', authDir: '/nonexistent/ubsblast-key-cache-spec' },
       liveCalls: new Map(),
       getOnStateChanged: noCallback,
       getOnError: noCallback,

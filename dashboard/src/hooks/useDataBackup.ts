@@ -57,7 +57,7 @@ export function useDataBackup(): DataBackup {
       const url = URL.createObjectURL(backup);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `openwa-backup-${/^\s*\{\s*"exportedAt"\s*:\s*"(\d{4}-\d{2}-\d{2})/.exec(head)?.[1] ?? 'data'}.json`;
+      a.download = `ubsblast-backup-${/^\s*\{\s*"exportedAt"\s*:\s*"(\d{4}-\d{2}-\d{2})/.exec(head)?.[1] ?? 'data'}.json`;
       a.click();
       scheduleObjectUrlRevoke(url);
 

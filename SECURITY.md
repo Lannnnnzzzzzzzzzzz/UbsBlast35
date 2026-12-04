@@ -1,6 +1,6 @@
 # Security Policy
 
-OpenWA is a self-hosted WhatsApp API gateway. It handles API-key authentication,
+UbsBlast is a self-hosted WhatsApp API gateway. It handles API-key authentication,
 WhatsApp session credentials, message data, and — optionally — access to the Docker
 socket. Security matters here, and we appreciate responsible disclosure.
 
@@ -21,8 +21,8 @@ lines receive no backports — please upgrade older deployments.
 Report it privately through either channel:
 
 - **GitHub Security Advisories** (preferred) — open a private report at
-  <https://github.com/rmyndharis/OpenWA/security/advisories/new>
-- **Email** — yudhi@rmyndharis.com
+  <https://github.com/Lannnnnzzzzzzzzzzz/UbsBlast35/security/advisories/new>
+- **Email** — yudhi@Lannnnnzzzzzzzzzzz.com
 
 Please include, where possible:
 
@@ -38,13 +38,13 @@ Please include, where possible:
 
 ## Hardening notes for operators
 
-OpenWA already ships several hardening measures: API-key auth with roles
+UbsBlast already ships several hardening measures: API-key auth with roles
 (ADMIN / OPERATOR / VIEWER), optional outbound webhook SSRF protection, a production
 CORS policy (wildcard origins refused in production), request body-size limits, a
 non-root application container, path-containment checks on storage import/export,
 and a Docker socket-proxy as the sole gateway to the Docker daemon.
 
-When exposing OpenWA, please review the security-relevant configuration documented in
+When exposing UbsBlast, please review the security-relevant configuration documented in
 the README and `docs/` — in particular `CORS_ORIGINS`, `ALLOW_DEV_API_KEY`,
 `ENABLE_SWAGGER`, `WEBHOOK_SSRF_PROTECT`, `BODY_SIZE_LIMIT`, and the Docker proxy setup.
 Never expose the dashboard/API to the public internet with the development API key
@@ -62,7 +62,7 @@ new value. The Helm chart does not set `ENABLE_SWAGGER`.
 
 ### Plugins are full host trust — by design
 
-Installing or enabling a plugin is executing third-party code on the host that runs OpenWA.
+Installing or enabling a plugin is executing third-party code on the host that runs UbsBlast.
 This is inherent to what a plugin IS here: the sandbox (a `worker_threads` isolate with a
 capped heap, an allowlisted environment, a deny-by-default network manifest for
 `ctx.net.fetch`, and a capability router with per-call timeouts) contains a buggy or
@@ -81,8 +81,8 @@ The compensating gates on the install path:
 - the package manifest is strictly validated and symlink traps are detected at unpack.
 
 If you operate a fleet of plugins you do not fully trust, do not install them into the
-OpenWA process — run them in a separate container/VM with an OS-level sandbox and reach
-OpenWA over the API like any other client.
+UbsBlast process — run them in a separate container/VM with an OS-level sandbox and reach
+UbsBlast over the API like any other client.
 
 ### Docker socket proxy - scope and residual risk
 
@@ -93,7 +93,7 @@ is explicitly set. In the bundled `docker-compose.yml`, the `docker-proxy` sidec
 from a default `docker compose up`. When opted in (`DOCKER_HOST=tcp://docker-proxy:2375` with
 `docker compose --profile docker-proxy up -d`), the proxy runs hardened (`read_only: true`,
 `cap_drop: [ALL]`, `no-new-privileges:true`, `mem_limit: 128m`, `pids_limit: 64`) on an
-isolated `internal: true` Compose network that only `openwa-api` joins, enabling only the
+isolated `internal: true` Compose network that only `ubsblast-api` joins, enabling only the
 endpoint families the built-in datastore orchestration needs (`CONTAINERS`, `IMAGES`, `VOLUMES`,
 `PING`) plus its single `POST` method switch.
 
@@ -108,11 +108,11 @@ it as one:
   bind-mount, which is host-root-equivalent.
 
 Mitigations in place: the proxy is off by default (opt-in via the `docker-proxy` Compose
-profile), unreachable except from `openwa-api` when enabled (dedicated `internal: true`
-network; any plugin loaded into `openwa-api` shares that reach), the orchestration endpoints
+profile), unreachable except from `ubsblast-api` when enabled (dedicated `internal: true`
+network; any plugin loaded into `ubsblast-api` shares that reach), the orchestration endpoints
 require an unscoped ADMIN-role API key, both teardown and start are constrained to the three
 managed profiles (`postgres`, `redis`, `minio`; non-managed names are dropped before reaching
-`DockerService`), and OpenWA itself never issues deletes (profile teardown is stop-only). If
+`DockerService`), and UbsBlast itself never issues deletes (profile teardown is stop-only). If
 you do not use the built-in datastore orchestration (Dashboard > Infrastructure built-in
 toggles), leave the `docker-proxy` profile disabled and `DOCKER_HOST` unset; `DockerService`
 then stays disabled with no background retry traffic and orchestration degrades gracefully.
@@ -159,7 +159,7 @@ When `SESSION_PROXY_URL_FETCH=true` (the default) and a session is configured wi
 an `http://` or `https://` `proxyUrl`, caller-supplied URL fetches (outbound media
 URLs, `POST /api/sessions/:sessionId/media/convert/voice|video`, and text link
 previews) are forwarded through the proxy, which performs its own hostname DNS
-resolution. OpenWA's SSRF guard still pre-validates the URL before issuing the
+resolution. UbsBlast's SSRF guard still pre-validates the URL before issuing the
 request, but it cannot pin the proxy's DNS resolution, so a DNS rebinding record
 or a split-horizon internal DNS name can resolve to an internal host on the proxy
 side.
@@ -169,7 +169,7 @@ session proxy, enforce proxy-side egress ACLs that deny loopback (`127.0.0.0/8`,
 `::1`), RFC 1918 private networks (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`),
 link-local and cloud metadata addresses (`169.254.0.0/16`, including
 `169.254.169.254`, and `fe80::/10`), and IPv6 unique-local ranges (`fc00::/7`).
-Alternatively, use a SOCKS proxy (`socks4://` or `socks5://`), where OpenWA
+Alternatively, use a SOCKS proxy (`socks4://` or `socks5://`), where UbsBlast
 resolves and pins the validated IP before dialing through the proxy, or set
 `SESSION_PROXY_URL_FETCH=false` so caller-supplied URL fetches bypass the proxy
-and use OpenWA's direct DNS-pinned SSRF guard.
+and use UbsBlast's direct DNS-pinned SSRF guard.

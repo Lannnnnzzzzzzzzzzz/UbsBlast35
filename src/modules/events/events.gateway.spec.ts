@@ -1691,7 +1691,7 @@ describe('EventsGateway rate limiting', () => {
       const gw = buildCookieGateway();
 
       const missingOrigin = makeCookieSock('ws-no-origin', {
-        cookie: 'openwa_session=tok-1',
+        cookie: 'ubsblast_session=tok-1',
         host: 'wa.example.com',
       });
       await gw.handleConnection(asSocket(missingOrigin));
@@ -1699,7 +1699,7 @@ describe('EventsGateway rate limiting', () => {
       expect(browserSessionService.validateSessionToken).not.toHaveBeenCalled();
 
       const evilOrigin = makeCookieSock('ws-evil-origin', {
-        cookie: 'openwa_session=tok-1',
+        cookie: 'ubsblast_session=tok-1',
         host: 'wa.example.com',
         origin: 'https://evil.example',
       });
@@ -1711,7 +1711,7 @@ describe('EventsGateway rate limiting', () => {
       const downgradeOrigin = makeCookieSock(
         'ws-downgrade-origin',
         {
-          cookie: 'openwa_session=tok-1',
+          cookie: 'ubsblast_session=tok-1',
           host: 'wa.example.com',
           origin: 'http://wa.example.com',
         },
@@ -1726,7 +1726,7 @@ describe('EventsGateway rate limiting', () => {
         const crossSite = makeCookieSock(
           `ws-${site}`,
           {
-            cookie: 'openwa_session=tok-1',
+            cookie: 'ubsblast_session=tok-1',
             host: 'wa.example.com',
             origin: 'https://wa.example.com',
             'sec-fetch-site': site,
@@ -1739,7 +1739,7 @@ describe('EventsGateway rate limiting', () => {
 
       // Origin-less polling handshake with Sec-Fetch-Site: same-origin but foreign/downgraded Referer is refused.
       const foreignReferer = makeCookieSock('ws-foreign-referer', {
-        cookie: 'openwa_session=tok-1',
+        cookie: 'ubsblast_session=tok-1',
         host: 'wa.example.com',
         'sec-fetch-site': 'same-origin',
         referer: 'https://evil.example/sessions',
@@ -1750,7 +1750,7 @@ describe('EventsGateway rate limiting', () => {
       const downgradedReferer = makeCookieSock(
         'ws-downgraded-referer',
         {
-          cookie: 'openwa_session=tok-1',
+          cookie: 'ubsblast_session=tok-1',
           host: 'wa.example.com',
           referer: 'http://wa.example.com/sessions',
         },
@@ -1781,7 +1781,7 @@ describe('EventsGateway rate limiting', () => {
 
       // Modern browser HTTP long-polling GET omits Origin and sends Sec-Fetch-Site: same-origin + Referer.
       const pollingWithReferer = makeCookieSock('ws-poll-sfs-ref', {
-        cookie: 'openwa_session=tok-poll',
+        cookie: 'ubsblast_session=tok-poll',
         host: '127.0.0.1:2785',
         'sec-fetch-site': 'same-origin',
         referer: 'http://127.0.0.1:2785/sessions',
@@ -1792,7 +1792,7 @@ describe('EventsGateway rate limiting', () => {
 
       // Modern browser with Referrer-Policy: no-referrer omits both Origin and Referer, sending Sec-Fetch-Site: same-origin.
       const pollingNoReferer = makeCookieSock('ws-poll-sfs-only', {
-        cookie: 'openwa_session=tok-poll',
+        cookie: 'ubsblast_session=tok-poll',
         host: '127.0.0.1:2785',
         'sec-fetch-site': 'same-origin',
       });
@@ -1801,7 +1801,7 @@ describe('EventsGateway rate limiting', () => {
 
       // Older browser without Fetch Metadata omits Origin and Sec-Fetch-Site, sending same-origin Referer.
       const legacyPolling = makeCookieSock('ws-poll-legacy-ref', {
-        cookie: 'openwa_session=tok-poll',
+        cookie: 'ubsblast_session=tok-poll',
         host: 'wa.example.com',
         referer: 'https://wa.example.com/sessions',
       });
@@ -1833,7 +1833,7 @@ describe('EventsGateway rate limiting', () => {
       const sock = makeCookieSock(
         'ws-ok',
         {
-          cookie: 'openwa_session=tok-1',
+          cookie: 'ubsblast_session=tok-1',
           host: 'wa.example.com:443',
           origin: 'https://wa.example.com',
         },
@@ -1867,7 +1867,7 @@ describe('EventsGateway rate limiting', () => {
         const plainHttpBehindTlsProxy = makeCookieSock(
           'ws-tls-proxy-default',
           {
-            cookie: 'openwa_session=tok-1',
+            cookie: 'ubsblast_session=tok-1',
             host: 'wa.example.com',
             origin: 'https://wa.example.com',
           },
@@ -1880,8 +1880,8 @@ describe('EventsGateway rate limiting', () => {
         const proxiedSock = makeCookieSock(
           'ws-proxied',
           {
-            cookie: 'openwa_session=tok-1',
-            host: 'openwa-backend:2785',
+            cookie: 'ubsblast_session=tok-1',
+            host: 'ubsblast-backend:2785',
             'x-forwarded-host': 'public.example.com:443',
             'x-forwarded-proto': 'http, https',
             origin: 'https://public.example.com',
@@ -1895,7 +1895,7 @@ describe('EventsGateway rate limiting', () => {
         const proxiedDowngradeSock = makeCookieSock(
           'ws-proxied-downgrade',
           {
-            cookie: 'openwa_session=tok-1',
+            cookie: 'ubsblast_session=tok-1',
             host: 'wa.example.com',
             'x-forwarded-proto': 'https',
             origin: 'http://wa.example.com',
@@ -1936,7 +1936,7 @@ describe('EventsGateway rate limiting', () => {
       const sock = makeCookieSock(
         'ws-sweep',
         {
-          cookie: 'openwa_session=tok-99',
+          cookie: 'ubsblast_session=tok-99',
           host: 'wa.example.com',
           origin: 'https://wa.example.com',
         },
@@ -2031,7 +2031,7 @@ describe('EventsGateway rate limiting', () => {
         const sActive = makeCookieSock(
           's-active',
           {
-            cookie: 'openwa_session=t1',
+            cookie: 'ubsblast_session=t1',
             host: 'wa.example.com',
             origin: 'https://wa.example.com',
           },
@@ -2040,7 +2040,7 @@ describe('EventsGateway rate limiting', () => {
         const sRevoked = makeCookieSock(
           's-revoked',
           {
-            cookie: 'openwa_session=t2',
+            cookie: 'ubsblast_session=t2',
             host: 'wa.example.com',
             origin: 'https://wa.example.com',
           },
@@ -2049,7 +2049,7 @@ describe('EventsGateway rate limiting', () => {
         const sExpired = makeCookieSock(
           's-exp',
           {
-            cookie: 'openwa_session=t3',
+            cookie: 'ubsblast_session=t3',
             host: 'wa.example.com',
             origin: 'https://wa.example.com',
           },

@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "ubsblast.fullname" . }}
+  labels:
+    {{- include "ubsblast.labels" . | nindent 4 }}
+data:
+  {{- range $key, $value := .Values.env }}
+  {{ $key }}: {{ include "ubsblast.envValue" $value }}
+  {{- end }}

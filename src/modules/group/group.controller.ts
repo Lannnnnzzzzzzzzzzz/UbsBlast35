@@ -812,7 +812,7 @@ export class GroupController {
     return { success: true, message: 'Group picture removed' };
   }
 
-  // The invite code is a bearer join capability, not read data: it works outside OpenWA and keeps
+  // The invite code is a bearer join capability, not read data: it works outside UbsBlast and keeps
   // working after the key that fetched it is revoked. OPERATOR, like the QR endpoint.
   @Capability(ApiKeyCapability.GROUPS_INVITE)
   @Get(':groupId/invite-code')

@@ -16,7 +16,7 @@ import { WebhookService } from './../src/modules/webhook/webhook.service';
 /**
  * A message whose id the engine could not read is reported with the empty id and still reaches the webhooks (the
  * message pipeline stores it under no id and announces it). Two such messages are two events: each must get its own
- * idempotency key and its own outbox record, or a receiver that deduplicates on `X-OpenWA-Idempotency-Key` keeps the
+ * idempotency key and its own outbox record, or a receiver that deduplicates on `X-UbsBlast-Idempotency-Key` keeps the
  * first and drops the rest, only one of them has a durable replay copy, and the delivery of one message settles the
  * records of another.
  */
@@ -54,7 +54,7 @@ describe('Webhook delivery of messages whose id could not be read (e2e)', () => 
       req.on('data', chunk => (raw += chunk));
       req.on('end', () => {
         received.push({
-          key: req.headers['x-openwa-idempotency-key'] as string | undefined,
+          key: req.headers['x-ubsblast-idempotency-key'] as string | undefined,
           body: JSON.parse(raw || '{}') as Record<string, unknown>,
         });
         res.writeHead(receiverStatus).end();

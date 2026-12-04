@@ -50,7 +50,7 @@ describe('BaileysLifecycle unlink cleanup', () => {
     const chatStateStore = { clearSession: jest.fn().mockResolvedValue(undefined), hideUpTo: jest.fn() };
     const onStoredAccountWipeRefused = jest.fn();
     const host = {
-      authPath: '/nonexistent/openwa-lifecycle-spec/session-sess-1',
+      authPath: '/nonexistent/ubsblast-lifecycle-spec/session-sess-1',
       logger: { log: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() },
       config: { sessionId: 'sess-1', dbSessionId: 'db-1', messageStore, chatStateStore },
       liveCalls: new Map(),
@@ -210,7 +210,7 @@ describe('BaileysLifecycle proxy fetch dispatcher', () => {
   function lifecycle() {
     const noCallback = (): undefined => undefined;
     const host = {
-      authPath: '/nonexistent/openwa-lifecycle-spec/session-sess-1',
+      authPath: '/nonexistent/ubsblast-lifecycle-spec/session-sess-1',
       logger: { log: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() },
       config: {
         sessionId: 'sess-1',
@@ -387,7 +387,7 @@ describe('BaileysLifecycle socket fencing, one-shot remote logout, held chats, a
     const fenceStoredWrites = jest.fn();
     const clearSession = jest.fn().mockResolvedValue(undefined);
     const host = {
-      authPath: '/nonexistent/openwa-lifecycle-fence-spec/session-1',
+      authPath: '/nonexistent/ubsblast-lifecycle-fence-spec/session-1',
       logger: { log: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() },
       config: {
         sessionId: 'sess-fence',
@@ -813,7 +813,7 @@ describe('BaileysLifecycle teardown fencing and dispatcher cleanup', () => {
       close: jest.fn().mockResolvedValue(undefined),
     };
     const host = {
-      authPath: '/nonexistent/openwa-lifecycle-teardown/session-s1',
+      authPath: '/nonexistent/ubsblast-lifecycle-teardown/session-s1',
       logger: { log: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() },
       config: { sessionId: 'sess-fence', dbSessionId: 'db-fence' },
       liveCalls: new Map(),

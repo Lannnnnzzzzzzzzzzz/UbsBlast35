@@ -1,4 +1,4 @@
-package openwa
+package ubsblast
 
 import "time"
 

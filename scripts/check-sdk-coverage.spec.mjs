@@ -62,7 +62,7 @@ function withCopy(fn) {
       'openapi.json',
       'sdk/README.md',
       'sdk/javascript/src',
-      'sdk/python/openwa',
+      'sdk/python/ubsblast',
       'sdk/php/src',
       'sdk/java/src/main',
       'sdk/go',
@@ -157,7 +157,7 @@ test('stale routes in Go and Java fail the coverage gate, including wildcards, p
     restore();
 
     restore = edit(
-      'sdk/java/src/main/java/com/rmyndharis/openwa/resources/CallsResource.java',
+      'sdk/java/src/main/java/com/Lannnnnzzzzzzzzzzz/ubsblast/resources/CallsResource.java',
       '"/reject"',
       '"/reject-stale"',
     );
@@ -174,7 +174,7 @@ test('stale routes in Go and Java fail the coverage gate, including wildcards, p
     restore();
 
     restore = edit(
-      'sdk/java/src/main/java/com/rmyndharis/openwa/resources/CatalogResource.java',
+      'sdk/java/src/main/java/com/Lannnnnzzzzzzzzzzz/ubsblast/resources/CatalogResource.java',
       '"/catalog/products/"',
       '"/catalog/stale-products/"',
     );
@@ -241,7 +241,7 @@ test('stale routes in Go and Java fail the coverage gate, including wildcards, p
 
     // Java local `String` route variables (chained and conditional) must also be caught when stale.
     restore = edit(
-      'sdk/java/src/main/java/com/rmyndharis/openwa/resources/CatalogResource.java',
+      'sdk/java/src/main/java/com/Lannnnnzzzzzzzzzzz/ubsblast/resources/CatalogResource.java',
       'public CatalogInfo info(String sessionId) {\n        return client.request(\n            HttpMethod.GET, "/api/sessions/" + encodeSegment(sessionId) + "/catalog", null, null, CatalogInfo.class);',
       [
         'public CatalogInfo info(String sessionId) {',
@@ -316,7 +316,7 @@ test('sequential +=, overwrite, and mutually exclusive if/else branches avoid in
 
     // Java: sequential +=, p = p + "...", overwrite, if/else += isolation, and early-return isolation.
     restore = edit(
-      'sdk/java/src/main/java/com/rmyndharis/openwa/resources/MediaResource.java',
+      'sdk/java/src/main/java/com/Lannnnnzzzzzzzzzzz/ubsblast/resources/MediaResource.java',
       'public ConvertedMedia convertVideo(String sessionId, ConvertMediaRequest media) {',
       [
         'void sequentialHelpers(String sessionId, ConvertMediaRequest media, boolean flag) throws Exception {',
@@ -431,7 +431,7 @@ test('stale routes inside Go if/else-if/for init clauses, Go free helpers, and J
 
     // Java package-private method with `throws Exception`, `var`, and unbraced `if`/`else`
     restore = edit(
-      'sdk/java/src/main/java/com/rmyndharis/openwa/resources/CatalogResource.java',
+      'sdk/java/src/main/java/com/Lannnnnzzzzzzzzzzz/ubsblast/resources/CatalogResource.java',
       'public CatalogInfo info(String sessionId) {',
       [
         'CatalogInfo packageHelper(String sessionId, boolean flag) throws Exception {',
@@ -488,7 +488,7 @@ test('nested control-flow blocks, try/finally after return, and Java Object reco
 
     // Java: valid try { nested if/else += } finally {} passes with zero false positives.
     restore = edit(
-      'sdk/java/src/main/java/com/rmyndharis/openwa/resources/MediaResource.java',
+      'sdk/java/src/main/java/com/Lannnnnzzzzzzzzzzz/ubsblast/resources/MediaResource.java',
       'public ConvertedMedia convertVideo(String sessionId, ConvertMediaRequest media) {',
       [
         'void tryNestedHelper(String sessionId, ConvertMediaRequest media, boolean flag) {',
@@ -543,7 +543,7 @@ test('nested control-flow blocks, try/finally after return, and Java Object reco
 
     // Java: try/catch both terminating still evaluates calls & locals inside finally, and `Object record` param is scanned.
     restore = edit(
-      'sdk/java/src/main/java/com/rmyndharis/openwa/resources/CatalogResource.java',
+      'sdk/java/src/main/java/com/Lannnnnzzzzzzzzzzz/ubsblast/resources/CatalogResource.java',
       'public CatalogInfo info(String sessionId) {',
       [
         'CatalogInfo finallyHelper(String sessionId, boolean throwIt) {',
@@ -638,7 +638,7 @@ test('a PHP list method that stops forwarding its caller array fails like a drop
 test('a query type behind a wrapper is read through it', () => {
   withCopy(({ edit, run }) => {
     edit(
-      'sdk/python/openwa/resources/messages.py',
+      'sdk/python/ubsblast/resources/messages.py',
       'query: ListMessagesQuery | None = None) -> MessageListResponse:',
       'query: Optional[ListMessagesQuery] = None) -> MessageListResponse:',
     );

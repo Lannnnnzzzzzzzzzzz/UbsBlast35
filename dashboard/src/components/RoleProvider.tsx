@@ -14,46 +14,46 @@ export function RoleProvider({ children }: { children: ReactNode }) {
   const [role, setRoleState] = useState<UserRole | null>(() => {
     // Older builds kept the role in localStorage, shared by every tab. A tab that already holds an
     // active session id but no role of its own adopts that copy until GET /auth/session answers.
-    const legacy = localStorage.getItem('openwa_user_role');
-    if (legacy && !sessionStorage.getItem('openwa_user_role') && getActiveApiKeyId()) {
-      sessionStorage.setItem('openwa_user_role', legacy);
+    const legacy = localStorage.getItem('ubsblast_user_role');
+    if (legacy && !sessionStorage.getItem('ubsblast_user_role') && getActiveApiKeyId()) {
+      sessionStorage.setItem('ubsblast_user_role', legacy);
     }
-    const saved = sessionStorage.getItem('openwa_user_role');
+    const saved = sessionStorage.getItem('ubsblast_user_role');
     return (saved as UserRole) || null;
   });
 
   const setRole = useCallback((newRole: UserRole | null) => {
     setRoleState(newRole);
     if (newRole) {
-      sessionStorage.setItem('openwa_user_role', newRole);
+      sessionStorage.setItem('ubsblast_user_role', newRole);
     } else {
-      sessionStorage.removeItem('openwa_user_role');
+      sessionStorage.removeItem('ubsblast_user_role');
     }
   }, []);
 
   // Kept beside the role because GET /infra/engines/current is admin-only: the session response is
   // the one place every role learns which engine it is talking to.
-  const [engineType, setEngineTypeState] = useState<string | null>(() => sessionStorage.getItem('openwa_engine_type'));
+  const [engineType, setEngineTypeState] = useState<string | null>(() => sessionStorage.getItem('ubsblast_engine_type'));
 
   const setEngineType = useCallback((newEngineType: string | null) => {
     setEngineTypeState(newEngineType);
     if (newEngineType) {
-      sessionStorage.setItem('openwa_engine_type', newEngineType);
+      sessionStorage.setItem('ubsblast_engine_type', newEngineType);
     } else {
-      sessionStorage.removeItem('openwa_engine_type');
+      sessionStorage.removeItem('ubsblast_engine_type');
     }
   }, []);
 
   // Session-scoped keys are refused on the cross-session routes (e.g. /stats/overview) whatever their
   // role, so the UI needs the scope beside the role to avoid sending them.
-  const [scoped, setScopedState] = useState(() => sessionStorage.getItem('openwa_key_scoped') === 'true');
+  const [scoped, setScopedState] = useState(() => sessionStorage.getItem('ubsblast_key_scoped') === 'true');
 
   const setScoped = useCallback((newScoped: boolean) => {
     setScopedState(newScoped);
     if (newScoped) {
-      sessionStorage.setItem('openwa_key_scoped', 'true');
+      sessionStorage.setItem('ubsblast_key_scoped', 'true');
     } else {
-      sessionStorage.removeItem('openwa_key_scoped');
+      sessionStorage.removeItem('ubsblast_key_scoped');
     }
   }, []);
 

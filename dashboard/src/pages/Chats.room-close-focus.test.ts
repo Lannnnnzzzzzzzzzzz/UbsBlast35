@@ -107,9 +107,9 @@ before(async () => {
     if (path.endsWith('/chats/read')) return Promise.resolve(json({ success: true }));
     return Promise.resolve(json({ message: `unstubbed ${path}` }, 404));
   }) as typeof fetch;
-  window.sessionStorage.setItem('openwa_user_role', 'admin');
-  window.sessionStorage.setItem('openwa_engine_type', 'whatsapp-web.js');
-  window.sessionStorage.setItem('openwa_api_key_id', 'test-key');
+  window.sessionStorage.setItem('ubsblast_user_role', 'admin');
+  window.sessionStorage.setItem('ubsblast_engine_type', 'whatsapp-web.js');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'test-key');
   const { i18nReady } = await import('../i18n/index.ts');
   await i18nReady;
   rtl = await import('@testing-library/react');
@@ -129,7 +129,7 @@ afterEach(async () => {
   queries.clear();
   client = undefined;
   deleted = false;
-  window.sessionStorage.setItem('openwa_user_role', 'admin');
+  window.sessionStorage.setItem('ubsblast_user_role', 'admin');
 });
 
 after(() => {
@@ -360,7 +360,7 @@ test('a double click that opens a chat leaves focus in the message field', async
 });
 
 test('a read-only key, whose message field is disabled, keeps focus on the row it clicked', async () => {
-  window.sessionStorage.setItem('openwa_user_role', 'viewer');
+  window.sessionStorage.setItem('ubsblast_user_role', 'viewer');
   const container = await renderChats();
   pressRow('Alice', 'mouse');
   await rtl.screen.findByRole('heading', { name: 'Alice' });

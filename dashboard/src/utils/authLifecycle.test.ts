@@ -112,11 +112,11 @@ test('isUserRole accepts exactly the three known roles', () => {
 // saved key). Harness mirrors Infrastructure.test.ts: jsdom globals, a fetch stub recording every
 // call, i18n catalogues awaited before render. App brings its own providers, so no wrapper here.
 
-const LEGACY_KEY = 'openwa_api_key';
-const ACTOR_ID_KEY = 'openwa_api_key_id';
-const ROLE_KEY = 'openwa_user_role';
-const ENGINE_KEY = 'openwa_engine_type';
-const SCOPED_KEY = 'openwa_key_scoped';
+const LEGACY_KEY = 'ubsblast_api_key';
+const ACTOR_ID_KEY = 'ubsblast_api_key_id';
+const ROLE_KEY = 'ubsblast_user_role';
+const ENGINE_KEY = 'ubsblast_engine_type';
+const SCOPED_KEY = 'ubsblast_key_scoped';
 
 interface FetchCall {
   method: string;
@@ -394,7 +394,7 @@ test('cross-tab auth sync clears a sibling tab on logout without sending a secon
   // Simulate another tab broadcasting a secret-free logout sync event via storage event.
   window.dispatchEvent(
     new StorageEvent('storage', {
-      key: 'openwa_auth_sync',
+      key: 'ubsblast_auth_sync',
       newValue: JSON.stringify({ type: 'logout', at: Date.now() }),
     }),
   );
@@ -412,7 +412,7 @@ test('cross-tab auth sync clears a sibling tab on logout without sending a secon
   sessionBody = { valid: true, role: 'admin', engineType: 'baileys', apiKeyId: 'key-admin-2' };
   window.dispatchEvent(
     new StorageEvent('storage', {
-      key: 'openwa_auth_sync',
+      key: 'ubsblast_auth_sync',
       newValue: JSON.stringify({ type: 'login', apiKeyId: 'key-admin-2', at: Date.now() + 1 }),
     }),
   );
@@ -427,7 +427,7 @@ test('cross-tab auth sync clears a sibling tab on logout without sending a secon
   sessionBody = { valid: true, role: 'viewer', engineType: 'baileys', apiKeyId: 'key-admin-2' };
   window.dispatchEvent(
     new StorageEvent('storage', {
-      key: 'openwa_auth_sync',
+      key: 'ubsblast_auth_sync',
       newValue: JSON.stringify({ type: 'login', apiKeyId: 'key-admin-2', at: Date.now() + 2 }),
     }),
   );

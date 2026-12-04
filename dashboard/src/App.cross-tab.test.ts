@@ -66,8 +66,8 @@ test('cross-tab login event clears previous session and enters hydrating spinner
     return Promise.resolve(json([]));
   }) as typeof fetch;
 
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-admin-1');
-  window.sessionStorage.setItem('openwa_user_role', 'admin');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-admin-1');
+  window.sessionStorage.setItem('ubsblast_user_role', 'admin');
   window.history.replaceState(null, '', '/logs');
   rtl.render(createElement(App));
   await rtl.screen.findByRole('link', { name: 'API Keys' });
@@ -121,8 +121,8 @@ test('hydrateFromServer clears cached actor state when re-authenticating as anot
     return Promise.resolve(json([]));
   }) as typeof fetch;
 
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-admin-1');
-  window.sessionStorage.setItem('openwa_user_role', 'admin');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-admin-1');
+  window.sessionStorage.setItem('ubsblast_user_role', 'admin');
   window.history.replaceState(null, '', '/sessions');
   const firstView = rtl.render(createElement(App));
   await rtl.screen.findByText('Secret Actor One Session');
@@ -133,8 +133,8 @@ test('hydrateFromServer clears cached actor state when re-authenticating as anot
   sessionList = [{ id: 's-actor-2', name: 'Public Actor Two Session', status: 'ready', phone: '2' }];
 
   // Restore sessionStorage stale key metadata as if the cookie changed before reload without a login event.
-  window.sessionStorage.setItem('openwa_api_key_id', 'key-admin-1');
-  window.sessionStorage.setItem('openwa_user_role', 'admin');
+  window.sessionStorage.setItem('ubsblast_api_key_id', 'key-admin-1');
+  window.sessionStorage.setItem('ubsblast_user_role', 'admin');
   window.history.replaceState(null, '', '/sessions');
   rtl.render(createElement(App));
 

@@ -15,7 +15,7 @@ before(async () => {
 });
 
 afterEach(() => {
-  document.head.querySelectorAll('meta[name="openwa-csp-nonce"]').forEach(el => el.remove());
+  document.head.querySelectorAll('meta[name="ubsblast-csp-nonce"]').forEach(el => el.remove());
 });
 
 test('config-UI CSP restricts images to same-origin or inline data:', () => {
@@ -75,18 +75,18 @@ test('hardenConfigUiHtml stamps nonce on inline scripts and skips HTML src and S
   assert.equal(firstHeadEl?.content, CONFIG_UI_CSP);
 });
 
-test('hardenConfigUiHtml reads openwa-csp-nonce meta when nonce arg is omitted and skips placeholder or blank', () => {
+test('hardenConfigUiHtml reads ubsblast-csp-nonce meta when nonce arg is omitted and skips placeholder or blank', () => {
   const source = '<html><body><script id="s">1</script></body></html>';
 
   const meta = document.createElement('meta');
-  meta.name = 'openwa-csp-nonce';
+  meta.name = 'ubsblast-csp-nonce';
   meta.content = 'meta-nonce-1';
   document.head.appendChild(meta);
 
   const fromMeta = new DOMParser().parseFromString(hardenConfigUiHtml(source), 'text/html');
   assert.equal(fromMeta.getElementById('s')?.getAttribute('nonce'), 'meta-nonce-1');
 
-  meta.content = '__OPENWA_CSP_NONCE__';
+  meta.content = '__UBSBLAST_CSP_NONCE__';
   const fromPlaceholder = new DOMParser().parseFromString(hardenConfigUiHtml(source), 'text/html');
   assert.equal(fromPlaceholder.getElementById('s')?.getAttribute('nonce'), null);
   assert.equal(fromPlaceholder.head.firstElementChild?.getAttribute('content'), CONFIG_UI_CSP);

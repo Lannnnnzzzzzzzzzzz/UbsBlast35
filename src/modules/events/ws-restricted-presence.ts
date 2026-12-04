@@ -9,11 +9,11 @@ import {
 } from './redis-io.adapter';
 
 /** Redis set holding node keys that currently serve at least one chat-restricted WebSocket. */
-export const WS_RESTRICTED_NODES_KEY = 'openwa:ws:restricted-nodes';
+export const WS_RESTRICTED_NODES_KEY = 'ubsblast:ws:restricted-nodes';
 /** Per-node lease key prefix refreshed by each node's heartbeat while it holds restricted sockets. */
-export const WS_RESTRICTED_NODE_KEY_PREFIX = 'openwa:ws:restricted-node:';
+export const WS_RESTRICTED_NODE_KEY_PREFIX = 'ubsblast:ws:restricted-node:';
 /** Written before a negative answer is trusted: a Redis that refuses writes cannot hold a node's lease. */
-export const WS_RESTRICTED_PROBE_KEY = 'openwa:ws:restricted-probe';
+export const WS_RESTRICTED_PROBE_KEY = 'ubsblast:ws:restricted-probe';
 /** Lease TTL for one node's presence entry in Redis (3 heartbeats). */
 export const WS_RESTRICTED_TTL_MS = 30_000;
 /** Heartbeat interval that renews a node's lease while it holds restricted sockets. */

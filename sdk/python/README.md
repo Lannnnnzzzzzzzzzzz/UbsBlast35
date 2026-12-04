@@ -1,25 +1,25 @@
-# rmyndharis-openwa
+# Lannnnnzzzzzzzzzzz-ubsblast
 
-This document describes SDK 0.16.0. `messages.send_album` requires OpenWA 0.34.0 or later. The `deniedPermissions` key of the `auth()` response requires OpenWA 0.33.0 or later. The `idempotency_key` parameter on `messages.click_button` requires OpenWA 0.32.0 or later, and `SessionStatsOverview.memoryUsage` is optional starting in OpenWA 0.32.0. The `phone` key of a chat summary requires OpenWA 0.31.0 or later. The `linkPreview` key of a session's config requires OpenWA 0.30.3 or later. `messages.receipts` requires OpenWA 0.28.0 or later. `contacts.lid` requires OpenWA 0.27.1 or later. `groups.set_member_label`, the `match` key of the search query, and the `thumbnailUrl` and `thumbnailBase64` keys of `CustomLinkPreview` require OpenWA 0.27.0 or later. Send idempotency, webhook failure redrive, message-window filters, poll choices, last-message types, and the `event.response` webhook event name require OpenWA 0.25.0 or later. The `message.receipt` and `poll.vote` webhook event names require OpenWA 0.26.0 or later.
+This document describes SDK 0.16.0. `messages.send_album` requires UbsBlast 0.34.0 or later. The `deniedPermissions` key of the `auth()` response requires UbsBlast 0.33.0 or later. The `idempotency_key` parameter on `messages.click_button` requires UbsBlast 0.32.0 or later, and `SessionStatsOverview.memoryUsage` is optional starting in UbsBlast 0.32.0. The `phone` key of a chat summary requires UbsBlast 0.31.0 or later. The `linkPreview` key of a session's config requires UbsBlast 0.30.3 or later. `messages.receipts` requires UbsBlast 0.28.0 or later. `contacts.lid` requires UbsBlast 0.27.1 or later. `groups.set_member_label`, the `match` key of the search query, and the `thumbnailUrl` and `thumbnailBase64` keys of `CustomLinkPreview` require UbsBlast 0.27.0 or later. Send idempotency, webhook failure redrive, message-window filters, poll choices, last-message types, and the `event.response` webhook event name require UbsBlast 0.25.0 or later. The `message.receipt` and `poll.vote` webhook event names require UbsBlast 0.26.0 or later.
 
-Official Python SDK for [OpenWA](https://github.com/rmyndharis/OpenWA), the open-source WhatsApp API Gateway. OpenWA is an independent project, not affiliated with or endorsed by WhatsApp or Meta.
+Official Python SDK for [UbsBlast](https://github.com/Lannnnnzzzzzzzzzzz/UbsBlast35), the open-source WhatsApp API Gateway. UbsBlast is an independent project, not affiliated with or endorsed by WhatsApp or Meta.
 
 A synchronous client built on [httpx](https://www.python-httpx.org/), with bundled type hints (PEP 561).
 
 ## Install
 
 ```bash
-pip install rmyndharis-openwa
+pip install Lannnnnzzzzzzzzzzz-ubsblast
 ```
 
-Requires Python 3.9+. The importable module is `openwa`.
+Requires Python 3.9+. The importable module is `ubsblast`.
 
 ## Usage
 
 ```python
-from openwa import OpenWAClient
+from ubsblast import UbsBlastClient
 
-client = OpenWAClient(
+client = UbsBlastClient(
     base_url="https://your-gateway.example.com",
     api_key="owa_k1_…",
 )
@@ -33,7 +33,7 @@ client.sessions.start(session["id"])
 # then wait for status "ready". An unlinked session answers the send with 409.
 result = client.messages.send_text(session["id"], {
     "chatId": "628123456789@c.us",
-    "text": "Hello from the OpenWA Python SDK!",
+    "text": "Hello from the UbsBlast Python SDK!",
 })
 print(result["messageId"])
 ```
@@ -41,7 +41,7 @@ print(result["messageId"])
 The client is also a context manager (it closes the underlying connection pool on exit):
 
 ```python
-with OpenWAClient(base_url="…", api_key="…") as client:
+with UbsBlastClient(base_url="…", api_key="…") as client:
     client.messages.send_text(session_id, {"chatId": "…@c.us", "text": "hi"})
 ```
 
@@ -49,7 +49,7 @@ For tests, pass an httpx transport — no global monkey-patching required:
 
 ```python
 import httpx
-client = OpenWAClient(base_url="…", api_key="…", transport=httpx.MockTransport(handler))
+client = UbsBlastClient(base_url="…", api_key="…", transport=httpx.MockTransport(handler))
 ```
 
 ## Search
@@ -79,10 +79,10 @@ to sessions or chats, so read it with `get`.
 
 ## Errors
 
-A non-2xx response raises a typed `OpenWAApiError` subclass — `OpenWAAuthError` (401),
-`OpenWAForbiddenError` (403), `OpenWANotFoundError` (404), `OpenWAConflictError` (409),
-`OpenWARateLimitError` (429), `OpenWANotImplementedError` (501), `OpenWAServiceUnavailableError`
-(503) — each carrying `.status` and the parsed `.body`. A timeout raises `OpenWATimeoutError`,
+A non-2xx response raises a typed `UbsBlastApiError` subclass — `UbsBlastAuthError` (401),
+`UbsBlastForbiddenError` (403), `UbsBlastNotFoundError` (404), `UbsBlastConflictError` (409),
+`UbsBlastRateLimitError` (429), `UbsBlastNotImplementedError` (501), `UbsBlastServiceUnavailableError`
+(503) — each carrying `.status` and the parsed `.body`. A timeout raises `UbsBlastTimeoutError`,
 though the gateway may still complete the request: retry a send only with the same `Idempotency-Key`.
 503 means the gateway could not complete the request right now: the path to WhatsApp failed, the gateway
 is draining or short of a dependency, or, on Baileys, WhatsApp throttled (code 429) or timed out
@@ -108,11 +108,11 @@ that fails after the request reached it answers 502 or 504, and a 503 from the o
 relayed unchanged.
 
 ```python
-from openwa import OpenWANotFoundError
+from ubsblast import UbsBlastNotFoundError
 
 try:
     client.sessions.get("00000000-0000-0000-0000-000000000000")
-except OpenWANotFoundError as e:
+except UbsBlastNotFoundError as e:
     print(e.status)  # 404
 ```
 
@@ -126,41 +126,41 @@ except OpenWANotFoundError as e:
   `client.request(method, path, query=…, body=…, idempotency_key=…)`. A path with a `.` or `..` segment (also after an
   encoded slash, as in `..%2F`), or one that does not begin with `/`, raises `ValueError` before anything is sent. An id
   with a `.` or `..` part between slashes, such as `../x`, is refused the same way.
-- On Python 3.9 the `TypedDict`s of `openwa.types` are meant for static type checkers: `typing.get_type_hints`
+- On Python 3.9 the `TypedDict`s of `ubsblast.types` are meant for static type checkers: `typing.get_type_hints`
   raises `TypeError` for those whose annotations use `X | None` or `X | Y`, which that version cannot evaluate.
 
 ## Receiving webhooks
 
-A webhook configured with a secret signs each delivery in its `X-OpenWA-Signature` header. Check it
+A webhook configured with a secret signs each delivery in its `X-UbsBlast-Signature` header. Check it
 with `verify_webhook_signature` against the raw, unparsed request body (`bytes` or `str`), exactly
 as received, and parse the JSON only after the check passes: a re-serialized body can differ byte
 for byte and will not verify. The helper returns `False` (never raises) for a missing, malformed or
-non-matching signature. `WebhookDelivery` (in `openwa.types`) types the parsed body.
+non-matching signature. `WebhookDelivery` (in `ubsblast.types`) types the parsed body.
 
 ```python
 import json
 
 from flask import Flask, request
-from openwa import verify_webhook_signature
-from openwa.types import WebhookDelivery
+from ubsblast import verify_webhook_signature
+from ubsblast.types import WebhookDelivery
 
 app = Flask(__name__)
 
 
-@app.post("/openwa/webhook")
-def openwa_webhook():
+@app.post("/ubsblast/webhook")
+def ubsblast_webhook():
     raw_body = request.get_data()
-    if not verify_webhook_signature(raw_body, request.headers.get("X-OpenWA-Signature"), secret):
+    if not verify_webhook_signature(raw_body, request.headers.get("X-UbsBlast-Signature"), secret):
         return "Invalid signature", 401
     delivery: WebhookDelivery = json.loads(raw_body)
     # Route on delivery["event"] and deduplicate on delivery["idempotencyKey"] (headers are unsigned).
     return "OK", 200
 ```
 
-The signature covers the raw JSON body only (not `X-OpenWA-*` headers, which are unsigned) and
+The signature covers the raw JSON body only (not `X-UbsBlast-*` headers, which are unsigned) and
 carries no timestamp, so a captured delivery still verifies when it is sent again. Always
 deduplicate on `delivery["idempotencyKey"]` and route on `delivery["event"]` from the verified
-JSON payload rather than trusting the unsigned `X-OpenWA-Idempotency-Key` or `X-OpenWA-Event`
+JSON payload rather than trusting the unsigned `X-UbsBlast-Idempotency-Key` or `X-UbsBlast-Event`
 headers: the gateway's own retries and an operator's redrive of a failed delivery reuse
 `delivery["idempotencyKey"]`, so a key you have already handled is the same event arriving again.
 
@@ -176,8 +176,8 @@ to leak or rotate.
 One-time setup, required **before** the first tag — on pypi.org, open the
 project's publishing settings and add a GitHub trusted publisher:
 
-- Owner: `rmyndharis`
-- Repository: `OpenWA`
+- Owner: `Lannnnnzzzzzzzzzzz`
+- Repository: `UbsBlast`
 - Workflow name: `python-sdk-release.yml`
 
 There are no repository secrets to add. Until the trusted publisher exists PyPI
@@ -194,7 +194,7 @@ Cutting a release:
 
 ## Send idempotency
 
-The example below requires SDK 0.6.0 or later and OpenWA 0.25.0 or later. SDK 0.5.1 does not expose this per-send key argument.
+The example below requires SDK 0.6.0 or later and UbsBlast 0.25.0 or later. SDK 0.5.1 does not expose this per-send key argument.
 
 Supply a unique caller-owned key for one logical send and reuse it when retrying that same call. Keys contain 1-255 visible ASCII characters; unrelated calls must use different keys. The SDK forwards the key without changing its retry policy or generating one automatically.
 

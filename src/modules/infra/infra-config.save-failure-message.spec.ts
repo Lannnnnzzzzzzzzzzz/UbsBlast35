@@ -25,8 +25,8 @@ describe('a save that fails', () => {
   let logError: jest.SpyInstance;
 
   beforeEach(() => {
-    dir = actualFs.mkdtempSync(path.join(os.tmpdir(), 'openwa-save-failure-'));
-    other = actualFs.mkdtempSync(path.join(os.tmpdir(), 'openwa-save-target-'));
+    dir = actualFs.mkdtempSync(path.join(os.tmpdir(), 'ubsblast-save-failure-'));
+    other = actualFs.mkdtempSync(path.join(os.tmpdir(), 'ubsblast-save-target-'));
     actualFs.mkdirSync(path.join(dir, 'data'));
     jest.spyOn(process, 'cwd').mockReturnValue(dir);
     jest.mocked(fs.writeFileSync).mockImplementation(actualFs.writeFileSync);

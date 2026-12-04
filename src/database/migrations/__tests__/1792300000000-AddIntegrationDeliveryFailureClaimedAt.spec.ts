@@ -10,9 +10,9 @@ describe('AddIntegrationDeliveryFailureClaimedAt migration', () => {
     type: 'postgres' as const,
     host: process.env.DATABASE_HOST || '127.0.0.1',
     port: Number(process.env.DATABASE_PORT || 5432),
-    username: process.env.DATABASE_USERNAME || 'openwa',
-    password: process.env.DATABASE_PASSWORD || 'openwa',
-    database: process.env.DATABASE_NAME || 'openwa',
+    username: process.env.DATABASE_USERNAME || 'ubsblast',
+    password: process.env.DATABASE_PASSWORD || 'ubsblast',
+    database: process.env.DATABASE_NAME || 'ubsblast',
   };
   let ds: DataSource;
   let admin: DataSource | undefined;
